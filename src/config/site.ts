@@ -87,6 +87,14 @@ const talk = "https://www.youtube.com/watch?v=Kz_LV64xKjE";
 // A row links to its own `href` when it has one, otherwise to /profile/.
 export const research: { year: string; title: L; venue: L; href?: string }[] = [
   {
+    // A page of its own, built in a separate project; public/seeds/ is its
+    // output, so change it there and copy it over rather than editing it here.
+    year: "2026",
+    title: t("With medical images, is AI too sure of itself?", "对于医学影像，AI 会不会过度“确信”？"),
+    venue: t("INTERACTIVE PAGE", "互动网页"),
+    href: "/seeds/",
+  },
+  {
     year: "2026",
     title: t("AI for Biomedicine", "生物医学中的人工智能"),
     venue: t("OPENREFINERY (TALK)", "OPENREFINERY（讲座）"),

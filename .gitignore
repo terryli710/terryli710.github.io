@@ -47,6 +47,7 @@ dist
 # locally, which is exactly the failure that hides until launch.
 !/public/resume.pdf
 !/public/bay-72/
+!/public/seeds/
 
 # Camera originals staged for `npm run photos`. Full-size and EXIF-bearing —
 # never committed, never published. The optimized, EXIF-stripped copies the
