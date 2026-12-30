@@ -93,6 +93,14 @@ export const research: { year: string; title: L; venue: L; href?: string }[] = [
     href: talk,
   },
   {
+    // A page of its own, built in a separate project; public/bay-72/ is its
+    // output, so change it there and copy it over rather than editing it here.
+    year: "2026",
+    title: t("Seventy-two seasons of the Bay Area", "湾区七十二候"),
+    venue: t("INTERACTIVE PAGE", "互动网页"),
+    href: "/bay-72/",
+  },
+  {
     year: "2025",
     title: t(
       "Supervised pre-training on intermediate phenotypes improves glaucoma detection",

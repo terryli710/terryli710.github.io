@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>湾区七十二候 · Seventy-two seasons of the Bay Area</title>
+<link rel="canonical" href="https://terryli710.github.io/bay-72/">
+<meta name="description" content="What these five days look like around San Francisco Bay: the old Chinese calendar of 72 short seasons, with local plants and animals. 湾区这五天，出门能碰上什么。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://terryli710.github.io/bay-72/">
+<meta property="og:title" content="湾区七十二候 · Seventy-two seasons of the Bay Area">
+<meta property="og:description" content="What these five days look like around San Francisco Bay: the old Chinese calendar of 72 short seasons, with local plants and animals.">
+<meta property="og:image" content="https://terryli710.github.io/bay-72/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="year" data-label="七十二候|The seventy-two periods"></main>
+<div id="grain" aria-hidden="true"></div>
+<dialog id="ring" data-label="一年|The ring of the year">
+  <svg id="wheel" viewBox="28 28 344 344" role="slider" tabindex="0" data-label="一年|The year" aria-valuemin="1" aria-valuemax="72"></svg>
+  <p id="when"></p>
+  <p id="how" data-zh="线越长，说明那五天里越常见到它。拖着转一转看看。" data-en="A longer line means people see it more often in those five days. Drag to turn."></p>
+  <p class="words"><button id="open" type="button" data-zh="看这一候" data-en="Open"></button><button id="now" type="button" data-zh="今天" data-en="Today"></button></p>
+  <p class="words" role="group" data-label="日夜|Day and night"><button data-look="day" type="button" data-zh="日" data-en="Day"></button><button data-look="night" type="button" data-zh="夜" data-en="Night"></button><button data-look="auto" type="button" data-zh="随设备" data-en="Auto"></button></p>
+</dialog>
+<dialog id="shot" tabindex="-1" data-label="存图|Save the picture"><img alt=""><p data-zh="长按图片保存" data-en="Press and hold the picture to save it"></p><p class="words"><button type="button" data-zh="关上" data-en="Close"></button></p></dialog>
+<dialog id="about" tabindex="-1" data-label="这是什么|What is this?"></dialog>
+<p id="note" role="status"></p>
+<noscript>这一页要用 JavaScript。This page needs JavaScript.</noscript>
+<script src="data.js"></script>
+<script src="map.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

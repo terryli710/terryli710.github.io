@@ -10,7 +10,7 @@ import rehypeInlineFigures from "./src/plugins/rehype-inline-figures.mjs";
 export default defineConfig({
   site: "https://terryli710.github.io",
   base: "/",
-  integrations: [mdx(), sitemap()],
+  integrations: [mdx(), sitemap({ customPages: ["https://terryli710.github.io/bay-72/"] })],
   markdown: {
     remarkPlugins: [remarkMath],
     rehypePlugins: [rehypeMathjaxTex, rehypeFootnotePopovers, rehypeInlineFigures],

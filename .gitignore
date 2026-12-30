@@ -46,6 +46,7 @@ dist
 # otherwise the button ships as a 404 on the deployed site while still working
 # locally, which is exactly the failure that hides until launch.
 !/public/resume.pdf
+!/public/bay-72/
 
 # Camera originals staged for `npm run photos`. Full-size and EXIF-bearing —
 # never committed, never published. The optimized, EXIF-stripped copies the

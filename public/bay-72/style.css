@@ -1,0 +1,136 @@
+@font-face{font-family:Names;src:url(fonts/names.woff2);font-display:swap}
+@font-face{font-family:Old;src:url(fonts/old.woff2);font-display:swap}
+@font-face{font-family:Han;src:url(fonts/text.woff2);font-display:swap}
+@font-face{font-family:Title;src:url(fonts/title.woff2);font-display:swap}
+@font-face{font-family:Latin;src:url(fonts/latin.woff2);font-display:swap}
+@font-face{font-family:Latin;src:url(fonts/italic.woff2);font-style:italic;font-display:swap}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%;overflow:hidden}
+body{font:400 17px/30px Latin,Han,'Songti SC',serif;font-synthesis:none;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;color:var(--ink);background:var(--g);--m:28px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:1.5px solid currentColor;outline-offset:4px}
+[lang=en]{font-family:Latin,serif}
+
+#year{height:100vh;height:100svh;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+#year::-webkit-scrollbar,article::-webkit-scrollbar{display:none}
+article{flex:0 0 100%;height:100%;overflow:hidden auto;scroll-snap-align:start;scroll-snap-stop:always;background:var(--g);color:var(--ink);scrollbar-width:none;outline:0}
+#grain{position:fixed;inset:0;pointer-events:none;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .3 0 0 0 1.4 -.3'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23a)'/%3E%3C/svg%3E")}
+
+/* one period, first screen */
+.leaf{height:100%;min-height:600px;position:relative;display:flex;flex-direction:column}
+.pic{flex:1;position:relative}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;opacity:0;transition:opacity .3s}
+.pic img.in{opacity:1}
+.names{position:absolute;right:var(--m);top:56px;writing-mode:vertical-rl;font-family:Old,'Songti TC',serif;display:flex;flex-direction:column;gap:18px}
+.names h2{font:400 52px/1 Names,'Songti TC',serif;letter-spacing:.12em}
+.names p{font-size:20px;line-height:1;letter-spacing:.2em;margin-top:6px;color:var(--old)}
+.title h2{font:400 33px/35px Title,serif;letter-spacing:-.01em;text-wrap:balance}
+.title p{font-style:italic;font-size:15px;line-height:20px;margin:5px 0 9px;color:var(--mut)}
+.top{position:absolute;z-index:1;left:calc(var(--m) - 12px);top:12px;display:flex;font-size:14px;line-height:20px;border-radius:17px;background:color-mix(in srgb,var(--g) 95%,transparent)}
+.top button{min-height:34px;padding:0 12px}.top button+button{padding-left:4px}
+.say{padding:10px var(--m) 0}
+.small{font-size:14px;line-height:21px;color:var(--mut)}
+.mind{font-size:14px;line-height:21px}
+.say .mind{margin-top:5px}.say .mind+.mind{margin-top:0}
+.day{font-size:15px;line-height:22px;margin-bottom:8px}
+.say .line{margin-bottom:9px}:lang(en) .say .line{line-height:25px}:lang(en) .day{margin-bottom:5px}
+.dial{display:flex;justify-content:center;align-items:flex-end;margin-top:12px}
+.dial button{flex:none;width:44px;height:44px;margin:0 -8px -6px;display:grid;place-items:center;color:var(--mut)}
+.dial .open{width:auto;height:auto;margin:0}
+.dial button:not(.open) svg{width:9px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.arc{flex:none;display:block;width:224px;height:54px;overflow:visible}
+line{stroke:var(--mut);stroke-width:1.2;stroke-linecap:round}
+line.on{stroke:var(--ink);stroke-width:2}
+circle.today{fill:var(--acc)}
+.words{display:flex;justify-content:center;font-size:15px;line-height:22px}
+.words button{min-width:48px;min-height:44px;padding:0 8px}
+.turn{pointer-events:none;display:flex;justify-content:center;margin-top:-17px;font-size:14px;line-height:20px;color:var(--mut)}
+.turn button{min-width:44px;min-height:36px;padding:0 7px;pointer-events:auto}
+.down{display:flex;flex-direction:column;align-items:center;gap:3px;margin:0 auto;min-width:72px;min-height:44px;padding:2px 12px 8px;font-size:15px;line-height:22px}
+.down svg{width:14px;height:8px}
+.day button{display:inline-grid;place-items:center;width:44px;height:40px;margin:-14px 0 -9px 1px;vertical-align:middle;color:var(--mut)}
+.day button svg{width:14px;height:16px;margin-top:-3px}
+.down svg,.day button svg{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* further down the same leaf */
+.more{padding:52px var(--m) 72px;max-width:560px;margin:0 auto}
+.book{writing-mode:vertical-rl;font-family:Old,'Songti TC',serif;margin:0 auto 34px;height:15.2em;font-size:18px;line-height:32px;letter-spacing:.08em;width:max-content;max-width:100%}
+.book b{font:400 27px/44px Old,'Songti TC',serif;letter-spacing:.16em;display:block}
+.book span{display:block;text-wrap:balance}
+.book small{font-size:14px;line-height:30px;color:var(--mut);display:block;text-align:end}
+.more p,.say p{text-wrap:pretty}
+.gloss{margin-bottom:8px}.gloss h3{font:400 28px/33px Title,serif;margin:4px 0 12px;text-wrap:balance}.gloss cite{font-style:normal}.gloss .small+h3+p+.small{margin-top:12px}
+.more p+p{margin-top:6px}
+:lang(en) .more{line-height:27px}:lang(en) .more .small{line-height:21px}
+.more section{margin-top:40px}
+.more i{white-space:nowrap}
+.kind{font-size:17px}
+.where .kind{margin-bottom:10px}
+.map{display:block;width:100%;max-width:440px;margin:0 auto;height:auto;mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+.land{fill:color-mix(in srgb,var(--ink) 9%,transparent)}.park{fill:color-mix(in srgb,var(--ink) 9%,transparent)}
+.far,.near{fill:none;stroke-linecap:round}.far{stroke:var(--ink);stroke-width:1.7;opacity:.42}.near{stroke:var(--acc);stroke-width:3.4}
+.map text{fill:var(--mut);font:10px Latin,Han,serif}
+.top circle{fill:var(--g);stroke:var(--ink);stroke-width:1}.top text{fill:var(--ink);font-size:11px;text-anchor:middle;dominant-baseline:central}
+.where ol{list-style:none;padding:0;margin:12px 0 14px;font-size:15.5px;line-height:26px}
+.where li{display:flex;gap:9px;align-items:baseline;padding:5px 0;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.where li b{font-weight:400;color:var(--mut);width:.7em}.where li span{flex:1}.where li i{font-style:normal;color:var(--mut);font-size:14px}
+.map .town{paint-order:stroke;stroke:color-mix(in srgb,var(--ink) 9%,var(--g));stroke-width:3px;stroke-linejoin:round}
+.where .small a,.one{white-space:nowrap}
+.key{display:inline-block;width:6px;height:6px;border-radius:50%;margin:0 4px 2px 2px;background:var(--acc)}.key.far{width:4px;height:4px;background:var(--ink);opacity:.5;margin-bottom:3px}
+a[href]{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+dialog{border:0;padding:0;max-width:none;max-height:none;width:100%;height:100%;background:var(--g);color:var(--ink);transition:background-color .25s}
+dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;animation:come .12s ease-out}
+dialog::backdrop{background:none}
+@keyframes come{from{opacity:0}}
+#wheel{width:min(100vw,58vh,520px);aspect-ratio:1;touch-action:none;cursor:grab;outline:0}
+#wheel:focus-visible line.on{stroke-width:3.5}
+#wheel:active{cursor:grabbing}
+#wheel text{fill:var(--mut);font:14px Latin,Old,serif;text-anchor:middle;dominant-baseline:central}
+#wheel text.name{fill:var(--ink);font:34px Names,'Songti TC',serif}
+#wheel text.en{font:21px Title,serif}
+#when{font-size:15px;line-height:22px}
+#how{font-size:14px;line-height:21px;color:var(--mut);text-align:center;margin:10px var(--m) 14px;max-width:24em;text-wrap:balance}
+#ring [aria-pressed=true]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
+#ring [aria-pressed=false]{color:var(--mut)}
+#about{outline:0}.sheet figcaption{text-wrap:balance}
+#about[open]{display:block;overflow:hidden auto;animation-duration:.2s}
+.sheet{position:relative;max-width:560px;margin:0 auto;padding:64px var(--m) 56px}
+.sheet h2{font:400 36px/40px Title,Names,Han,serif;margin-bottom:16px}.sheet h3{font:400 21px/28px Title,Han,serif;margin-bottom:6px}
+.sheet .lead{font-size:19px;line-height:31px}.sheet p+p{margin-top:8px}.sheet p{text-wrap:pretty}.sheet section{margin-top:34px}
+:lang(en) .sheet{line-height:26px}:lang(en) .sheet .lead{line-height:28px}
+.shut{position:absolute;right:calc(var(--m) - 14px);top:18px;width:44px;height:44px;display:grid;place-items:center}.shut svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
+.sheet figure{margin:20px 0 0;text-align:center}.sheet figure svg{width:min(100%,340px);height:auto}
+.sheet figure text{fill:var(--mut);font:13px Latin,Han,serif;text-anchor:middle;dominant-baseline:central}
+.term{fill:none;stroke:var(--mut);stroke-width:3}.term.on{stroke:var(--acc);stroke-width:5}.sheet line.on{stroke:var(--acc);stroke-width:3}
+.sheet ul{list-style:none;padding:0;margin:12px 0 0}.sheet li{display:flex;gap:14px;padding:7px 0;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}.sheet li span{flex:0 0 4.6em;color:var(--mut)}
+.sheet .words{margin-top:30px}
+#shot{outline:0;gap:14px;text-align:center;font-size:15px;line-height:22px}
+#shot img{max-height:74vh;max-width:86vw}
+#note{position:fixed;left:0;right:0;bottom:52px;text-align:center;font-size:15px;line-height:22px;pointer-events:none;opacity:0;transition:opacity .2s;padding:8px 20px;background:var(--g)}
+#note.in{opacity:1}
+
+[hidden]{display:none!important}
+@media (max-height:730px) and (max-width:859px){ /* short screens */
+  .leaf{min-height:520px}.names{top:36px}.names h2{font-size:44px}.names p{font-size:18px}
+  .title h2{font-size:27px;line-height:29px;margin-bottom:5px}.title p{display:none}:lang(en) .say .line{font-size:16px;line-height:22px;margin-bottom:6px}:lang(en) .say .mind,:lang(en) .say .small{font-size:13.5px;line-height:18px}
+  .dial{margin-top:4px}.turn button{min-height:34px}.down{min-height:36px;padding-bottom:4px}
+}
+@media (max-height:600px) and (max-width:859px){.say{padding-top:4px}:lang(zh) .say .line{line-height:27px;margin-bottom:0}:lang(en) .say .line{font-size:15px;line-height:20px}:lang(en) .say .mind,:lang(en) .say .small{font-size:13px;line-height:17px}.dial{margin-top:0}.down{font-size:0;line-height:0;gap:0;min-height:22px;padding:2px 12px 6px}}
+@media (max-height:720px) and (min-width:860px){.names{top:40px}.names h2{font-size:56px}.leaf{min-height:560px}}
+@media (min-width:860px){
+  body{--m:56px}
+  .leaf{flex-direction:row;min-height:620px}
+  .pic{flex:0 0 min(60%,88vh);-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+  .title h2{font-size:50px;line-height:52px}.title p{font-size:17px;line-height:24px;margin:10px 0 18px}
+  .names{right:auto;left:min(60%,88vh);transform:translateX(calc(-100% - 36px));top:72px;gap:24px}
+  .names h2{font-size:64px}.names p{font-size:22px;margin-top:8px}
+  .say{flex:1;max-width:640px;padding:0 56px 0 4vw;display:flex;flex-direction:column}
+  .say::before{content:'';flex:1}
+  :lang(zh) .say .line{font-size:19px;line-height:34px}:lang(en) .say .line{font-size:19px;line-height:29px}.top{left:20px;top:14px}
+  .dial{margin-top:9vh}
+  .down{margin-bottom:3vh}
+  .more{padding-top:80px;padding-bottom:120px;max-width:640px}
+}
+@media (max-height:720px) and (min-width:860px){.title h2{font-size:40px;line-height:42px}.title p{margin:6px 0 12px}.dial{margin-top:4vh}.down{margin-bottom:1vh}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
