@@ -149,17 +149,6 @@ export const projects: Project[] = [
     go: open("/seeds/?lang=en", "/seeds/?lang=zh"),
   },
   {
-    img: t("xuanji-en", "xuanji-zh"),
-    night: true,
-    home: true,
-    name: t("Xuanji Tu, a poem woven as a square", "璇玑图"),
-    line: t(
-      "The page shows how to read an old Chinese poem of 841 characters, woven as a square and said to be by Su Hui, who lived in the 4th century. You can then draw a thread across the characters to find other poems.",
-      "璇玑图是一幅 841 字的方图，相传为四世纪的苏蕙所织，往不同方向读是不同的诗。网页先讲怎么读，之后可以自己拉线找诗。",
-    ),
-    go: open("/xuanji/?lang=en&tour=1", "/xuanji/?lang=zh"),
-  },
-  {
     // The pictures must not give away an answer of the task: this case is not one of its ten.
     img: t("nodule-en", "nodule-zh"),
     name: both("lung-nodule-followup"),
@@ -177,6 +166,26 @@ export const projects: Project[] = [
     name: both("lung-methylation-silencing"),
     line: t("A task we contributed to Terminal-Bench-Science.", "我们为 Terminal-Bench-Science 贡献的题目。"),
     go: [{ label: t("See the task", "看题目"), href: both("https://github.com/harbor-framework/terminal-bench-science/tree/main/tasks/life-sciences/biology/lung-methylation-silencing") }],
+  },
+  {
+    img: t("xuanji-en", "xuanji-zh"),
+    night: true,
+    home: true,
+    name: t("Xuanji Tu, a poem woven as a square", "璇玑图"),
+    line: t(
+      "The page shows how to read an old Chinese poem of 841 characters, woven as a square and said to be by Su Hui, who lived in the 4th century. You can then draw a thread across the characters to find other poems.",
+      "璇玑图是一幅 841 字的方图，相传为四世纪的苏蕙所织，往不同方向读是不同的诗。网页先讲怎么读，之后可以自己拉线找诗。",
+    ),
+    go: open("/xuanji/?lang=en&tour=1", "/xuanji/?lang=zh"),
+  },
+  {
+    img: t("suzhou-en", "suzhou-zh"),
+    name: t("Suzhou numerals", "苏州码子"),
+    line: t(
+      "Chinese shops wrote prices and accounts in these figures for centuries. A guided tour of eight stops shows them on old papers: a 1925 letter, a Hong Kong menu, an 1894 tax receipt and a dinner bill. Type a price at the end to see it written.",
+      "从前中国的店铺用这种数字标价、记账，用了几百年。网页分八站，看旧纸上的实例：1925 年寄钱回家的信、香港的菜牌、1894 年的缴税收据和一张酒席账。最后可以输入一个价钱，看它怎么写。",
+    ),
+    go: open("/suzhou-numerals/?lang=en", "/suzhou-numerals/?lang=zh"),
   },
   {
     img: t("bamboo-en", "bamboo-zh"),

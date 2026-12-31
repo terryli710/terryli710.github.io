@@ -26,7 +26,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      customPages: ["bay-72", "seeds", "xuanji", "ten-bamboo"].map((page) => `${url}/${page}/`),
+      customPages: ["bay-72", "seeds", "xuanji", "suzhou-numerals", "ten-bamboo"].map((page) => `${url}/${page}/`),
       filter: (page) => !page.includes("/404"),
     }),
   ],

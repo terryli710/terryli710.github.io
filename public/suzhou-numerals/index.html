@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-look="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>苏州码子 · Suzhou numerals</title>
+<link rel="canonical" href="https://terryli710.github.io/suzhou-numerals/">
+<meta name="description" content="A guided tour of 8 stops through the figures Chinese shops used for centuries: a 1925 letter, a Hong Kong menu, an 1894 tax receipt and a dinner bill. 从前中国店铺标价、记账用的数字，分八站看旧纸上的实例：1925 年的信、香港的菜牌、1894 年的缴税收据、一张酒席账。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://terryli710.github.io/suzhou-numerals/">
+<meta property="og:title" content="苏州码子 · Suzhou numerals">
+<meta property="og:description" content="A guided tour of 8 stops through the figures Chinese shops used for centuries: a 1925 letter, a Hong Kong menu, an 1894 tax receipt and a dinner bill.">
+<meta property="og:image" content="https://terryli710.github.io/suzhou-numerals/card.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="tour.css">
+</head>
+<body>
+<header class="bar"><div id="lang" role="group" aria-label="Language / 語言 / 语言"><button type="button" id="guide"></button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button><button type="button" data-lang="hant" lang="zh-Hant" aria-label="繁體中文">繁</button><button type="button" data-lang="zh" lang="zh-Hans" aria-label="简体中文">简</button></div></header>
+
+<main>
+<section class="first" aria-labelledby="h1">
+  <div class="sheet" id="sheet"><div class="cam" id="cam"><img src="img/letter.webp" width="2700" height="2500" alt=""><svg id="marks" viewBox="0 0 2700 2500" aria-hidden="true"></svg></div>
+    <button id="ink" type="button"></button></div>
+  <div class="say">
+    <h1 id="h1" data-t="h1"></h1>
+    <p class="big" id="big" hidden><span id="bigN"></span> <span class="unit" data-t="hkd"></span></p>
+    <p id="saying" aria-live="polite"></p>
+    <button class="go" id="next" type="button"></button>
+    <p class="credit" data-t="letterCredit"></p>
+  </div>
+</section>
+
+<section class="col" aria-labelledby="h2">
+  <h2 id="h2" data-t="h2"></h2>
+  <p data-t="h2p"></p>
+  <div class="set" id="set"></div>
+  <figure class="book"><img src="img/book1573.webp" width="300" height="480" loading="lazy" data-alt="bookAlt"><figcaption data-t="book"></figcaption></figure>
+</section>
+
+<section class="col" aria-labelledby="h3">
+  <h2 id="h3" data-t="h3"></h2>
+  <p data-t="h3p"></p>
+  <div class="size">
+    <div class="ml huge" id="sizeLine"></div>
+    <p class="eq" id="sizeEq" aria-live="polite"></p>
+    <div class="pick" id="pick" role="group"></div>
+  </div>
+  <h3 data-t="h4"></h3>
+  <p data-t="h4p"></p>
+  <div class="pair" id="pair"></div>
+</section>
+
+<section class="col" aria-labelledby="h5">
+  <h2 id="h5" data-t="h5"></h2>
+  <p data-t="h5p"></p>
+  <div class="write">
+    <div class="pad"><canvas id="pad" role="img"></canvas><div id="padSay" aria-live="polite"></div></div>
+    <div class="mine">
+      <div class="ml huge" id="myLine"></div>
+      <p class="eq" id="myEq"></p>
+      <div class="tools"><button type="button" id="back"></button><button type="button" id="clear"></button></div>
+    </div>
+  </div>
+  <label class="typed"><span data-t="type"></span><input id="num" inputmode="decimal" autocomplete="off" maxlength="8" value="1925.5"></label>
+  <div class="ml" id="typedLine" aria-hidden="true"></div>
+  <p class="eq small" id="typedEq" aria-live="polite"></p>
+</section>
+
+<section class="papers" aria-labelledby="h6">
+  <div class="col"><h2 id="h6" data-t="h6"></h2><p data-t="h6p"></p></div>
+  <article data-paper="menu"></article>
+  <article data-paper="tax"></article>
+  <article data-paper="bill"></article>
+  <article data-paper="rent"></article>
+</section>
+
+<section class="col last" aria-labelledby="h7">
+  <h2 id="h7" data-t="h7"></h2>
+  <div data-h="where"></div>
+  <details><summary data-t="notes"></summary><div data-h="notesBody"></div></details>
+  <p class="by"><a href="/" onclick="this.href=document.documentElement.lang==='en'?'/':'/zh/'">Yiheng Li</a>, 2026</p>
+</section>
+</main>
+<section id="tour" hidden aria-labelledby="t-say">
+  <div id="t-stage" role="group"><div id="t-marks"></div><div id="t-write"><div id="t-own" role="img"></div><label><input id="t-num" inputmode="decimal" autocomplete="off" maxlength="8"><span id="t-unit"></span></label><p id="t-bad" aria-live="polite"></p></div></div>
+  <div id="t-side">
+    <div id="t-top"><p id="t-at"></p><button type="button" id="t-lang"></button><button type="button" id="t-source" aria-expanded="false" aria-controls="t-credit"></button><button type="button" id="t-skip"></button></div>
+    <p id="t-credit" hidden></p>
+    <div id="t-say" tabindex="-1"></div>
+    <div id="t-cuts"></div>
+    <div id="t-line" aria-live="polite"></div>
+    <div id="t-links"></div>
+    <div id="t-go"><button type="button" id="t-prev"></button><button type="button" id="t-next"></button></div>
+  </div>
+</section>
+<script src="signs.js"></script>
+<script src="papers.js"></script>
+<script src="read-sign.js"></script>
+<script src="words.js"></script>
+<script src="words-hant.js"></script>
+<script src="notes.js"></script>
+<script src="page.js"></script>
+<script src="tour-words.js"></script>
+<script src="tour.js"></script>
+</body>
+</html>

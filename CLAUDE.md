@@ -9,7 +9,7 @@ add a post, project or photograph, and the design rules.
 - Every text on a page exists in both languages, and a page shows only one.
 - Published addresses keep working. When one moves, add it to `redirects` in
   `astro.config.mjs`.
-- `public/bay-72/`, `seeds/`, `xuanji/`, `tromso-window/` and `ten-bamboo/`
+- `public/bay-72/`, `seeds/`, `xuanji/`, `suzhou-numerals/`, `tromso-window/` and `ten-bamboo/`
   are built elsewhere; do not edit them here.
 - The Hugo files (`config.yml`, `content/`, `layouts/`, `assets/`, `themes/`) are
   left from the previous site and are not used.
