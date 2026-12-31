@@ -160,6 +160,29 @@ export const projects: Project[] = [
     go: open("/xuanji/?lang=en&tour=1", "/xuanji/?lang=zh"),
   },
   {
+    // The pictures must not give away an answer of the task: this case is not one of its ten.
+    img: t("nodule-en", "nodule-zh"),
+    name: t("A benchmark task: lung nodule follow-up", "一道 AI 测试题：肺结节随访"),
+    line: t(
+      "In this task from the public benchmark Terminal-Bench-Science, an AI agent compares two chest CT scans taken about a year apart for each of ten people and writes a follow-up report on their lung nodules. I read all the scans using the tool we built for the task, and my readings serve as the answer key. The scans shown here come from someone outside the task.",
+      "这是公开基准测试 Terminal-Bench-Science 中给 AI 智能体的一道题：对比十个人各自相隔约一年的两次胸部 CT，写出肺结节随访报告。所有影像由我读片，用的是图中这个我们为这道题开发的工具，读片结果就是标准答案。图中的病例不在题里。",
+    ),
+    note: t("With Zeyu Sun. CT: NLST, NCI Imaging Data Commons, CC BY 4.0", "与 Zeyu Sun 合作。CT 来自 NLST（NCI Imaging Data Commons），CC BY 4.0"),
+    go: [{ label: t("See the task", "看题目"), href: both("https://github.com/harbor-framework/terminal-bench-science/tree/main/tasks/life-sciences/medicine/lung-nodule-followup") }],
+  },
+  {
+    // Drawn with made-up data, for the same reason.
+    img: t("methyl-en", "methyl-zh"),
+    night: true,
+    name: t("A benchmark task: genes silenced by methylation", "一道 AI 测试题：因甲基化而沉默的基因"),
+    line: t(
+      "This is another task in the same benchmark. We used real data from 152 normal lung tissue samples and added genes silenced by DNA methylation, along with lookalikes. The agent has to identify which genes were silenced.",
+      "这是同一个基准测试里的另一道题。我们用的是 152 份正常肺组织的真实数据，在其中加入了一些因 DNA 甲基化而沉默的基因，也加入了容易混淆的干扰项。智能体要找出哪些基因确实被沉默了。",
+    ),
+    note: t("With Zeyu Sun", "与 Zeyu Sun 合作"),
+    go: [{ label: t("See the task", "看题目"), href: both("https://github.com/harbor-framework/terminal-bench-science/tree/main/tasks/life-sciences/biology/lung-methylation-silencing") }],
+  },
+  {
     img: t("bamboo-en", "bamboo-zh"),
     name: t("A Ten Bamboo Studio print", "十竹斋的一张版画"),
     line: t(
@@ -584,8 +607,8 @@ export const openSource: Row[] = [
       ),
     ],
     go: [
-      { label: t("Lung nodules", "肺结节"), href: "https://github.com/harbor-framework/terminal-bench-science/pull/2435" },
-      { label: t("DNA methylation", "DNA 甲基化"), href: "https://github.com/harbor-framework/terminal-bench-science/pull/2436" },
+      { label: t("Lung nodules", "肺结节"), href: "https://github.com/harbor-framework/terminal-bench-science/tree/main/tasks/life-sciences/medicine/lung-nodule-followup" },
+      { label: t("DNA methylation", "DNA 甲基化"), href: "https://github.com/harbor-framework/terminal-bench-science/tree/main/tasks/life-sciences/biology/lung-methylation-silencing" },
     ],
   },
   {
