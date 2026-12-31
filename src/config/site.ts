@@ -224,8 +224,8 @@ export const papers: Paper[] = [
     // Title and numbers follow the second version of the preprint (24 October 2026).
     year: "2025",
     title: t(
-      "Benchmarking classification tasks of chest X-ray AI across multinational public and private datasets",
-      "基于多国公开与非公开数据集的胸部 X 线 AI 分类任务基准评估",
+      "Benchmarking classification tasks of chest X-ray AI across multinational public and private datasets: a retrospective diagnostic accuracy study",
+      "基于多国公开与非公开数据集的胸部 X 线 AI 分类任务基准评估：回顾性诊断准确性研究",
     ),
     by: "Q. Xu, Y. Li, W. Zhao, …, O. Gevaert",
     venue: t("arXiv preprint", "arXiv 预印本"),
@@ -241,8 +241,8 @@ export const papers: Paper[] = [
   {
     year: "2025",
     title: t(
-      "Supervised pre-training on intermediate phenotypes improves glaucoma detection",
-      "以中间表型做有监督预训练，提升青光眼检测",
+      "Enhancing glaucoma detection through supervised pre-training with intermediate phenotypes: a multi-institutional study",
+      "以中间表型做有监督预训练，提升青光眼检测：多中心研究",
     ),
     by: "Y. Li, F. Carrillo-Perez, A. M. Al Owaifeer, M. Alawad, O. Gevaert",
     venue: t("medRxiv preprint", "medRxiv 预印本"),
@@ -419,7 +419,10 @@ export const morePapers: Paper[] = [
 export const abstracts: Paper[] = [
   {
     year: "2023",
-    title: t("Multi-contrast MRI registration with a realistic flow field", "带真实形变场的多对比度 MRI 配准"),
+    title: t(
+      "A deep learning-based multi-contrast MRI registration model with a realistic flow field and reduced over-smoothing effect",
+      "基于深度学习的多对比度 MRI 配准模型：形变场更真实，过度平滑更少",
+    ),
     by: "Y. Li, R. Chamberlain",
     venue: both("ISMRM 2023"),
     cite: "no. 4343",
