@@ -137,6 +137,18 @@ export const projects: Project[] = [
     go: open("/bay-72/?lang=en", "/bay-72/?lang=zh"),
   },
   {
+    // public/tromso/ is the output of its own project: change it there and copy it over.
+    img: t("tromso-en", "tromso-zh"),
+    night: true,
+    home: true,
+    name: t("Tromsø, now", "特罗姆瑟，现在"),
+    line: t(
+      "The view over Tromsø in northern Norway from the top of the cable car, in the light and weather it has right now. You can look around, zoom in to the boats in the harbour, or pick another hour of the day.",
+      "从缆车山顶看挪威北部的特罗姆瑟，天色和天气跟着那里走。可以左右看，放大到港口里的船，也可以换一个钟点。",
+    ),
+    go: open("/tromso/?lang=en", "/tromso/?lang=zh"),
+  },
+  {
     // public/seeds/ is the output of its own project: change it there and copy it over.
     img: t("seeds-en", "seeds-zh"),
     night: true,

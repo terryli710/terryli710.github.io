@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Tromsø, now</title>
+<link rel="canonical" href="https://terryli710.github.io/tromso/">
+<meta name="description" content="The view over Tromsø in northern Norway from the top of the cable car, in the light and weather it has right now. 从缆车山顶看挪威北部的特罗姆瑟，天色和天气跟着那里走。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://terryli710.github.io/tromso/">
+<meta property="og:title" content="Tromsø, now · 特罗姆瑟，现在">
+<meta property="og:description" content="The view over Tromsø in northern Norway from the top of the cable car, in the light and weather it has right now.">
+<meta property="og:image" content="https://terryli710.github.io/tromso/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1424">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23334a78'/%3E%3Cpath d='M0 21l9-8 6 5 7-7 10 9v12H0z' fill='%23dfe6f2'/%3E%3C/svg%3E">
+<style>
+html, body { margin: 0; height: 100%; background: #0b1424; color: #fff; overflow: hidden; overscroll-behavior: none; font: 15px/1.6 system-ui, -apple-system, "PingFang SC", "Segoe UI", sans-serif; -webkit-text-size-adjust: 100% }
+#wait { position: fixed; max-width: none; user-select: none; -webkit-user-select: none; pointer-events: none }
+canvas#c { display: block; position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; touch-action: none; user-select: none; -webkit-user-select: none; opacity: 0; transition: opacity .7s ease-out; cursor: grab }
+body[data-ready] canvas#c { opacity: 1 } canvas#c:active { cursor: grabbing } body.still canvas#c { cursor: none }
+#tools { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); width: min(560px, calc(100vw - 28px)); box-sizing: border-box; transform: translate(-50%, 8px); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s cubic-bezier(.2, .8, .3, 1); display: flex; align-items: center; gap: 12px; padding: 9px 10px 9px 6px; border-radius: 15px; background: rgba(28, 34, 48, .52); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); color: #fff }
+#tools.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; border-radius: 9px; -webkit-tap-highlight-color: transparent }
+#time { height: 34px; padding: 0 9px 0 10px; font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums } #time b { font-weight: 600; margin-left: 7px } @media (max-width: 480px) { #place { display: none } #time b { margin: 0 } } #info { width: 34px; height: 34px; display: grid; place-items: center } #info svg { width: 21px; stroke: #fff; fill: none; stroke-width: 1.7; stroke-linecap: round }
+@media (hover: hover) { button:hover { background: rgba(255, 255, 255, .14) } }
+#day { position: relative; flex: 1; height: 34px; touch-action: none; cursor: pointer; outline-offset: 2px } #strip { position: absolute; left: 0; right: 0; top: 13px; width: 100%; height: 8px; border-radius: 4px; box-shadow: 0 0 0 .5px rgba(255, 255, 255, .25) }
+#nowmark { position: absolute; top: 10px; width: 2px; height: 14px; margin-left: -1px; border-radius: 1px; background: rgba(255, 255, 255, .75) } #knob { position: absolute; top: 8px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #fff; box-shadow: 0 1px 5px rgba(0, 0, 0, .45) }
+dialog { border: 0; padding: 0; width: min(620px, calc(100vw - 28px)); max-height: min(78vh, 760px); border-radius: 18px; color: #1d2430; background: #fff; overflow: auto; overscroll-behavior: contain } dialog::backdrop { background: rgba(8, 12, 22, .45) }
+#text { padding: 26px 28px 30px; outline: 0 } #text h1 { font-size: 21px; line-height: 1.35; margin: 0 40px 10px 0 } #text h2 { font-size: 15px; margin: 22px 0 6px } #text p { margin: 0 0 10px } #text ul { margin: 0; padding: 0; list-style: none; font-size: 13.5px; line-height: 1.55 } #text li { margin: 0 0 8px; overflow-wrap: anywhere } #text a { color: #1f58b0 }
+.shut { position: sticky; float: right; top: 14px; margin: 14px 14px 0 0; width: 34px; height: 34px; background: #eef1f5; border-radius: 50%; font-size: 20px; line-height: 32px } #fail { display: none; position: fixed; inset: 0; place-items: center; color: #fff; background: rgba(11, 20, 36, .55); padding: 30px; text-align: center }
+/* the link back, where a site puts one: the same glass as the line of the day, away in full screen */
+body #way-home { background: rgba(28, 34, 48, .52); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5) } :root:fullscreen #way-home { display: none }
+ body[data-fail] #fail { display: grid }
+@media (prefers-color-scheme: dark) { dialog { background: #1b212d; color: #e6eaf1 } #text a { color: #8db7ff } .shut { background: #303848 } } @media (prefers-reduced-motion: reduce) { #tools, canvas#c { transition: none } }
+</style>
+<img id="wait" alt="" hidden>
+<script src="lib/astro.js"></script>
+<script>/* a small still picture of about this hour, exactly where the live one will appear, until that has arrived */
+{ const w = document.getElementById('wait'), el = Astro.sun(Date.now(), 69.6328, 18.993).el, put = () => { const a = innerWidth / innerHeight, v = a > 1.25 ? .7265 : .49 * a, h = v / a, x = a > 1.25 ? 0 : Math.min(.36, .755 - v), y = Math.max(.0875 - .214 * h, h - .45), k = innerWidth / 2 / v; w.style.cssText = `left:${(v - x - .7265) * k}px;top:${(y + h - .72) * k}px;width:${1.453 * k}px;height:${1.175 * k}px`; };
+if (!/[?&](v|at)=/.test(location.search)) { put(); addEventListener('resize', put); w.src = `still/${el < -8 ? 'night' : el < -2.5 ? 'dusk' : 'day'}.webp`; w.hidden = false; new MutationObserver((_, o) => { if (document.body.dataset.ready) { o.disconnect(); setTimeout(() => { removeEventListener('resize', put); w.remove(); }, 1500); } }).observe(document.body, { attributes: true, attributeFilter: ['data-ready'] }); } }</script>
+<canvas id="c" role="img" aria-label="Tromsø from the mountain, as it is now"></canvas>
+<div id="tools"><button id="time" type="button"><span id="place"></span><b>00:00</b></button><div id="day" role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="0" aria-valuemax="24"><canvas id="strip"></canvas><i id="nowmark"></i><i id="knob"></i></div><button id="info" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.8"/><path d="M12 11.3v4.6M12 8v.01"/></svg></button></div>
+<div id="fail">This picture needs a newer browser. 这张画需要新一点的浏览器。</div>
+<dialog id="about"><button class="shut" type="button" aria-label="Close">×</button><div id="text" tabindex="-1" autofocus></div></dialog>
+<template id="zh"><h1>从缆车山顶看特罗姆瑟</h1>
+<p>特罗姆瑟在挪威北部，这个窗口开在城东缆车的山顶站旁边，海拔四百多米，显示那里现在的天色和天气。</p>
+<p>拖动可以左右看，滚轮或双指可以放大，一直看到港口里的船。碰一下画面，下面会出来一条线，那是当地的一天，拖它可以看别的钟点，点左边的时间就回到现在。</p>
+<h2>哪些是真的</h2>
+<p>山、海岸、道路、大桥、每座房子的位置和屋顶，还有码头上每条船停的地方，都来自公开的测量数据。太阳和星星的位置、天空的颜色是算出来的。云有多少、风、下不下雪、极光强不强，用的是天气预报。</p>
+<h2>哪些是画的</h2>
+<p>墙的颜色、窗户里的灯、云和极光的样子是程序画的。车走的是真的路，船走的是真的水道，车和船本身是编的。画里一直是冬天，夏天还没有画。</p>
+<h2>数据来源</h2><ul data-src></ul></template>
+<template id="en"><h1>Tromsø from the top of the cable car</h1>
+<p>Tromsø is in northern Norway. This window is on the mountain east of the town, beside the upper station of the cable car, a little over 400 metres up. It shows the light and the weather there now.</p>
+<p>Drag to look around. Scroll or pinch to come closer, all the way to the boats in the harbour. Touch the picture and a line appears at the bottom: that is the day there. Drag along it to see another hour, and tap the time to come back to now.</p>
+<h2>What is real</h2>
+<p>The mountains, the shore, the roads, the bridge, the place and roof of every house and the berth of every boat in the harbour come from open survey data. The sun, the stars and the colours of the sky are calculated. Cloud, wind, snow and the strength of the northern lights come from forecasts.</p>
+<h2>What is drawn</h2>
+<p>The colours of the walls, the lights in the windows and the shapes of clouds and northern lights are drawn by the program. The cars follow real roads and the boats a real channel, but the traffic itself is invented. It is always winter here; the summer has not been drawn yet.</p>
+<h2>Sources</h2><ul data-src></ul></template>
+<template id="src"><li>© <a href="https://www.kartverket.no/en" target="_blank" rel="noopener">Kartverket</a>: laser survey and height model (hoydedata.no), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, changed into a view from one place.</li>
+<li>Mountains beyond 16 km: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.</li>
+<li>Woods and water: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</li>
+<li>Roads and houses: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, Open Database License. The places of roads, lamps and chimneys used here (ways.bin, lamps.bin and movers.json under data/) may be used under the same licence.</li>
+<li>Weather: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, from the models of MET Norway, DWD and NOAA.</li>
+<li>Northern lights: NOAA Space Weather Prediction Center, <a href="https://www.swpc.noaa.gov/products/aurora-30-minute-forecast" target="_blank" rel="noopener">OVATION forecast</a>.</li>
+<li>Stars: Yale Bright Star Catalogue, from <a href="https://github.com/brettonw/YaleBrightStarCatalog" target="_blank" rel="noopener">brettonw/YaleBrightStarCatalog</a>, © 2016 Bretton Wade, MIT licence.</li></template>
+<script>for (const i of ['zh', 'en']) document.getElementById(i).content.querySelector('[data-src]').append(document.getElementById('src').content.cloneNode(true));</script>
+<script src="lib/sky.js"></script><script src="lib/stars.js"></script><script src="lib/live.js"></script>
+<script type="module" src="ui.js"></script>
+</html>

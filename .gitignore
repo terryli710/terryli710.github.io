@@ -52,6 +52,7 @@ dist
 !/public/suzhou-numerals/
 !/public/way-home.js
 !/public/ten-bamboo/
+!/public/tromso/
 
 # Camera originals staged for `npm run photos`. Full-size and EXIF-bearing —
 # never committed, never published. The optimized, EXIF-stripped copies the

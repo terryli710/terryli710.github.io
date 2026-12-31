@@ -64,6 +64,7 @@ folder under `public/` that has an `index.html`, so keep that corner free.
 | `xuanji/index.html` | `xuanji/site/xuanji.html` | `?lang=en&tour=1`, `?lang=zh` (the tour opens by itself) |
 | `suzhou-numerals/` | `money-line`, by `python3 tools/site.py <this folder>` | `?lang=en`, `?lang=zh`; without it `ink-lang`; always light |
 | `ten-bamboo/` | `one-print/site/` | `?lang=en`, `?lang=zh` |
+| `tromso/` | `tromso-window`, by `python3 town/site.py <this folder>` | `?lang=en`, `?lang=zh`; without it `ink-lang`; always the light of the moment in Tromsø |
 
 ## A photograph
 
