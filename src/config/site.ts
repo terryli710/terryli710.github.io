@@ -162,24 +162,20 @@ export const projects: Project[] = [
   {
     // The pictures must not give away an answer of the task: this case is not one of its ten.
     img: t("nodule-en", "nodule-zh"),
-    name: t("A benchmark task: lung nodule follow-up", "一道 AI 测试题：肺结节随访"),
+    name: both("lung-nodule-followup"),
     line: t(
-      "In this task from the public benchmark Terminal-Bench-Science, an AI agent compares two chest CT scans taken about a year apart for each of ten people and writes a follow-up report on their lung nodules. I read all the scans using the tool we built for the task, and my readings serve as the answer key. The scans shown here come from someone outside the task.",
-      "这是公开基准测试 Terminal-Bench-Science 中给 AI 智能体的一道题：对比十个人各自相隔约一年的两次胸部 CT，写出肺结节随访报告。所有影像由我读片，用的是图中这个我们为这道题开发的工具，读片结果就是标准答案。图中的病例不在题里。",
+      "A task we contributed to Terminal-Bench-Science. The picture shows the annotation tool we made for it.",
+      "我们为 Terminal-Bench-Science 贡献的题目。图中是我们为它做的标注工具。",
     ),
-    note: t("With Zeyu Sun. CT: NLST, NCI Imaging Data Commons, CC BY 4.0", "与 Zeyu Sun 合作。CT 来自 NLST（NCI Imaging Data Commons），CC BY 4.0"),
+    note: t("CT: NLST, NCI Imaging Data Commons, CC BY 4.0", "CT 来自 NLST（NCI Imaging Data Commons），CC BY 4.0"),
     go: [{ label: t("See the task", "看题目"), href: both("https://github.com/harbor-framework/terminal-bench-science/tree/main/tasks/life-sciences/medicine/lung-nodule-followup") }],
   },
   {
     // Drawn with made-up data, for the same reason.
     img: t("methyl-en", "methyl-zh"),
     night: true,
-    name: t("A benchmark task: genes silenced by methylation", "一道 AI 测试题：因甲基化而沉默的基因"),
-    line: t(
-      "This is another task in the same benchmark. We used real data from 152 normal lung tissue samples and added genes silenced by DNA methylation, along with lookalikes. The agent has to identify which genes were silenced.",
-      "这是同一个基准测试里的另一道题。我们用的是 152 份正常肺组织的真实数据，在其中加入了一些因 DNA 甲基化而沉默的基因，也加入了容易混淆的干扰项。智能体要找出哪些基因确实被沉默了。",
-    ),
-    note: t("With Zeyu Sun", "与 Zeyu Sun 合作"),
+    name: both("lung-methylation-silencing"),
+    line: t("A task we contributed to Terminal-Bench-Science.", "我们为 Terminal-Bench-Science 贡献的题目。"),
     go: [{ label: t("See the task", "看题目"), href: both("https://github.com/harbor-framework/terminal-bench-science/tree/main/tasks/life-sciences/biology/lung-methylation-silencing") }],
   },
   {
@@ -601,14 +597,11 @@ export const openSource: Row[] = [
     when: both("2026"),
     what: both("Terminal-Bench-Science"),
     do: [
-      t(
-        "Zeyu Sun and I wrote two tasks for this public benchmark for AI agents. One asks for a lung nodule follow-up report based on CT images, and the other asks which genes are silenced by DNA methylation in lung tissue.",
-        "我与 Zeyu Sun 为这个公开的 AI 智能体基准测试合写了两道题。一道是根据 CT 影像撰写肺结节随访报告，另一道是找出肺组织中因 DNA 甲基化而沉默的基因。",
-      ),
+      t("We contributed two tasks to this benchmark.", "我们为这个基准测试贡献了两道题。"),
     ],
     go: [
-      { label: t("Lung nodules", "肺结节"), href: "https://github.com/harbor-framework/terminal-bench-science/tree/main/tasks/life-sciences/medicine/lung-nodule-followup" },
-      { label: t("DNA methylation", "DNA 甲基化"), href: "https://github.com/harbor-framework/terminal-bench-science/tree/main/tasks/life-sciences/biology/lung-methylation-silencing" },
+      { label: both("lung-nodule-followup"), href: "https://github.com/harbor-framework/terminal-bench-science/tree/main/tasks/life-sciences/medicine/lung-nodule-followup" },
+      { label: both("lung-methylation-silencing"), href: "https://github.com/harbor-framework/terminal-bench-science/tree/main/tasks/life-sciences/biology/lung-methylation-silencing" },
     ],
   },
   {
