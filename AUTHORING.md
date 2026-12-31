@@ -54,9 +54,15 @@ the home page. Its picture is the whole window, 1400x1063 WebP, in
 `public/img/projects/`. With a dark look of its own, add `<name>-night.webp` and
 `night: true`; without one, the light picture is dimmed a little at night.
 
-`public/bay-72/` and `public/seeds/` are the output of their own projects. Change
-them there and copy the output here. They read this site's day/night choice
-(`ink-mode`) and language (`ink-lang`) from localStorage.
+Some projects are whole pages inside this site. Each is the output of its own
+folder on Yiheng's Mac: change it there and copy the output here.
+
+| Here, under `public/` | From `~/Developer/` | Language in the address |
+| --- | --- | --- |
+| `bay-72/`, `seeds/` | their own projects | `?lang=`; without it they read this site's `ink-mode` and `ink-lang` from localStorage |
+| `xuanji/index.html` | `xuanji/site/xuanji.html` | `?lang=en&tour=1`, `?lang=zh` (the tour opens by itself) |
+| `tromso-window/` | `tromso-window/site/` | `?lang=en`, `?lang=zh` |
+| `ten-bamboo/` | `one-print/site/` | `?lang=en`, `?lang=zh` |
 
 ## A photograph
 

@@ -48,6 +48,9 @@ dist
 !/public/resume.pdf
 !/public/bay-72/
 !/public/seeds/
+!/public/xuanji/
+!/public/tromso-window/
+!/public/ten-bamboo/
 
 # Camera originals staged for `npm run photos`. Full-size and EXIF-bearing —
 # never committed, never published. The optimized, EXIF-stripped copies the
