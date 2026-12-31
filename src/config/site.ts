@@ -149,19 +149,9 @@ export const projects: Project[] = [
     go: open("/seeds/?lang=en", "/seeds/?lang=zh"),
   },
   {
-    img: t("tromso-en", "tromso-zh"),
-    night: true,
-    home: true,
-    name: t("A window in Tromsø", "特罗姆瑟的窗"),
-    line: t(
-      "The page draws the view from a mountain above Tromsø, Norway, at this moment, using terrain, the positions of the sun and moon, and forecasts of the weather and northern lights. Drag sideways to change the time, up or down to change the date.",
-      "挪威特罗姆瑟一座山上此刻的景色，由程序根据地形、日月位置、天气和极光预报画出。左右拖动改时间，上下拖动改日期。",
-    ),
-    go: open("/tromso-window/?lang=en", "/tromso-window/?lang=zh"),
-  },
-  {
     img: t("xuanji-en", "xuanji-zh"),
     night: true,
+    home: true,
     name: t("Xuanji Tu, a poem woven as a square", "璇玑图"),
     line: t(
       "The page shows how to read an old Chinese poem of 841 characters, woven as a square and said to be by Su Hui, who lived in the 4th century. You can then draw a thread across the characters to find other poems.",

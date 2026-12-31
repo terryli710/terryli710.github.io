@@ -60,7 +60,6 @@ folder on Yiheng's Mac: change it there and copy the output here.
 | --- | --- | --- |
 | `bay-72/`, `seeds/` | their own projects | `?lang=`; without it they read this site's `ink-mode` and `ink-lang` from localStorage |
 | `xuanji/index.html` | `xuanji/site/xuanji.html` | `?lang=en&tour=1`, `?lang=zh` (the tour opens by itself) |
-| `tromso-window/` | `tromso-window/site/` | `?lang=en`, `?lang=zh` |
 | `ten-bamboo/` | `one-print/site/` | `?lang=en`, `?lang=zh` |
 
 ## A photograph
