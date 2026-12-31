@@ -137,29 +137,10 @@ export const projects: Project[] = [
     go: open("/bay-72/?lang=en", "/bay-72/?lang=zh"),
   },
   {
-    img: t("lineage-en", "lineage-zh"),
-    home: true,
-    name: t("Scholar Lineage", "学术世系"),
-    line: t(
-      "Given a scholar’s name, the site draws their doctoral advisors and earlier generations of advisors going back centuries. It uses data from Wikidata.",
-      "输入学者姓名后，网站用 Wikidata 数据画出博士导师谱系，逐代向上追溯数百年。",
-    ),
-    go: open("https://scholar-lineage.pages.dev/", "https://scholar-lineage.pages.dev/?lang=zh"),
-  },
-  {
-    img: both("lab"),
-    home: true,
-    name: both("lab-finder"),
-    line: t(
-      "The site maps 20 labs that published on your research question in the past year. It marks labs with active NIH grants.",
-      "输入研究问题后，地图列出近一年发表相关论文的 20 家实验室，并标出仍获 NIH 资助的实验室。",
-    ),
-    go: open("https://lab-finder.pages.dev/"),
-  },
-  {
     // public/seeds/ is the output of its own project: change it there and copy it over.
     img: t("seeds-en", "seeds-zh"),
     night: true,
+    home: true,
     name: t("With medical images, is AI too sure of itself?", "对于医学影像，AI 会不会过度“确信”？"),
     line: t(
       "This interactive page uses a CT scan of a box of sunflower seeds as an example. As the image gets noisier, five AI models try to find the emptiest seed and report how sure they are.",
@@ -167,9 +148,20 @@ export const projects: Project[] = [
     ),
     go: open("/seeds/?lang=en", "/seeds/?lang=zh"),
   },
-  // The next three are the output of their own projects too; AUTHORING.md says which.
+  {
+    img: t("tromso-en", "tromso-zh"),
+    night: true,
+    home: true,
+    name: t("A window in Tromsø", "特罗姆瑟的窗"),
+    line: t(
+      "The page draws the view from a mountain above Tromsø, Norway, at this moment, using terrain, the positions of the sun and moon, and forecasts of the weather and northern lights. Drag sideways to change the time, up or down to change the date.",
+      "挪威特罗姆瑟一座山上此刻的景色，由程序根据地形、日月位置、天气和极光预报画出。左右拖动改时间，上下拖动改日期。",
+    ),
+    go: open("/tromso-window/?lang=en", "/tromso-window/?lang=zh"),
+  },
   {
     img: t("xuanji-en", "xuanji-zh"),
+    night: true,
     name: t("Xuanji Tu, a poem woven as a square", "璇玑图"),
     line: t(
       "The page shows how to read an old Chinese poem of 841 characters, woven as a square and said to be by Su Hui, who lived in the 4th century. You can then draw a thread across the characters to find other poems.",
@@ -187,13 +179,22 @@ export const projects: Project[] = [
     go: open("/ten-bamboo/?lang=en", "/ten-bamboo/?lang=zh"),
   },
   {
-    img: t("tromso-en", "tromso-zh"),
-    name: t("A window in Tromsø", "特罗姆瑟的窗"),
+    img: t("lineage-en", "lineage-zh"),
+    name: t("Scholar Lineage", "学术世系"),
     line: t(
-      "The page draws the view from a mountain above Tromsø, Norway, at this moment, using terrain, the positions of the sun and moon, and forecasts of the weather and northern lights. Drag sideways to change the time, up or down to change the date.",
-      "挪威特罗姆瑟一座山上此刻的景色，由程序根据地形、日月位置、天气和极光预报画出。左右拖动改时间，上下拖动改日期。",
+      "Given a scholar’s name, the site draws their doctoral advisors and earlier generations of advisors going back centuries. It uses data from Wikidata.",
+      "输入学者姓名后，网站用 Wikidata 数据画出博士导师谱系，逐代向上追溯数百年。",
     ),
-    go: open("/tromso-window/?lang=en", "/tromso-window/?lang=zh"),
+    go: open("https://scholar-lineage.pages.dev/", "https://scholar-lineage.pages.dev/?lang=zh"),
+  },
+  {
+    img: both("lab"),
+    name: both("lab-finder"),
+    line: t(
+      "The site maps 20 labs that published on your research question in the past year. It marks labs with active NIH grants.",
+      "输入研究问题后，地图列出近一年发表相关论文的 20 家实验室，并标出仍获 NIH 资助的实验室。",
+    ),
+    go: open("https://lab-finder.pages.dev/"),
   },
 ];
 
