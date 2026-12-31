@@ -54,7 +54,9 @@ the home page. Its picture is the whole window, 1400x1063 WebP, in
 `night: true`; without one, the light picture stays as it is at night.
 
 Some projects are whole pages inside this site. Each is the output of its own
-folder on Yiheng's Mac: change it there and copy the output here.
+folder on Yiheng's Mac: change it there and copy the output here. The build adds
+the link back to this site at their top left (`public/way-home.js`) to every
+folder under `public/` that has an `index.html`, so keep that corner free.
 
 | Here, under `public/` | From `~/Developer/` | Language in the address |
 | --- | --- | --- |

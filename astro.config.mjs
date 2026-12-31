@@ -1,3 +1,4 @@
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
@@ -20,13 +21,32 @@ const moved = {
 };
 const url = "https://terryli710.github.io";
 
+// Whole pages made elsewhere and copied into public/: every folder there that has
+// an index.html. Each gets the link back to this site (public/way-home.js).
+const projectPages = readdirSync("public").filter((name) => existsSync(`public/${name}/index.html`));
+const wayHome = {
+  name: "way-home",
+  hooks: {
+    "astro:build:done": ({ dir }) => {
+      for (const page of projectPages) {
+        const file = new URL(`${page}/index.html`, dir);
+        const html = readFileSync(file, "utf8");
+        const end = html.lastIndexOf("</body>");
+        const at = end < 0 ? html.length : end;
+        writeFileSync(file, `${html.slice(0, at)}<script src="/way-home.js"></script>\n${html.slice(at)}`);
+      }
+    },
+  },
+};
+
 export default defineConfig({
   site: url,
   redirects: moved,
   integrations: [
     mdx(),
+    wayHome,
     sitemap({
-      customPages: ["bay-72", "seeds", "xuanji", "suzhou-numerals", "ten-bamboo"].map((page) => `${url}/${page}/`),
+      customPages: projectPages.map((page) => `${url}/${page}/`),
       filter: (page) => !page.includes("/404"),
     }),
   ],

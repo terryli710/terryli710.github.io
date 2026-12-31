@@ -50,6 +50,7 @@ dist
 !/public/seeds/
 !/public/xuanji/
 !/public/suzhou-numerals/
+!/public/way-home.js
 !/public/ten-bamboo/
 
 # Camera originals staged for `npm run photos`. Full-size and EXIF-bearing —

@@ -123,4 +123,8 @@
  #t-go{padding:8px 0 max(10px,env(safe-area-inset-bottom))}#t-go button{padding:6px 16px}
  #t-own{--z:min(24vh,calc(42vw/var(--n)))}
 }
+@media (max-width:820px),(max-width:1040px) and (orientation:portrait),(max-width:1040px) and (max-height:600px){      /* the link home of the personal site, at the top left: the written price stands below it */
+ :root:has(#way-home) .own #t-write{container-type:size;padding-top:50px}
+ :root:has(#way-home) #t-own{--z:min(13.5dvh,calc((100cqh - 92px)/1.9),calc(84cqw/var(--n)))}
+}
 @media (prefers-reduced-motion:reduce){#t-own mask path{animation:none;stroke-dashoffset:0}}

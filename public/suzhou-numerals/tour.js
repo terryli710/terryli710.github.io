@@ -29,11 +29,22 @@
     const p = P[stop.paper], b = small() && stop.small || stop.box, whole = b[2] === p.w && b[3] === p.h;
     let s = Math.min(w / b[2], h / b[3]);
     if (whole) { const c = Math.max(w / p.w, h / p.h); s = c / s < 1.15 ? c : s * .95; }      // fill the stage when little is lost, else leave a margin
-    return hold({ s, x: b[0] + b[2] / 2, y: b[1] + b[3] / 2 }, p);
+    return aside(hold({ s, x: b[0] + b[2] / 2, y: b[1] + b[3] / 2 }, p), stop, p);
   }
   function hold(c, p) {                                          // the paper never leaves the stage
     const mid = (v, size, view) => view >= size ? size / 2 : Math.max(view / 2, Math.min(size - view / 2, v));
     return { s: c.s, x: mid(c.x, p.w, w / c.s), y: mid(c.y, p.h, h / c.s) };
+  }
+  // on the personal site a link home stands in the top left corner of the picture: the amounts move right or down for it, and get smaller only when there is no other way
+  function aside(c, stop, p) {
+    const a = $('way-home'); if (!a) return c;
+    const r = a.getBoundingClientRect(), q = stage.getBoundingClientRect(), kx = r.right - q.left + 4, ky = r.bottom - q.top + 4;
+    const at = (b, v) => [(b[0] - v.x) * v.s + w / 2, (b[1] - v.y) * v.s + h / 2, b[2] * v.s, b[3] * v.s], within = (v) => (b) => { const [x, y, bw, bh] = at(b, v); return x >= 0 && y >= 0 && x + bw <= w && y + bh <= h; };
+    const tags = (stop.lines === 'all' ? p.lines : (stop.lines || []).map((i) => p.lines[i])).map((l) => [l.box, l.under ? 0 : 21]);      // 21 high and up to 66 wide: the small figure above an open amount
+    const all = tags.concat((stop.frames || []).map((i) => [p.lines[i].box, 0]), stop.sum ? [[p.sum, 0]] : []).filter(([b]) => within(c)(b));
+    const free = (v) => all.every(([b, up]) => { const [x, y, bw] = at(b, v); return within(v)(b) && (x >= kx || y >= ky) && (!up || x - Math.max(0, 66 - bw) / 2 >= kx || y - up >= ky); });
+    for (let z = 1; z > .7; z -= .04) for (let d = 0; d <= 100; d += 5) for (const [dx, dy] of [[d, 0], [0, d], [d, d]]) { const s = c.s * z, v = hold({ s, x: c.x - dx / s, y: c.y - dy / s }, p); if (free(v)) return v; }
+    return c;
   }
   const least = () => Math.min(aim(STOPS[at]).s, Math.min(w / paper().w, h / paper().h) * .95), most = () => Math.max(aim(STOPS[at]).s * 1.6, 2.4);
   function put() {
@@ -185,7 +196,7 @@
     if (e.key === 'Escape') close(); else if (typing && e.key === 'Enter') e.target.blur();
     else if (!typing && (e.key === 'ArrowRight' || e.key === 'PageDown')) { e.preventDefault(); on(); } else if (!typing && (e.key === 'ArrowLeft' || e.key === 'PageUp') && at) { e.preventDefault(); show(at - 1); }
   });
-  addEventListener('resize', () => { if (!box.hidden) size(); });
+  for (const e of ['resize', 'way-home']) addEventListener(e, () => { if (!box.hidden) size(); });
   window.tour = { start, close, show, stops: () => STOPS, state: () => ({ at, lang, told, open, cam, still: !raf, w, h, seen: [...seen[at]] }) };
   // another language: the same stop, the same amount open; the paper stays where it is, but on a phone its place has another height
   window.page.said(() => { speak(); if (box.hidden) return; const s = STOPS[at]; stage.setAttribute('aria-label', s.alt || ''); side(); mark(); if (stage.clientWidth !== Math.round(w) || stage.clientHeight !== Math.round(h)) size(); if (s.own) { own = ''; if (!typed) $('t-num').value = s.own; write(); } });
