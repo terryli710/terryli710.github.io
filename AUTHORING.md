@@ -38,7 +38,6 @@ other by name, so do not write a "中文版" line into the text.
 | `title`, `date` | the date sets the order; before 2022 goes under "Early notes" |
 | `description` | the line under the title |
 | `summary` | a shorter line for the blog page; the description is used without it |
-| `cover` | picture on the blog page, `/img/cover/<slug>.jpg`, about 900 px |
 | `math: true` | the post has `$...$` or `$$...$$` |
 | `draft: true` | not published |
 
@@ -52,7 +51,7 @@ other by name, so do not write a "中文版" line into the text.
 Add an entry to `projects` in `src/config/site.ts`; `home: true` also puts it on
 the home page. Its picture is the whole window, 1400x1063 WebP, in
 `public/img/projects/`. With a dark look of its own, add `<name>-night.webp` and
-`night: true`; without one, the light picture is dimmed a little at night.
+`night: true`; without one, the light picture stays as it is at night.
 
 `public/bay-72/` and `public/seeds/` are the output of their own projects. Change
 them there and copy the output here. They read this site's day/night choice

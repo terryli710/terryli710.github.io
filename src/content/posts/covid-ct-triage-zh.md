@@ -6,7 +6,6 @@ tags: [medical imaging, covid-19, multimodal, radiomics, machine learning]
 categories: CASE
 draft: false
 summary: "这些模型结合胸部 CT、入院记录和化验结果。"
-cover: /img/cover/covid-ct-triage.jpg
 ---
 
 

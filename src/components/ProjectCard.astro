@@ -15,7 +15,7 @@ const out = (href: string) => (href.startsWith("/") ? {} : { target: "_blank", r
 
 <article class="pj">
   <a class="win" href={first} {...out(first)} tabindex="-1" aria-hidden="true">
-    <img class:list={[p.night && "d", !p.night && "pale"]} src={`${img}.webp`} width="1400" height="1063" alt="" loading="lazy" />
+    <img class={p.night ? "d" : undefined} src={`${img}.webp`} width="1400" height="1063" alt="" loading="lazy" />
     {p.night && <img class="n" src={`${img}-night.webp`} width="1400" height="1063" alt="" loading="lazy" />}
   </a>
   <div class="tx">

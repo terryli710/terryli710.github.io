@@ -6,7 +6,6 @@ tags: [medical imaging, self-supervised learning, lung cancer, representation le
 categories: CASE
 draft: false
 summary: "一个 3D 变分自编码器在不使用结局标签的情况下，从 CT 影像中学到了肺部病灶的特征。"
-cover: /img/cover/lung-lesion-vae.jpg
 ---
 
 

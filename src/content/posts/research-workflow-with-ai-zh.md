@@ -6,7 +6,6 @@ tags: [medical imaging, research, evaluation, ai, workflow]
 categories: NOTE
 draft: false
 summary: "我怎么用 AI 规划、跑实验和写报告，以及为什么分数好的模型，到了医院不一定有用。"
-cover: /img/cover/research-workflow-with-ai.jpg
 ---
 
 

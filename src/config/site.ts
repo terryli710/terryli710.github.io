@@ -51,11 +51,17 @@ export const ui = {
   allPosts: t("All posts", "全部文章"),
   allPhotos: t("All photos", "全部照片"),
   post: t("Post", "文章"),
-  more: t("More papers and abstracts", "其他论文和会议摘要"),
+  more: t("Other papers", "其他论文"),
+  abstracts: t("Conference abstracts", "会议摘要"),
+  papers: t("Papers", "论文"),
   talks: t("Talks", "讲座"),
   resume: t("Résumé (PDF)", "简历（PDF）"),
   experience: t("Experience", "经历"),
   education: t("Education", "教育"),
+  openSource: t("Open source", "开源"),
+  teaching: t("Talks and teaching", "讲座和教学"),
+  review: t("Peer review", "审稿"),
+  skills: t("Skills", "技能"),
   contents: t("Contents", "目录"),
   older: t("Older", "上一篇"),
   newer: t("Newer", "下一篇"),
@@ -166,15 +172,23 @@ export const projects: Project[] = [
 export interface Paper {
   year: string;
   title: L;
+  /** Authors in the order of the paper; "Y. Li" is set in bold. On the CV page only. */
+  by?: string;
   venue: L;
-  /** Left out when there is no public page. */
-  href?: string;
+  /** Volume and pages, or the preprint number. On the CV page only. */
+  cite?: string;
+  href: string;
   line?: L;
-  /** A picture under public/img/cover/. */
-  img?: string;
+  /** Other places to read it: a preprint, the code. */
+  more?: { label: L; href: string }[];
   /** The blog post about it, without -zh. */
   post?: string;
+  /** Also on the home page. */
+  home?: boolean;
 }
+
+const arxiv = (id: string) => ({ label: t("arXiv", "arXiv 预印本"), href: `https://arxiv.org/abs/${id}` });
+const code = (href: string) => ({ label: t("Code", "代码"), href });
 
 export const papers: Paper[] = [
   {
@@ -184,8 +198,11 @@ export const papers: Paper[] = [
       "Benchmarking classification tasks of chest X-ray AI across multinational public and private datasets",
       "基于多国公开与非公开数据集的胸部 X 线 AI 分类任务基准评估",
     ),
-    venue: t("arXiv preprint, co-first author", "arXiv 预印本，共同第一作者"),
+    by: "Q. Xu, Y. Li, W. Zhao, …, O. Gevaert",
+    venue: t("arXiv preprint", "arXiv 预印本"),
+    cite: "2505.16027",
     href: "https://arxiv.org/abs/2505.16027",
+    home: true,
     line: t(
       "We tested ten published chest X-ray classification models on 12 datasets from six countries. With sensitivity fixed at 95%, even the best models correctly classified only about a third of the exams without the finding as negative, and most models performed worse on hospital datasets than on public benchmarks.",
       "我们在来自六个国家的 12 个数据集上测试了 10 个已发表的胸片分类模型。灵敏度固定为 95% 时，即使表现最好的模型也只能将约三分之一实际无该征象的检查正确判为阴性，而大多数模型在医院数据集上的表现比在公开基准数据集上差。",
@@ -198,7 +215,10 @@ export const papers: Paper[] = [
       "Supervised pre-training on intermediate phenotypes improves glaucoma detection",
       "以中间表型做有监督预训练，提升青光眼检测",
     ),
+    by: "Y. Li, F. Carrillo-Perez, A. M. Al Owaifeer, M. Alawad, O. Gevaert",
     venue: t("medRxiv preprint", "medRxiv 预印本"),
+    cite: "2025.04.22.25326210",
+    home: true,
     href: "https://doi.org/10.1101/2025.04.22.25326210",
     line: t(
       "Pre-training on a clinically meaningful marker, the vertical cup-to-disc ratio, then transferring to six independent cohorts.",
@@ -206,26 +226,66 @@ export const papers: Paper[] = [
     ),
   },
   {
+    year: "2025",
+    title: t(
+      "Comparative analysis of machine learning models for lung cancer mutation detection and staging using 3D CT scans",
+      "用三维 CT 检测肺癌突变和分期：机器学习模型的比较",
+    ),
+    by: "Y. Li, F. Carrillo-Perez, M. Alawad, O. Gevaert",
+    venue: t("arXiv preprint", "arXiv 预印本"),
+    cite: "2505.22592",
+    href: "https://arxiv.org/abs/2505.22592",
+    home: true,
+    line: t(
+      "We compared two models using 3D CT scans of lung nodules from two cohorts. The model pre-trained on tumor images was better at detecting KRAS and EGFR mutations, and the self-supervised model performed well on T staging.",
+      "我们用两个队列的肺结节三维 CT 影像比较了两种模型。在肿瘤影像上预训练的模型更善于检出 KRAS 和 EGFR 突变，自监督模型在 T 分期任务中表现良好。",
+    ),
+  },
+  {
     year: "2024",
     title: t("A 3D lung lesion variational autoencoder", "三维肺部病灶变分自编码器"),
+    by: "Y. Li, C. Y. Sadée, F. Carrillo-Perez, H. M. Selby, A. H. Thieme, O. Gevaert",
     venue: both("Cell Reports Methods"),
+    cite: "4(2): 100695",
+    home: true,
     href: "https://doi.org/10.1016/j.crmeth.2024.100695",
     line: t(
       "A 3D variational autoencoder learned lung lesion features from CT scans without outcome labels, and those features held up against radiomics for predicting clinical outcomes.",
       "一个 3D 变分自编码器在不使用结局标签的情况下，从 CT 影像中学到了肺部病灶的特征。在预测临床结局时，这些特征的表现和影像组学相当。",
     ),
-    img: "lung-lesion-vae.jpg",
     post: "lung-lesion-vae",
   },
   {
     year: "2023",
-    title: t("Multi-contrast MRI registration with a realistic flow field", "带真实形变场的多对比度 MRI 配准"),
-    venue: both("ISMRM 2023"),
-    href: "https://archive.ismrm.org/2023/4343.html",
-    line: t(
-      "SynthMorph ported to PyTorch, with Jacobian and cycle-consistency losses against unrealistic flow fields.",
-      "把 SynthMorph 移植到 PyTorch，用雅可比与循环一致性损失抑制不真实的形变场。",
+    title: t(
+      "Machine-learning-based head impact subtyping based on the spectral densities of the measurable head kinematics",
+      "基于可测头部运动学量的谱密度与机器学习的头部撞击亚型划分",
     ),
+    by: "X. Zhan, Y. Li, Y. Liu, …, D. B. Camarillo",
+    venue: both("Journal of Sport and Health Science"),
+    cite: "12(5): 619-629",
+    href: "https://doi.org/10.1016/j.jshs.2023.03.003",
+    line: t(
+      "Using head motion frequencies, a classifier distinguished among head impacts in football, car crashes, and mixed martial arts with a median accuracy of 96% across 3,262 impacts. Models built for each impact type estimated brain strain more accurately.",
+      "分类器根据头部运动的频率区分美式橄榄球、车祸和综合格斗中的头部撞击，在 3,262 次撞击中的分类准确率中位数为 96%。按撞击类型分别建模后，脑应变估计更准确。",
+    ),
+    more: [arxiv("2104.09082")],
+  },
+  {
+    year: "2022",
+    title: t(
+      "Piecewise multivariate linearity between kinematic features and cumulative strain damage measure (CSDM) across different types of head impacts",
+      "不同类型头部撞击下运动学特征与累积应变损伤度量（CSDM）之间的分段多元线性关系",
+    ),
+    by: "X. Zhan, Y. Li, Y. Liu, …, D. B. Camarillo",
+    venue: both("Annals of Biomedical Engineering"),
+    cite: "50(11): 1596-1607",
+    href: "https://doi.org/10.1007/s10439-022-03020-0",
+    line: t(
+      "No single linear model captures the relationship between head motion and brain strain across all head impacts. After we grouped 3,161 impacts by head motion, a separate linear model for each group gave more accurate estimates.",
+      "单一线性模型无法描述所有头部撞击中头部运动与脑应变的关系。将 3,161 次撞击按头部运动方式分组，每组分别拟合线性模型后，脑应变估计更准确。",
+    ),
+    more: [arxiv("2108.03498")],
   },
   {
     year: "2021",
@@ -233,44 +293,108 @@ export const papers: Paper[] = [
       "AI-based analysis of CT images for rapid triage of COVID-19 patients",
       "基于人工智能的 CT 影像分析，用于 COVID-19 患者快速分诊",
     ),
+    by: "Q. Xu, X. Zhan, Z. Zhou, Y. Li, …, G. Lu",
     venue: both("npj Digital Medicine"),
+    cite: "4: 75",
+    home: true,
+    more: [code("https://github.com/terryli710/COVID_19_Rapid_Triage_Risk_Predictor")],
     href: "https://doi.org/10.1038/s41746-021-00446-z",
     line: t(
       "Models that combine chest CT, admission records and lab results to flag which patients were likely to need intensive care, a ventilator, or not survive.",
       "这些模型结合胸部 CT、入院记录和化验结果，用来标出哪些患者可能需要重症监护、需要呼吸机，或者可能无法存活。",
     ),
-    img: "covid-ct-triage.jpg",
     post: "covid-ct-triage",
+  },
+  {
+    year: "2021",
+    title: t(
+      "The relationship between brain injury criteria and brain strain across different types of head impacts can be different",
+      "脑损伤判据与脑应变的关系可能因头部撞击类型而异",
+    ),
+    by: "X. Zhan, Y. Li, Y. Liu, …, D. B. Camarillo",
+    venue: both("Journal of the Royal Society Interface"),
+    cite: "18(179): 20210260",
+    href: "https://doi.org/10.1098/rsif.2021.0260",
+    line: t(
+      "We tested 18 brain injury criteria on five datasets. The same value of a criterion can mean a different brain strain in a car crash than in football, so a criterion should be used with care outside the type of impact it was made for.",
+      "我们在五个数据集上检验了 18 种脑损伤判据。同一判据的相同数值，在车祸和美式橄榄球的头部撞击中可能对应不同的脑应变，因此将判据用于其他撞击类型时应谨慎。",
+    ),
+    more: [arxiv("2012.10006")],
+  },
+  {
+    year: "2021",
+    title: t(
+      "Predictive factors of kinematics in traumatic brain injury from head impacts based on statistical interpretation",
+      "基于统计解读的头部撞击所致创伤性脑损伤的运动学预测因素",
+    ),
+    by: "X. Zhan, Y. Li, Y. Liu, …, D. B. Camarillo",
+    venue: both("Annals of Biomedical Engineering"),
+    cite: "49(10): 2901-2913",
+    href: "https://doi.org/10.1007/s10439-021-02813-z",
+    line: t(
+      "We compared measures of head rotation as predictors of brain strain in head impacts from football, mixed martial arts, car crashes, and lab tests. Angular acceleration was the best predictor for most impacts.",
+      "我们比较了头部旋转的不同运动指标对脑应变的预测能力，数据来自美式橄榄球、综合格斗、车祸和实验室试验中的头部撞击。在大多数撞击中，角加速度的预测效果最好。",
+    ),
+    more: [arxiv("2102.05020")],
   },
 ];
 
-// Only on the research page.
+// The next two lists are on the research page and the CV page.
 export const morePapers: Paper[] = [
   {
-    year: "2023",
+    year: "2025",
     title: t(
-      "Machine-learning-based head impact subtyping based on the spectral densities of the measurable head kinematics",
-      "基于可测头部运动学量的谱密度与机器学习的头部冲击亚型划分",
+      "Brain tumor segmentation using deep learning: high performance with minimized MRI data",
+      "用深度学习分割脑肿瘤：减少 MRI 序列仍保持高性能",
     ),
-    venue: both("Journal of Sport and Health Science"),
-    href: "https://doi.org/10.1016/j.jshs.2023.03.003",
+    by: "J. Huang, B. Yagmurlu, …, Y. Li, M. Iv, H. Itakura",
+    venue: both("Frontiers in Radiology"),
+    cite: "5: 1616293",
+    href: "https://doi.org/10.3389/fradi.2025.1616293",
   },
   {
-    year: "2022",
+    year: "2025",
     title: t(
-      "Piecewise multivariate linearity between kinematic features and cumulative strain damage measure (CSDM) across different types of head impacts",
-      "不同类型头部冲击下运动学特征与累积应变损伤度量（CSDM）之间的分段多元线性关系",
+      "Physician-level classification performance across multiple imaging domains with a diagnostic medical foundation model and a large dataset of annotated medical images",
+      "基于医学诊断基础模型和大规模标注影像数据集，在多个影像领域达到医生水平的分类表现",
     ),
+    by: "A. H. Thieme, T. Miri, A. R. Marra, T. Kobayashi, G. Rodriguez-Nava, Y. Li, …, O. Gevaert",
+    venue: t("medRxiv preprint", "medRxiv 预印本"),
+    cite: "2025.05.30.25328646",
+    href: "https://www.medrxiv.org/content/10.1101/2025.05.30.25328646v1",
+  },
+  {
+    year: "2021",
+    title: t(
+      "Time window of head impact kinematics measurement for calculation of brain strain and strain rate in American football",
+      "美式橄榄球中计算脑应变与应变率所需的头部撞击运动学测量时间窗",
+    ),
+    by: "Y. Liu, A. G. Domel, …, X. Zhan, Y. Li, …, D. B. Camarillo",
     venue: both("Annals of Biomedical Engineering"),
-    href: "https://doi.org/10.1007/s10439-022-03020-0",
+    cite: "49(10): 2791-2804",
+    href: "https://doi.org/10.1007/s10439-021-02821-z",
   },
   {
-    year: "2022",
+    year: "2021",
     title: t(
-      "Deep learning quality control for multi-contrast brain MRI alignment",
-      "多对比度脑 MRI 对齐的深度学习质量控制",
+      "Photosynthesis and related physiological parameters differences affected the isoprene emission rate among 10 typical tree species in subtropical metropolises",
+      "光合作用及相关生理参数的差异影响亚热带大城市 10 种典型树种的异戊二烯排放速率",
     ),
-    venue: both("RSNA 2022"),
+    by: "J. Lyu, F. Xiong, N. Sun, Y. Li, C. Liu, S. Yin",
+    venue: both("International Journal of Environmental Research and Public Health"),
+    cite: "18(3): 954",
+    href: "https://doi.org/10.3390/ijerph18030954",
+  },
+];
+
+export const abstracts: Paper[] = [
+  {
+    year: "2023",
+    title: t("Multi-contrast MRI registration with a realistic flow field", "带真实形变场的多对比度 MRI 配准"),
+    by: "Y. Li, R. Chamberlain",
+    venue: both("ISMRM 2023"),
+    cite: "no. 4343",
+    href: "https://archive.ismrm.org/2023/4343.html",
   },
   {
     year: "2022",
@@ -278,7 +402,9 @@ export const morePapers: Paper[] = [
       "Detection of misalignments between multi-contrast brain MR datasets using deep learning",
       "用深度学习检测多对比度脑部 MR 数据之间的错配",
     ),
+    by: "Y. Li, B. Duffy, K. Datta",
     venue: both("ASNR 2022"),
+    cite: "no. 1455",
     href: "https://www.asnr.org/wp-content/uploads/2024/09/ASNR22-Proceedings_09.17.24.pdf#page=260",
   },
   {
@@ -287,35 +413,10 @@ export const morePapers: Paper[] = [
       "QC of image registration using a DL network trained using only synthetic images",
       "仅用合成图像训练的深度学习网络实现图像配准质量控制",
     ),
+    by: "Y. Li",
     venue: both("ISMRM 2022"),
+    cite: "no. 1880",
     href: "https://archive.ismrm.org/2022/1880.html",
-  },
-  {
-    year: "2021",
-    title: t(
-      "The relationship between brain injury criteria and brain strain across different types of head impacts can be different",
-      "脑损伤判据与脑应变的关系可能因头部冲击类型而异",
-    ),
-    venue: both("Journal of the Royal Society Interface"),
-    href: "https://doi.org/10.1098/rsif.2021.0260",
-  },
-  {
-    year: "2021",
-    title: t(
-      "Time window of head impact kinematics measurement for calculation of brain strain and strain rate in American football",
-      "美式橄榄球中计算脑应变与应变率所需的头部冲击运动学测量时间窗",
-    ),
-    venue: both("Annals of Biomedical Engineering"),
-    href: "https://doi.org/10.1007/s10439-021-02821-z",
-  },
-  {
-    year: "2021",
-    title: t(
-      "Predictive factors of kinematics in traumatic brain injury from head impacts based on statistical interpretation",
-      "基于统计解读的头部冲击所致创伤性脑损伤的运动学预测因素",
-    ),
-    venue: both("Annals of Biomedical Engineering"),
-    href: "https://doi.org/10.1007/s10439-021-02813-z",
   },
 ];
 
@@ -323,7 +424,7 @@ export const talks: Paper[] = [
   {
     year: "2026",
     title: t("AI for Biomedicine", "生物医学中的人工智能"),
-    venue: both("OpenRefinery"),
+    venue: t("OpenRefinery, video", "OpenRefinery 录像"),
     href: "https://www.youtube.com/watch?v=Kz_LV64xKjE",
     post: "research-workflow-with-ai",
   },
@@ -337,7 +438,10 @@ export const role = t(
 interface Row {
   when: L;
   what: L;
-  where: L;
+  where?: L;
+  /** What was done there, one line each. */
+  do?: L[];
+  go?: { label: L; href: string }[];
 }
 
 export const jobs: Row[] = [
@@ -345,19 +449,76 @@ export const jobs: Row[] = [
     when: t("2023.09 - Now", "2023.09 - 至今"),
     what: t("Research Scientist, AI", "人工智能研究科学家"),
     where: t("Stanford Medicine, Gevaert Lab, Computational Medicine", "斯坦福医学院，计算医学部 Gevaert 实验室"),
+    do: [
+      t(
+        "Developing a foundation model for lung lesions on chest CT (manuscript in preparation).",
+        "正在开发用于胸部 CT 肺部病灶的基础模型（论文准备中）。",
+      ),
+      t(
+        "Tested ten published chest X-ray models on 12 datasets from six countries, including previously unpublished hospital data.",
+        "在来自六个国家的 12 个数据集上测试了 10 个已发表的胸片模型，数据集包括此前未公开的医院数据。",
+      ),
+      t(
+        "Pre-trained glaucoma models using a clinical measure of the optic disc and tested them on six independent cohorts.",
+        "以一项视盘临床测量指标预训练青光眼模型，并在六个独立队列中测试。",
+      ),
+      t(
+        "Compared models that predict lung cancer mutations and stage from 3D CT.",
+        "比较了基于三维 CT 预测肺癌基因突变和分期的模型。",
+      ),
+    ],
   },
   {
     when: both("2021.08 - 2023.08"),
     what: t("Deep Learning Research Scientist", "深度学习研究科学家"),
     where: t("Subtle Medical, Menlo Park, CA", "Subtle Medical，加州门洛帕克"),
+    do: [
+      t(
+        "Ported SynthMorph to PyTorch for 3D MRI registration and added loss functions to encourage realistic deformations (ISMRM 2023).",
+        "将三维 MRI 配准模型 SynthMorph 移植到 PyTorch，并加入约束形变的损失函数，使形变更符合实际（ISMRM 2023）。",
+      ),
+      t(
+        "Trained a registration quality control network solely on synthetic images to detect misaligned scans (ISMRM, ASNR and RSNA 2022).",
+        "仅用合成影像训练配准质控网络，以识别未对齐的扫描影像（ISMRM、ASNR 和 RSNA 2022）。",
+      ),
+      t(
+        "Used self-supervised keypoint detection to check which body regions a scan covers.",
+        "用自监督关键点检测检查扫描覆盖的解剖部位。",
+      ),
+    ],
+  },
+  {
+    when: both("2020.09 - 2021.06"),
+    what: t("Research Assistant", "助理研究员"),
+    where: t("Stanford AIMI, Chaudhari Lab", "斯坦福 AIMI 中心，Chaudhari 实验室"),
+    do: [
+      t(
+        "Worked with Akshay Chaudhari on a U-Net for vertebral segmentation on sagittal CT.",
+        "在 Akshay Chaudhari 教授指导下，用 U-Net 分割矢状位 CT 上的椎体。",
+      ),
+    ],
+  },
+  {
+    when: both("2020.06 - 2021.06"),
+    what: t("Research Assistant", "助理研究员"),
+    where: t("Stanford University, Gevaert Lab", "斯坦福大学，Gevaert 实验室"),
+    do: [
+      t(
+        "Developed a COVID-19 triage model using CT, clinical records and lab results from 1,662 patients and tested it on 700 patients from other hospitals. Also developed a 3D model that learns lung lesion shape and worked on pre-training across pathology, CT and health records.",
+        "结合 CT、临床记录和检验结果，基于 1,662 名患者的数据开发新冠分诊模型，并在其他医院的 700 名患者中测试。另开发了学习肺部病灶形态的三维模型，并开展了涵盖病理、CT 和电子病历的预训练。",
+      ),
+    ],
   },
   {
     when: both("2020.01 - 2021.06"),
     what: t("Research Assistant", "助理研究员"),
-    where: t(
-      "Stanford University: Gevaert Lab, Camarillo Lab, AIMI",
-      "斯坦福大学：Gevaert 实验室、Camarillo 实验室、AIMI 中心",
-    ),
+    where: t("Stanford University, Camarillo Lab, Bioengineering", "斯坦福大学生物工程系，Camarillo 实验室"),
+    do: [
+      t(
+        "Worked with David Camarillo on machine learning for head impacts and brain strain, which led to five papers.",
+        "跟随 David Camarillo 教授，用机器学习研究头部撞击与脑应变，共五篇论文。",
+      ),
+    ],
   },
 ];
 
@@ -368,8 +529,86 @@ export const schools: Row[] = [
     where: t("Stanford University", "斯坦福大学"),
   },
   {
+    when: both("2018.01 - 2018.05"),
+    what: t("International exchange program", "国际交流项目"),
+    where: t("University of California, Berkeley", "加州大学伯克利分校"),
+  },
+  {
     when: both("2015.09 - 2019.06"),
     what: t("B.Sc. Resource and Environmental Science", "资源与环境科学 理学学士"),
     where: t("Shanghai Jiao Tong University", "上海交通大学"),
+  },
+];
+
+export const openSource: Row[] = [
+  {
+    when: t("2023 - Now", "2023 - 至今"),
+    what: both("Task Card"),
+    do: [
+      t(
+        "Obsidian plugin for managing tasks, 4,000+ downloads.",
+        "Obsidian 任务管理插件，4,000+ 次下载。",
+      ),
+    ],
+    go: [code("https://github.com/terryli710/Obsidian-TaskCard")],
+  },
+  {
+    when: both("2026"),
+    what: both("Terminal-Bench-Science"),
+    do: [
+      t(
+        "Zeyu Sun and I wrote two tasks for this public benchmark for AI agents. One asks for a lung nodule follow-up report based on CT images, and the other asks which genes are silenced by DNA methylation in lung tissue.",
+        "我与 Zeyu Sun 为这个公开的 AI 智能体基准测试合写了两道题。一道是根据 CT 影像撰写肺结节随访报告，另一道是找出肺组织中因 DNA 甲基化而沉默的基因。",
+      ),
+    ],
+    go: [
+      { label: t("Lung nodules", "肺结节"), href: "https://github.com/harbor-framework/terminal-bench-science/pull/2435" },
+      { label: t("DNA methylation", "DNA 甲基化"), href: "https://github.com/harbor-framework/terminal-bench-science/pull/2436" },
+    ],
+  },
+  {
+    when: both("2021"),
+    what: t("COVID-19 triage", "新冠分诊模型"),
+    do: [
+      t(
+        "Code for the COVID-19 triage model, written with the paper’s co-authors.",
+        "与论文合作者共同编写的新冠分诊模型代码。",
+      ),
+    ],
+    go: [code("https://github.com/terryli710/COVID_19_Rapid_Triage_Risk_Predictor")],
+  },
+];
+
+export const teaching: Row[] = [
+  {
+    when: both("2026.09"),
+    what: t("AI for Biomedicine", "生物医学中的人工智能"),
+    where: t("Talk at OpenRefinery", "OpenRefinery 讲座"),
+    go: [{ label: t("Video", "录像"), href: "https://www.youtube.com/watch?v=Kz_LV64xKjE" }],
+  },
+  {
+    when: t("Autumn 2024", "2024 秋"),
+    what: t("Guest lecture on data fusion in medical imaging", "客座讲课：医学影像中的数据融合"),
+    where: t("Stanford University, Machine Learning Approaches for Data Fusion in Biomedicine (BIOMEDIN 221)", "斯坦福大学，Machine Learning Approaches for Data Fusion in Biomedicine（BIOMEDIN 221）"),
+  },
+];
+
+export const review = {
+  when: both("2025 - 2026"),
+  text: t(
+    "Reviewed 36 manuscripts for 19 journals, including Scientific Reports, BMC Medical Imaging, BMC Medical Informatics and Decision Making, Computer Methods and Programs in Biomedicine, and npj Cardiovascular Health.",
+    "为 19 种期刊审阅了 36 篇稿件，期刊包括 Scientific Reports、BMC Medical Imaging、BMC Medical Informatics and Decision Making、Computer Methods and Programs in Biomedicine 和 npj Cardiovascular Health。",
+  ),
+};
+
+export const skills: { what: L; list: L }[] = [
+  { what: t("Languages", "编程语言"), list: both("Python, C++, R, SQL, Bash") },
+  { what: t("Tools", "工具"), list: both("PyTorch, PyTorch Lightning, MONAI, Hugging Face Transformers, scikit-learn, OpenCV, Docker, Slurm") },
+  {
+    what: t("Methods", "方法"),
+    list: t(
+      "Self-supervised learning, vision-language models, multimodal fusion, generative models (VAE, diffusion), 3D registration and segmentation, radiomics, survival analysis",
+      "自监督学习、视觉语言模型、多模态融合、生成模型（VAE、扩散模型）、三维配准与分割、影像组学、生存分析",
+    ),
   },
 ];

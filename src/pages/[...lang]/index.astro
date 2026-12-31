@@ -36,7 +36,7 @@ const portrait = t("Yiheng Li at Lake Tahoe with a camera", "李易恒在太浩�
 
   <section class="in two">
     <div class="sh"><h2>{t("Research", "研究")[lang]}</h2><a class="lk" href={at(lang, "/research/")}>{ui.allPapers[lang]}</a></div>
-    <div>{papers.map((paper) => <PaperRow paper={paper} lang={lang} />)}</div>
+    <div>{papers.filter((p) => p.home).map((paper) => <PaperRow paper={paper} lang={lang} plain />)}</div>
   </section>
 
   <section class="in">

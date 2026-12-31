@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { site, jobs, schools, role, ui } from "../../config/site";
+import PaperRow from "../../components/PaperRow.astro";
+import { site, jobs, schools, papers, morePapers, abstracts, openSource, teaching, review, skills, role, ui } from "../../config/site";
 import { me } from "../../config/me";
 import { langOf, langPaths, t } from "../../config/i18n";
 
@@ -10,10 +11,16 @@ export function getStaticPaths() {
 
 const lang = langOf(Astro.params.lang);
 const alt = t("Yiheng Li at Lake Tahoe with a film camera", "李易恒在太浩湖边，挂着胶片相机");
-const parts = [
+const rows = [
   { title: ui.experience, rows: jobs },
   { title: ui.education, rows: schools },
 ];
+const later = [
+  { title: ui.openSource, rows: openSource },
+  { title: ui.teaching, rows: teaching },
+];
+const byYear = [...papers, ...morePapers].sort((a, b) => Number(b.year) - Number(a.year));
+const out = { target: "_blank", rel: "noopener" };
 ---
 
 <Base lang={lang} path="/cv/" title={t("CV", "履历")[lang]}>
@@ -23,22 +30,45 @@ const parts = [
       <h1>{site.name[lang]}</h1>
       <p>{role[lang]}</p>
       <p class="kd"><a class="lk" href={me.resume}>{ui.resume[lang]}</a></p>
-      {
-        parts.map(({ title, rows }) => (
+      {[rows, "papers", later].map((part) =>
+        part === "papers" ? (
           <>
-            <h2>{title[lang]}</h2>
-            {rows.map((r) => (
-              <article class="it">
-                <span class="y">{r.when[lang]}</span>
-                <div>
-                  <h3>{r.what[lang]}</h3>
-                  <p class="kd">{r.where[lang]}</p>
-                </div>
-              </article>
-            ))}
+            <h2>{ui.papers[lang]}</h2>
+            {byYear.map((paper) => <PaperRow paper={paper} lang={lang} cite />)}
+            <h2>{ui.abstracts[lang]}</h2>
+            {abstracts.map((paper) => <PaperRow paper={paper} lang={lang} cite />)}
           </>
-        ))
-      }
+        ) : (
+          (part as typeof rows).map(({ title, rows }) => (
+            <>
+              <h2>{title[lang]}</h2>
+              {rows.map((r) => (
+                <article class="it">
+                  <span class="y">{r.when[lang]}</span>
+                  <div>
+                    <h3>{r.what[lang]}</h3>
+                    {r.where && <p class="kd">{r.where[lang]}</p>}
+                    {r.do && (r.do.length > 1 ? <ul>{r.do.map((d) => <li>{d[lang]}</li>)}</ul> : <p>{r.do[0][lang]}</p>)}
+                    {r.go && <p class="kd">{r.go.map((g) => <a class="lk" href={g.href} {...out}>{g.label[lang]}</a>)}</p>}
+                  </div>
+                </article>
+              ))}
+            </>
+          ))
+        ),
+      )}
+      <h2>{ui.review[lang]}</h2>
+      <article class="it">
+        <span class="y">{review.when[lang]}</span>
+        <p>{review.text[lang]}</p>
+      </article>
+      <h2>{ui.skills[lang]}</h2>
+      {skills.map((k) => (
+        <article class="it">
+          <span class="y">{k.what[lang]}</span>
+          <p>{k.list[lang]}</p>
+        </article>
+      ))}
     </div>
   </section>
 </Base>

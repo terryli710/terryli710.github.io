@@ -6,7 +6,6 @@ tags: [medical imaging, evaluation, chest x-ray, foundation models, benchmark]
 categories: CASE
 draft: false
 summary: "哪个模型看起来最好，取决于统计哪些征象、用什么指标，以及在哪些患者身上测试。"
-cover: /img/cover/cxr-benchmark.jpg
 ---
 
 > 本文介绍的是[预印本](https://arxiv.org/abs/2505.16027)的第一版，该版本在 9 个数据集上测试了 8 个模型。2026 年 10 月发布的第二版在来自六个国家的 12 个数据集上测试了 10 个模型。

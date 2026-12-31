@@ -6,7 +6,6 @@ tags: [medical imaging, covid-19, multimodal, radiomics, machine learning]
 categories: CASE
 draft: false
 summary: "Models that combine chest CT, admission records and lab results."
-cover: /img/cover/covid-ct-triage.jpg
 ---
 
 

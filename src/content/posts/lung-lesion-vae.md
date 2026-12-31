@@ -6,7 +6,6 @@ tags: [medical imaging, self-supervised learning, lung cancer, representation le
 categories: CASE
 draft: false
 summary: "A 3D variational autoencoder learned lung lesion features from CT scans without outcome labels."
-cover: /img/cover/lung-lesion-vae.jpg
 ---
 
 

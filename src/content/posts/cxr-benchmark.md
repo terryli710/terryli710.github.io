@@ -6,7 +6,6 @@ tags: [medical imaging, evaluation, chest x-ray, foundation models, benchmark]
 categories: CASE
 draft: false
 summary: "Which model looks best depends on the findings you count, the metric you use and the patients you test on."
-cover: /img/cover/cxr-benchmark.jpg
 ---
 
 > This post describes the first version of the [preprint](https://arxiv.org/abs/2505.16027), which tested eight models on nine datasets. The second version, released in October 2026, tests ten models on 12 datasets from six countries.

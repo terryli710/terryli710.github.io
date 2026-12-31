@@ -1,7 +1,7 @@
 /* global.css - the rules of this design
    Sizes: 28 (name, page title), 21 (section), 17 (item title, long text), 16 (text), 14.5 (small). Nothing else.
    Colours: black, two greys, white, and one blue that marks what can be clicked. Any other colour comes from a picture.
-   Night: the same roles on a near-black ground; pictures that are light by nature are toned down a little.
+   Night: the same roles on a near-black ground; a light picture stays as it is; toned down, white turns to dirty grey.
    (.night on <html>; day is the default. .d and .n: a picture for day and one for night.)
    The photos page is the one place with a look of its own: serif, vertical names, the red seal. */
 *{box-sizing:border-box;min-width:0}
@@ -28,7 +28,7 @@ h2{font-size:var(--t2);line-height:1.35;font-weight:600;letter-spacing:-.008em}
 h3{font-size:var(--t3);line-height:1.45;font-weight:600}
 .zh h1,.zh h2{letter-spacing:0}
 html:not(.night) .n,.night .d{display:none}
-h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}.zh .it h3{text-wrap:wrap}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:3px}
@@ -59,11 +59,6 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .win{display:block;border-radius:10px;overflow:hidden;box-shadow:var(--edge),var(--near);transition:transform var(--move),box-shadow var(--move)}
 .win img{width:100%}
 .win:hover{transform:scale(1.015);box-shadow:var(--edge),var(--far)}
-/* a figure from a paper or a post: whole, bare */
-.fig{display:block}
-.fig img{width:auto;max-height:148px;margin-left:auto}
-.night .fig img{border-radius:4px}
-.night .fig img,.night .art img,.night .win .pale{filter:brightness(.88)}
 
 /* home */
 .hid{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -95,10 +90,7 @@ main>.in:not(.op):not(.pg){margin-top:88px}
 .pg>h1{margin-bottom:24px}
 .pg h2{margin:56px 0 12px}
 .pg .it{padding:26px 0}.cv .it{padding:15px 0}
-.it.im{grid-template-columns:84px minmax(0,1fr) 208px}
-.it.im p:not(.kd){margin-top:6px;color:var(--soft);max-width:40em}
-.it.im .kd{margin-top:8px}
-.pg .it:not(.im) p:not(.kd){margin-top:6px;color:var(--soft);max-width:40em}
+.pg .it p:not(.kd){margin-top:6px;color:var(--soft);max-width:40em}
 .plist{display:grid;gap:56px}
 .plist .pj{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:44px;align-items:center}
 .plist .tx{padding:0}
@@ -177,7 +169,11 @@ mjx-container[display]{margin:0!important}
 .cv{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;align-items:start}
 .cv>img{border-radius:12px}
 .cv h1{margin-bottom:4px}
-.cv .it{grid-template-columns:150px minmax(0,1fr)}
+.cv .it{grid-template-columns:130px minmax(0,1fr)}
+.cv .it>p:not(.kd){margin-top:0}
+.cv .it ul{margin:8px 0 0;padding-left:1.1em;color:var(--soft);max-width:40em}
+.cv .it li{margin:4px 0}
+.cv .kd .lk{font-size:inherit}.cv .by{font-size:15px}.cv .by b{font-weight:600;color:var(--ink)}
 
 /* photographs: always whole, a row shares one height */
 .row{display:flex;gap:10px}
@@ -223,7 +219,6 @@ mjx-container[display]{margin:0!important}
   .tiles{grid-template-columns:minmax(0,1fr);gap:36px}
   .two{display:block}.two .sh{display:flex}.two .sh .lk{margin:0}
   .it,.cv .it{grid-template-columns:minmax(0,1fr);gap:0}
-  .it.im{grid-template-columns:minmax(0,1fr);gap:4px}.fig{margin-top:12px}.fig img{max-height:260px;margin-left:0}
   .plist{gap:44px}.plist .pj{display:block}.plist .tx{padding-top:16px}
   .fn .pop{display:none}
   .art .pdf{display:none}.pdf-link{display:block}

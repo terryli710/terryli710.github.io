@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import PaperRow from "../../components/PaperRow.astro";
-import { papers, morePapers, talks, ui } from "../../config/site";
+import { papers, morePapers, abstracts, talks, ui } from "../../config/site";
 import { langOf, langPaths, t } from "../../config/i18n";
 
 export function getStaticPaths() {
@@ -16,9 +16,11 @@ const title = t("Research", "研究")[lang];
   <section class="in pg">
     <h1>{title}</h1>
     {papers.map((paper) => <PaperRow paper={paper} lang={lang} full />)}
-    <h2>{ui.talks[lang]}</h2>
-    {talks.map((paper) => <PaperRow paper={paper} lang={lang} full />)}
     <h2>{ui.more[lang]}</h2>
     <div class="tight">{morePapers.map((paper) => <PaperRow paper={paper} lang={lang} />)}</div>
+    <h2>{ui.abstracts[lang]}</h2>
+    <div class="tight">{abstracts.map((paper) => <PaperRow paper={paper} lang={lang} />)}</div>
+    <h2>{ui.talks[lang]}</h2>
+    <div class="tight">{talks.map((paper) => <PaperRow paper={paper} lang={lang} full />)}</div>
   </section>
 </Base>

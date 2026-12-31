@@ -1,31 +1,30 @@
 ---
 // PaperRow.astro - one paper, abstract or talk. `full` adds the line about it
-// and its picture.
+// and its other links; `cite` is the CV form, with authors, volume and pages;
+// `plain` leaves only the title as a link (home page).
 import { ui, type Paper } from "../config/site";
 import { at, whole, type Lang } from "../config/i18n";
 interface Props {
   paper: Paper;
   lang: Lang;
   full?: boolean;
+  cite?: boolean;
+  plain?: boolean;
 }
-const { paper: p, lang, full = false } = Astro.props;
+const { paper: p, lang, full = false, cite = false, plain = false } = Astro.props;
+const out = { target: "_blank", rel: "noopener" };
 ---
 
-<article class:list={["it", full && p.img && "im"]}>
+<article class="it">
   <span class="y">{p.year}</span>
   <div>
-    <h3>{p.href ? <a href={p.href} target="_blank" rel="noopener">{whole(p.title[lang])}</a> : whole(p.title[lang])}</h3>
+    <h3><a href={p.href} {...out}>{whole(p.title[lang])}</a></h3>
     {full && p.line && <p>{p.line[lang]}</p>}
+    {cite && p.by && <p class="by">{p.by.split(/(Y\. Li)(?!\w)/).map((part) => (part === "Y. Li" ? <b>{part}</b> : part))}</p>}
     <p class="kd">
-      <span>{p.venue[lang]}</span>
+      {plain ? <span>{p.venue[lang]}</span> : <span><a class="lk" href={p.href} {...out}>{p.venue[lang]}</a>{cite && p.cite && ` ${p.cite}`}</span>}
+      {full && p.more?.map((m) => <a class="lk" href={m.href} {...out}>{m.label[lang]}</a>)}
       {full && p.post && <a class="lk" href={at(lang, `/posts/${p.post}/`)}>{ui.post[lang]}</a>}
     </p>
   </div>
-  {
-    full && p.img && (
-      <a class="fig" href={p.href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-        <img src={`/img/cover/${p.img}`} alt="" loading="lazy" />
-      </a>
-    )
-  }
 </article>

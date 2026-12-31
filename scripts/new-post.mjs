@@ -78,7 +78,6 @@ console.log(`
   ✓ ${path.relative(root, file)}
 
   description: the line under the title. summary: a shorter one for the blog page.
-  cover: a picture for the blog page, /img/cover/${slug}.jpg
   Chinese version: ${slug}-zh.md beside it, published at /zh/posts/${slug}/
 
   npm run dev  →  http://localhost:4321/posts/${slug}/
