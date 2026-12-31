@@ -190,11 +190,15 @@ mjx-container[display]{margin:0!important}
 .seal{display:grid;grid-template-columns:1fr 1fr;direction:rtl;width:38px;height:38px;padding:3px;border-radius:2px;background:var(--seal);color:#fff;font:700 13.5px/16px "Noto Serif SC","Songti SC",serif;text-align:center}
 .seal i{font-style:normal}
 .book{width:min(1280px,100% - 48px);margin:0 auto}
-.book section{display:grid;grid-template-columns:100px minmax(0,1fr);margin-top:88px}
-.book h2{font:500 21px/1.35 var(--serif);max-width:4.5em}
+.to{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;width:min(1080px,100% - 48px);margin:30px auto -32px;font-size:var(--t5);color:var(--soft)}
+.to a:hover{color:var(--ink)}
+.book section{scroll-margin-top:82px;display:grid;grid-template-columns:122px minmax(0,1fr);margin-top:88px}
+.zh .book section{grid-template-columns:100px minmax(0,1fr)}
+.book h2{font:500 21px/1.35 var(--serif);max-width:5.2em}
 .zh .book h2{writing-mode:vertical-rl;letter-spacing:.24em;max-width:none;justify-self:start}
 .rows{display:grid;gap:10px}
-.rows .up{width:74%;margin-left:auto}
+/* upright photographs: as wide as their shapes need, never taller than 590px */
+.rows .up{width:min(100%,590px*var(--t));margin-left:auto}
 
 /* one photograph, whole */
 #big{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0c0d0f;color:#fff;font:var(--t5)/1.4 var(--sans)}
@@ -228,11 +232,13 @@ mjx-container[display]{margin:0!important}
   .early p{gap:12px}
   .row{flex-wrap:wrap}
   .ph.l{flex-basis:100%}.ph.p{flex:1 1 calc(50% - 5px)}
-  .up .ph.p,.strip .ph.p{flex:1 1 28%}
+  .strip .ph.p{flex:1 1 28%}.up .ph.p{flex:var(--r) 1 0}
+  .up .ph.p:first-child:nth-last-child(4),.up .ph.p:first-child:nth-last-child(4)~.ph{flex:1 1 calc(50% - 5px)}
   .rows{display:flex;flex-wrap:wrap}.rows .row:not(.up){display:contents}.rows .ph.l{order:-1}.rows .up{width:100%}
   .strip .ph.l{order:-1}
   .open{height:62vh}.open img{object-position:44% 40%}
   .open .name{right:20px}
+  .to{margin:24px auto -8px;gap:4px 20px}
   .book section{display:block;margin-top:52px}
   .book h2,.zh .book h2{writing-mode:horizontal-tb;letter-spacing:.06em;max-width:none;margin-bottom:14px}
   .ft{margin-top:72px}.ft .in{display:block}.ls{margin-top:8px}

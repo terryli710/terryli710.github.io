@@ -26,8 +26,26 @@ const ROWS = [
   ["6862", "6836"],
   ["7125", "7098"],
   ["5597", "5317", "5636"],
-  ["3921", "4108", "3925"],
-  ["4052", "3658"],
+  ["tokyo-1", "tokyo-2", "tokyo-3", "tokyo-4"],
+  ["anren-1", "anren-2", "qingcheng-1", "qingcheng-2"],
+  ["3921", "san-diego-4"],
+  ["san-diego-8", "san-diego-5", "san-diego-6"],
+  ["san-diego-1", "3658"],
+  ["san-diego-2", "san-diego-3"],
+  ["3925", "san-diego-7"],
+  ["zoo-1", "4052"],
+  ["zoo-2", "4108"],
+  ["tahoe-3", "tahoe-1"],
+  ["tahoe-2", "tahoe-4"],
+  ["sanxingdui-5", "sanxingdui-6"],
+  ["sanxingdui-1", "sanxingdui-2", "sanxingdui-3", "sanxingdui-4"],
+  ["dujiangyan-1", "dujiangyan-2", "dujiangyan-3", "dujiangyan-4"],
+  ["hume-lake-1", "hume-lake-2"],
+  ["hume-lake-3", "hume-lake-4", "hume-lake-5"],
+  ["lick-1", "lick-2", "lick-3"],
+  ["hawaii-1", "hawaii-2"],
+  ["hawaii-4", "hawaii-5", "hawaii-6"],
+  ["hawaii-3", "hawaii-7", "hawaii-8"],
 ];
 
 const all: Photo[] = data.map((f) => ({
@@ -48,10 +66,10 @@ const find = (frame: string): Photo => {
 export const opening = find(OPENING);
 export const homeRow = HOME.map(find);
 
-export const places: { name: L; rows: Photo[][] }[] = [];
+export const places: { id: string; name: L; rows: Photo[][] }[] = [];
 const spread = (name: L) => {
   let place = places.find((p) => p.name.en === name.en);
-  if (!place) places.push((place = { name, rows: [] }));
+  if (!place) places.push((place = { id: name.en.toLowerCase().replaceAll(" ", "-"), name, rows: [] }));
   return place;
 };
 for (const row of ROWS.map((r) => r.map(find))) spread(row[0].place).rows.push(row);

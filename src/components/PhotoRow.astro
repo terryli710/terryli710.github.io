@@ -11,7 +11,7 @@ const wide = (p: Photo) => p.width > p.height;
 const total = row.reduce((sum, p) => sum + p.width / p.height, 0);
 ---
 
-<div class:list={["row", row.every((p) => !wide(p)) && "up"]}>
+<div class:list={["row", row.every((p) => !wide(p)) && "up"]} style={`--t:${total.toFixed(4)}`}>
   {
     row.map((p) => (
       <button type="button" class:list={["ph", wide(p) ? "l" : "p"]} style={`--r:${(p.width / p.height).toFixed(4)}`} data-full={p.full} data-place={p.place[lang]}>

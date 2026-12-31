@@ -27,10 +27,13 @@ const alt = t("Mount Fuji with a bird in flight", "富士山，一只鸟飞过")
       <span class="seal" lang="zh-Hant" role="img" aria-label="虛室生白"><i>虛</i><i>室</i><i>生</i><i>白</i></span>
     </div>
   </section>
+  <nav class="to" aria-label={t("Places", "地点")[lang]}>
+    {places.map((place) => <a href={`#${place.id}`}>{place.name[lang]}</a>)}
+  </nav>
   <div class="book">
     {
       places.map((place) => (
-        <section>
+        <section id={place.id}>
           <h2>{place.name[lang]}</h2>
           <div class="rows">
             {place.rows.map((row) => <PhotoRow row={row} lang={lang} />)}

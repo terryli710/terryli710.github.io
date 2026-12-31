@@ -1,5 +1,389 @@
 [
   {
+    "src": "/img/g/anren-1.jpg",
+    "frame": "anren-1",
+    "width": 2100,
+    "height": 2800,
+    "place": "Anren and Mount Qingcheng",
+    "placeZh": "安仁、青城山"
+  },
+  {
+    "src": "/img/g/anren-2.jpg",
+    "frame": "anren-2",
+    "width": 2100,
+    "height": 2800,
+    "place": "Anren and Mount Qingcheng",
+    "placeZh": "安仁、青城山"
+  },
+  {
+    "src": "/img/g/dujiangyan-1.jpg",
+    "frame": "dujiangyan-1",
+    "width": 1440,
+    "height": 1800,
+    "place": "Dujiangyan",
+    "placeZh": "都江堰"
+  },
+  {
+    "src": "/img/g/dujiangyan-2.jpg",
+    "frame": "dujiangyan-2",
+    "width": 1440,
+    "height": 1799,
+    "place": "Dujiangyan",
+    "placeZh": "都江堰"
+  },
+  {
+    "src": "/img/g/dujiangyan-3.jpg",
+    "frame": "dujiangyan-3",
+    "width": 1440,
+    "height": 1799,
+    "place": "Dujiangyan",
+    "placeZh": "都江堰"
+  },
+  {
+    "src": "/img/g/dujiangyan-4.jpg",
+    "frame": "dujiangyan-4",
+    "width": 1440,
+    "height": 1799,
+    "place": "Dujiangyan",
+    "placeZh": "都江堰"
+  },
+  {
+    "src": "/img/g/hawaii-1.jpg",
+    "frame": "hawaii-1",
+    "width": 1440,
+    "height": 1080,
+    "place": "Hawaii",
+    "placeZh": "夏威夷"
+  },
+  {
+    "src": "/img/g/hawaii-2.jpg",
+    "frame": "hawaii-2",
+    "width": 1440,
+    "height": 1080,
+    "place": "Hawaii",
+    "placeZh": "夏威夷"
+  },
+  {
+    "src": "/img/g/hawaii-3.jpg",
+    "frame": "hawaii-3",
+    "width": 1440,
+    "height": 1080,
+    "place": "Hawaii",
+    "placeZh": "夏威夷"
+  },
+  {
+    "src": "/img/g/hawaii-4.jpg",
+    "frame": "hawaii-4",
+    "width": 1440,
+    "height": 1080,
+    "place": "Hawaii",
+    "placeZh": "夏威夷"
+  },
+  {
+    "src": "/img/g/hawaii-5.jpg",
+    "frame": "hawaii-5",
+    "width": 1440,
+    "height": 1080,
+    "place": "Hawaii",
+    "placeZh": "夏威夷"
+  },
+  {
+    "src": "/img/g/hawaii-6.jpg",
+    "frame": "hawaii-6",
+    "width": 1440,
+    "height": 1080,
+    "place": "Hawaii",
+    "placeZh": "夏威夷"
+  },
+  {
+    "src": "/img/g/hawaii-7.jpg",
+    "frame": "hawaii-7",
+    "width": 1440,
+    "height": 1080,
+    "place": "Hawaii",
+    "placeZh": "夏威夷"
+  },
+  {
+    "src": "/img/g/hawaii-8.jpg",
+    "frame": "hawaii-8",
+    "width": 1440,
+    "height": 1080,
+    "place": "Hawaii",
+    "placeZh": "夏威夷"
+  },
+  {
+    "src": "/img/g/hume-lake-1.jpg",
+    "frame": "hume-lake-1",
+    "width": 1440,
+    "height": 1080,
+    "place": "Hume Lake",
+    "placeZh": "休姆湖"
+  },
+  {
+    "src": "/img/g/hume-lake-2.jpg",
+    "frame": "hume-lake-2",
+    "width": 1440,
+    "height": 1080,
+    "place": "Hume Lake",
+    "placeZh": "休姆湖"
+  },
+  {
+    "src": "/img/g/hume-lake-3.jpg",
+    "frame": "hume-lake-3",
+    "width": 1440,
+    "height": 1080,
+    "place": "Hume Lake",
+    "placeZh": "休姆湖"
+  },
+  {
+    "src": "/img/g/hume-lake-4.jpg",
+    "frame": "hume-lake-4",
+    "width": 1440,
+    "height": 1080,
+    "place": "Hume Lake",
+    "placeZh": "休姆湖"
+  },
+  {
+    "src": "/img/g/hume-lake-5.jpg",
+    "frame": "hume-lake-5",
+    "width": 1440,
+    "height": 1080,
+    "place": "Hume Lake",
+    "placeZh": "休姆湖"
+  },
+  {
+    "src": "/img/g/lick-1.jpg",
+    "frame": "lick-1",
+    "width": 1440,
+    "height": 1800,
+    "place": "Lick Observatory",
+    "placeZh": "利克天文台"
+  },
+  {
+    "src": "/img/g/lick-2.jpg",
+    "frame": "lick-2",
+    "width": 1440,
+    "height": 1800,
+    "place": "Lick Observatory",
+    "placeZh": "利克天文台"
+  },
+  {
+    "src": "/img/g/lick-3.jpg",
+    "frame": "lick-3",
+    "width": 1440,
+    "height": 1796,
+    "place": "Lick Observatory",
+    "placeZh": "利克天文台"
+  },
+  {
+    "src": "/img/g/qingcheng-1.jpg",
+    "frame": "qingcheng-1",
+    "width": 2103,
+    "height": 2800,
+    "place": "Anren and Mount Qingcheng",
+    "placeZh": "安仁、青城山"
+  },
+  {
+    "src": "/img/g/qingcheng-2.jpg",
+    "frame": "qingcheng-2",
+    "width": 2100,
+    "height": 2800,
+    "place": "Anren and Mount Qingcheng",
+    "placeZh": "安仁、青城山"
+  },
+  {
+    "src": "/img/g/san-diego-1.jpg",
+    "frame": "san-diego-1",
+    "width": 1440,
+    "height": 810,
+    "place": "San Diego",
+    "placeZh": "圣地亚哥"
+  },
+  {
+    "src": "/img/g/san-diego-2.jpg",
+    "frame": "san-diego-2",
+    "width": 1440,
+    "height": 810,
+    "place": "San Diego",
+    "placeZh": "圣地亚哥"
+  },
+  {
+    "src": "/img/g/san-diego-3.jpg",
+    "frame": "san-diego-3",
+    "width": 1440,
+    "height": 810,
+    "place": "San Diego",
+    "placeZh": "圣地亚哥"
+  },
+  {
+    "src": "/img/g/san-diego-4.jpg",
+    "frame": "san-diego-4",
+    "width": 1440,
+    "height": 1746,
+    "place": "San Diego",
+    "placeZh": "圣地亚哥"
+  },
+  {
+    "src": "/img/g/san-diego-5.jpg",
+    "frame": "san-diego-5",
+    "width": 1440,
+    "height": 1746,
+    "place": "San Diego",
+    "placeZh": "圣地亚哥"
+  },
+  {
+    "src": "/img/g/san-diego-6.jpg",
+    "frame": "san-diego-6",
+    "width": 1440,
+    "height": 1746,
+    "place": "San Diego",
+    "placeZh": "圣地亚哥"
+  },
+  {
+    "src": "/img/g/san-diego-7.jpg",
+    "frame": "san-diego-7",
+    "width": 1152,
+    "height": 1397,
+    "place": "San Diego",
+    "placeZh": "圣地亚哥"
+  },
+  {
+    "src": "/img/g/san-diego-8.jpg",
+    "frame": "san-diego-8",
+    "width": 1152,
+    "height": 1397,
+    "place": "San Diego",
+    "placeZh": "圣地亚哥"
+  },
+  {
+    "src": "/img/g/sanxingdui-1.jpg",
+    "frame": "sanxingdui-1",
+    "width": 1440,
+    "height": 1800,
+    "place": "Sanxingdui",
+    "placeZh": "三星堆"
+  },
+  {
+    "src": "/img/g/sanxingdui-2.jpg",
+    "frame": "sanxingdui-2",
+    "width": 1440,
+    "height": 1800,
+    "place": "Sanxingdui",
+    "placeZh": "三星堆"
+  },
+  {
+    "src": "/img/g/sanxingdui-3.jpg",
+    "frame": "sanxingdui-3",
+    "width": 1440,
+    "height": 1800,
+    "place": "Sanxingdui",
+    "placeZh": "三星堆"
+  },
+  {
+    "src": "/img/g/sanxingdui-4.jpg",
+    "frame": "sanxingdui-4",
+    "width": 1440,
+    "height": 1800,
+    "place": "Sanxingdui",
+    "placeZh": "三星堆"
+  },
+  {
+    "src": "/img/g/sanxingdui-5.jpg",
+    "frame": "sanxingdui-5",
+    "width": 1440,
+    "height": 1440,
+    "place": "Sanxingdui",
+    "placeZh": "三星堆"
+  },
+  {
+    "src": "/img/g/sanxingdui-6.jpg",
+    "frame": "sanxingdui-6",
+    "width": 1440,
+    "height": 1440,
+    "place": "Sanxingdui",
+    "placeZh": "三星堆"
+  },
+  {
+    "src": "/img/g/tahoe-1.jpg",
+    "frame": "tahoe-1",
+    "width": 1440,
+    "height": 1920,
+    "place": "Lake Tahoe",
+    "placeZh": "太浩湖"
+  },
+  {
+    "src": "/img/g/tahoe-2.jpg",
+    "frame": "tahoe-2",
+    "width": 1440,
+    "height": 1920,
+    "place": "Lake Tahoe",
+    "placeZh": "太浩湖"
+  },
+  {
+    "src": "/img/g/tahoe-3.jpg",
+    "frame": "tahoe-3",
+    "width": 1440,
+    "height": 1037,
+    "place": "Lake Tahoe",
+    "placeZh": "太浩湖"
+  },
+  {
+    "src": "/img/g/tahoe-4.jpg",
+    "frame": "tahoe-4",
+    "width": 1440,
+    "height": 1040,
+    "place": "Lake Tahoe",
+    "placeZh": "太浩湖"
+  },
+  {
+    "src": "/img/g/tokyo-1.jpg",
+    "frame": "tokyo-1",
+    "width": 1440,
+    "height": 1920,
+    "place": "Tokyo",
+    "placeZh": "东京"
+  },
+  {
+    "src": "/img/g/tokyo-2.jpg",
+    "frame": "tokyo-2",
+    "width": 1440,
+    "height": 1920,
+    "place": "Tokyo",
+    "placeZh": "东京"
+  },
+  {
+    "src": "/img/g/tokyo-3.jpg",
+    "frame": "tokyo-3",
+    "width": 1440,
+    "height": 1919,
+    "place": "Tokyo",
+    "placeZh": "东京"
+  },
+  {
+    "src": "/img/g/tokyo-4.jpg",
+    "frame": "tokyo-4",
+    "width": 1440,
+    "height": 1920,
+    "place": "Tokyo",
+    "placeZh": "东京"
+  },
+  {
+    "src": "/img/g/zoo-1.jpg",
+    "frame": "zoo-1",
+    "width": 1440,
+    "height": 1919,
+    "place": "San Diego Zoo",
+    "placeZh": "圣地亚哥动物园"
+  },
+  {
+    "src": "/img/g/zoo-2.jpg",
+    "frame": "zoo-2",
+    "width": 1440,
+    "height": 1919,
+    "place": "San Diego Zoo",
+    "placeZh": "圣地亚哥动物园"
+  },
+  {
     "src": "/img/g/DSCF6560.jpg",
     "frame": "6560",
     "width": 2800,
@@ -116,15 +500,15 @@
     "frame": "4108",
     "width": 1576,
     "height": 2800,
-    "place": "San Diego",
-    "placeZh": "圣地亚哥"
+    "place": "San Diego Zoo",
+    "placeZh": "圣地亚哥动物园"
   },
   {
     "src": "/img/g/DSCF4052.jpg",
     "frame": "4052",
     "width": 2800,
     "height": 1576,
-    "place": "San Diego",
-    "placeZh": "圣地亚哥"
+    "place": "San Diego Zoo",
+    "placeZh": "圣地亚哥动物园"
   }
 ]
