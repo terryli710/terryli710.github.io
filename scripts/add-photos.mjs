@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * add-photos — ingest camera originals into /photographs.
+ * add-photos — bring camera originals onto the photos page.
  *
  *   npm run photos
  *
@@ -25,9 +25,9 @@ const outDir = path.join(root, "public", "img", "g");
 const thumbDir = path.join(outDir, "thumb");
 const dataFile = path.join(root, "src", "data", "frames.json");
 
-// Two tiers, wired up by src/utils/img.ts as a srcset:
-//   full  — 2800px, the size the design itself shipped; lightbox and reel
-//   thumb — 1200px, for the home 4-up, the writing plate and small viewports
+// Two sizes, offered to the browser together as a srcset:
+//   full  - 2800px, for the photo on its own and wide screens
+//   thumb - 1200px, for the rows
 const LONG_EDGE = 2800;
 const QUALITY = 82;
 const THUMB_EDGE = 1200;
@@ -96,8 +96,7 @@ for (const file of files) {
   }
 
   // Recorded after -auto-orient, so these are the dimensions as displayed.
-  // The pages need them to reserve space before the file lands, and the home
-  // four-up needs them to tell a landscape frame from a portrait one.
+  // The rows are laid out from them, before the file lands.
   const [width, height] = execFileSync("magick", ["identify", "-format", "%w %h", out])
     .toString()
     .trim()
@@ -106,11 +105,8 @@ for (const file of files) {
 
   // A trailing run of digits is the frame number on most camera filenames.
   const frame = (base.match(/(\d{3,})\s*$/) || [, base])[1];
-  // A photograph carries only what is true of it: the camera's own number, its
-  // size, and where it was made. The place is written twice — the site is
-  // bilingual and a photograph with no Chinese place reads English in Chinese
-  // mode. Leaving `placeZh` empty is allowed: it falls back to the English and
-  // the fill-in checklist reminds you (src/config/blanks.ts).
+  // The place is written in both languages. While `placeZh` is empty, the
+  // Chinese page shows the English one.
   added.push({
     src,
     frame,
@@ -123,7 +119,6 @@ for (const file of files) {
 }
 
 if (added.length) {
-  // Newest first, matching how the reel reads.
   fs.writeFileSync(dataFile, JSON.stringify([...added, ...frames], null, 2) + "\n");
 }
 
@@ -132,11 +127,9 @@ console.log(`
   ${added.length} new entr${added.length === 1 ? "y" : "ies"} prepended to src/data/frames.json
 
   Next:
-    1. Edit src/data/frames.json — replace every TODO place, and fill in
-       placeZh so it reads Chinese in Chinese mode. Array order is display
-       order.
-    2. Delete the originals from photos-inbox/ once you are happy.
-    3. npm run dev  →  http://localhost:4321/photographs/
-       Anything still blank is listed in the terminal and in the panel in the
-       bottom-right corner of the page.
+    1. Edit src/data/frames.json: replace every "TODO place" and fill in placeZh.
+    2. To place a photo beside others, put its frame number into ROWS in
+       src/data/photos.ts. Without that it shows at the end of its place.
+    3. Delete the originals from photos-inbox/.
+    4. npm run dev, then http://localhost:4321/photos/
 `);

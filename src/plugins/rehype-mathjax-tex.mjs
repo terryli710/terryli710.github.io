@@ -14,8 +14,7 @@
  * `.po-eq` is the centred, horizontally scrollable band used for display
  * equations, numbered in the right margin. The raw TeX stays
  * as the element's text so the page is still readable if the MathJax CDN never
- * answers; `setMath()` in PostLayout replaces it with typeset CHTML and marks
- * the node `data-tex-set`.
+ * answers; `math()` in the post page replaces it with typeset CHTML.
  */
 import { visit } from "unist-util-visit";
 

@@ -84,7 +84,7 @@ the element in position $(i,j)$ is the kernel function’s result of $x^{(i)}$ a
 
 These lead to our theorem to judge whether a kernel is valid.
 
-**Mercer’s Theorem**: Let $K:\mathbb{R}^{p} \times \mathbb{R}^{p} \to \mathbb{R}$ be given, Then for $k$ to be a valid (Mercer) kernel, iff for any $\\{x^{(1)}, \dots, x^{(n)}\\}, (m < \infty)$, the corresponding kernel matrix is **symmetric positiev semi-definite**.
+**Mercer’s Theorem**: Let $K:\mathbb{R}^{p} \times \mathbb{R}^{p} \to \mathbb{R}$ be given, Then for $k$ to be a valid (Mercer) kernel, iff for any $\{x^{(1)}, \dots, x^{(n)}\}, (m < \infty)$, the corresponding kernel matrix is **symmetric positiev semi-definite**.
 
 #### 2. How to Avoid $\phi$ in Calculation
 

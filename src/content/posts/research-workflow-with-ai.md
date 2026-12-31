@@ -5,9 +5,10 @@ description: "From my talk AI for Biomedicine: how I plan, run and report experi
 tags: [medical imaging, research, evaluation, ai, workflow]
 categories: NOTE
 draft: false
+summary: "How I plan, run and report experiments with AI, and why a model that scores well is not yet a model that helps in a hospital."
+cover: /img/cover/research-workflow-with-ai.jpg
 ---
 
-[中文版](/posts/research-workflow-with-ai-zh/)
 
 In September I gave a talk called "AI for Biomedicine" to a network of researchers that Richard Song brings together through OpenRefinery. It started with a conversation in which Richard asked me about my insights on AI in medicine, and I realized I had never organized them. I had been improvising. This post is the organized version, in the order of the talk: my research, then how AI fits into the way I do it, then what happens when models like ours meet a hospital.
 
@@ -127,4 +128,4 @@ So the suggestion is small. Pick a part of your own work you understand well. Wr
 
 The recording of the talk is here: https://www.youtube.com/watch?v=Kz_LV64xKjE.
 
-If you have written down one step of your own research for an AI to follow, I would like to compare it with mine, especially the place where it went wrong. My links are on my [profile](/profile/).
+If you have written down one step of your own research for an AI to follow, I would like to compare it with mine, especially the place where it went wrong. My links are on my [profile](/).

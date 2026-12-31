@@ -1,0 +1,57 @@
+---
+import Base from "../../layouts/Base.astro";
+import Say from "../../components/Say.astro";
+import PaperRow from "../../components/PaperRow.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import PostRow from "../../components/PostRow.astro";
+import PhotoRow from "../../components/PhotoRow.astro";
+import Viewer from "../../components/Viewer.astro";
+import { site, intro, links, papers, projects, ui } from "../../config/site";
+import { me } from "../../config/me";
+import { homeRow } from "../../data/photos";
+import { isEarly, postsIn } from "../../utils/post";
+import { at, langOf, langPaths, t } from "../../config/i18n";
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const lang = langOf(Astro.params.lang);
+const posts = (await postsIn(lang)).filter((p) => !isEarly(p)).slice(0, 5);
+const portrait = t("Yiheng Li at Lake Tahoe with a camera", "李易恒在太浩湖边，挂着相机");
+---
+
+<Base lang={lang} path="/">
+  <section class="in op">
+    <div>
+      <h1 class="hid">{site.name[lang]}</h1>
+      {intro[lang].map((text) => <p><Say text={text} lang={lang} /></p>)}
+      <p class="ways">
+        <a href={`mailto:${me.email}`}>{ui.email[lang]}</a>
+        {links.slice(0, 3).map((l) => <a href={l.href} target="_blank" rel="me noopener">{l.label[lang]}</a>)}
+      </p>
+    </div>
+    <img src="/img/me/home.jpg" width="600" height="750" alt={portrait[lang]} />
+  </section>
+
+  <section class="in two">
+    <div class="sh"><h2>{t("Research", "研究")[lang]}</h2><a class="lk" href={at(lang, "/research/")}>{ui.allPapers[lang]}</a></div>
+    <div>{papers.map((paper) => <PaperRow paper={paper} lang={lang} />)}</div>
+  </section>
+
+  <section class="in">
+    <div class="sh"><h2>{t("Projects", "项目")[lang]}</h2><a class="lk" href={at(lang, "/projects/")}>{ui.allProjects[lang]}</a></div>
+    <div class="tiles">{projects.filter((p) => p.home).map((project) => <ProjectCard project={project} lang={lang} />)}</div>
+  </section>
+
+  <section class="in two">
+    <div class="sh"><h2>{t("Blog", "博客")[lang]}</h2><a class="lk" href={at(lang, "/blog/")}>{ui.allPosts[lang]}</a></div>
+    <div>{posts.map((post) => <PostRow post={post} />)}</div>
+  </section>
+
+  <section class="in strip">
+    <div class="sh"><h2>{t("Photos", "摄影")[lang]}</h2><a class="lk" href={at(lang, "/photos/")}>{ui.allPhotos[lang]}</a></div>
+    <PhotoRow row={homeRow} lang={lang} />
+  </section>
+  <Viewer lang={lang} />
+</Base>

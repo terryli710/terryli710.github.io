@@ -1,0 +1,52 @@
+---
+import Base from "../../layouts/Base.astro";
+import PostRow from "../../components/PostRow.astro";
+import { ui } from "../../config/site";
+import { day, isEarly, postPath, postsIn } from "../../utils/post";
+import { langOf, langPaths, t } from "../../config/i18n";
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const lang = langOf(Astro.params.lang);
+const title = t("Blog", "博客")[lang];
+const posts = (await postsIn(lang)).filter((p) => !isEarly(p));
+// The early notes exist only in English; the Chinese page points to them.
+const early = (await postsIn("en")).filter(isEarly);
+---
+
+<Base lang={lang} path="/blog/" title={title}>
+  <section class="in pg">
+    <h1>{title}</h1>
+    {posts.map((post) => <PostRow post={post} full />)}
+    {
+      lang === "en" ? (
+        <details class="early" id="early">
+          <summary>{ui.early(early.length).en}</summary>
+          {early.map((p) => (
+            <p>
+              <span class="y">{day(p.data.date).slice(0, 7)}</span>
+              <a href={postPath(p)}>{p.data.title}</a>
+            </p>
+          ))}
+        </details>
+      ) : (
+        <p class="early">
+          <a class="lk" href="/blog/#early" hreflang="en">
+            {ui.early(early.length).zh}
+          </a>
+        </p>
+      )
+    }
+  </section>
+</Base>
+
+<script>
+  // The Chinese page links straight to the early notes: open them on arrival.
+  const early = document.querySelector<HTMLDetailsElement>("details.early");
+  if (early && location.hash === "#early") {
+    early.open = true;
+    early.scrollIntoView();
+  }
+</script>

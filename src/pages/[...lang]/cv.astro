@@ -1,0 +1,44 @@
+---
+import Base from "../../layouts/Base.astro";
+import { site, jobs, schools, role, ui } from "../../config/site";
+import { me } from "../../config/me";
+import { langOf, langPaths, t } from "../../config/i18n";
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const lang = langOf(Astro.params.lang);
+const alt = t("Yiheng Li at Lake Tahoe with a film camera", "李易恒在太浩湖边，挂着胶片相机");
+const parts = [
+  { title: ui.experience, rows: jobs },
+  { title: ui.education, rows: schools },
+];
+---
+
+<Base lang={lang} path="/cv/" title={t("CV", "履历")[lang]}>
+  <section class="in pg cv">
+    <img src="/img/me/cv.jpg" width="900" height="1357" alt={alt[lang]} />
+    <div>
+      <h1>{site.name[lang]}</h1>
+      <p>{role[lang]}</p>
+      <p class="kd"><a class="lk" href={me.resume}>{ui.resume[lang]}</a></p>
+      {
+        parts.map(({ title, rows }) => (
+          <>
+            <h2>{title[lang]}</h2>
+            {rows.map((r) => (
+              <article class="it">
+                <span class="y">{r.when[lang]}</span>
+                <div>
+                  <h3>{r.what[lang]}</h3>
+                  <p class="kd">{r.where[lang]}</p>
+                </div>
+              </article>
+            ))}
+          </>
+        ))
+      }
+    </div>
+  </section>
+</Base>

@@ -7,16 +7,33 @@ import rehypeFootnotePopovers from "./src/plugins/rehype-footnote-popovers.mjs";
 import rehypeInlineFigures from "./src/plugins/rehype-inline-figures.mjs";
 
 // https://astro.build/config
+// Addresses the site used before 2027. Each still opens, as a page that sends
+// the reader on; keep them, links to them are out in the world.
+const moved = {
+  "/writing": "/blog/",
+  "/photographs": "/photos/",
+  "/profile": "/cv/",
+  "/posts/covid-ct-triage-zh": "/zh/posts/covid-ct-triage/",
+  "/posts/cxr-benchmark-zh": "/zh/posts/cxr-benchmark/",
+  "/posts/lung-lesion-vae-zh": "/zh/posts/lung-lesion-vae/",
+  "/posts/research-workflow-with-ai-zh": "/zh/posts/research-workflow-with-ai/",
+};
+const url = "https://terryli710.github.io";
+
 export default defineConfig({
-  site: "https://terryli710.github.io",
-  base: "/",
-  integrations: [mdx(), sitemap({ customPages: ["https://terryli710.github.io/bay-72/", "https://terryli710.github.io/seeds/"] })],
+  site: url,
+  redirects: moved,
+  integrations: [
+    mdx(),
+    sitemap({
+      customPages: [`${url}/bay-72/`, `${url}/seeds/`],
+      filter: (page) => !page.includes("/404"),
+    }),
+  ],
   markdown: {
     remarkPlugins: [remarkMath],
     rehypePlugins: [rehypeMathjaxTex, rehypeFootnotePopovers, rehypeInlineFigures],
-    // The design sets code in the body ink on the page ground, with only
-    // keywords and comments carrying colour — so a single theme, restyled by
-    // `.po-code` in global.css, rather than a dual light/dark pair.
+    // Code takes its colours from --astro-code-* in global.css, for day and night.
     shikiConfig: {
       theme: "css-variables",
       langs: ["r", "python", "bash", "yaml", "ts", "js"],

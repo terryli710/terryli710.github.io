@@ -46,7 +46,7 @@ So, it is almost like a parametric method of K-means algorithm. And fitting a <a
 
 **NOTE**: _$x^{(i)}$: data points ;$K$: number of clusters (pre-determined just like k-means); $z^{(i)}=j$: latent variable, means “Data point $x^{(i)}$ comes from cluster $j$”;_
 
-**Given**: $x^{(1)}, x^{(2)}, \dots, x^{(n)} \in \mathbb{R}^d$ and $K \in \\{1,2,3,\dots\\}$.
+**Given**: $x^{(1)}, x^{(2)}, \dots, x^{(n)} \in \mathbb{R}^d$ and $K \in \{1,2,3,\dots\}$.
 
 **Do**: find $z^{(i)}=j$’s probability $p(z^{(i)}=j)$: the probability that a point $x^{(i)}$ is sampled from cluster $j$.
 
@@ -124,10 +124,10 @@ where for $\forall j \in {1,\dots, K}, Q_j > 0$ and $\sum_j Q_j = 1 $. Some obse
 
 $$
 \text{Suppose } \theta_M = arg\max_{\theta}f(\theta) \\\\
-\begin{align}
+\begin{aligned}
 	f(\theta_M) - f(\theta) &= \log(p(x^{(i)};\theta_M)) - \log(p(x^{(i)};\theta)) - \sum_{j=1}^{K}Q_j \log \frac{p(z^{(i)}|x^{(i)};\theta)}{p(z^{(i)}|x^{(i)};\theta_M)} \\\\
 	\log(p(x^{(i)};\theta_M)) - \log(p(x^{(i)};\theta)) &= f(\theta_M) - f(\theta) + \sum_{j=1}^{K}Q_j \log \frac{p(z^{(i)}|x^{(i)};\theta)}{p(z^{(i)}|x^{(i)};\theta_M)}
-\end{align}
+\end{aligned}
 $$
 
 ​			These means: 

@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import Say from "./Say.astro";
+import { ui } from "../config/site";
+import type { Lang } from "../config/i18n";
+const { lang } = Astro.props as { lang: Lang };
+---
+
+<Base lang={lang} path="/404/" title={ui.missing[lang]} elsewhere={lang === "en" ? "/zh/" : "/"}>
+  <meta name="robots" content="noindex" slot="head" />
+  <section class="in pg">
+    <h1>{ui.missing[lang]}</h1>
+    <p><Say text={ui.missingText[lang]} lang={lang} /></p>
+  </section>
+  <slot />
+</Base>

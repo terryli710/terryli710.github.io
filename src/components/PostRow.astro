@@ -1,0 +1,21 @@
+---
+// PostRow.astro - one post in a list. `full` adds its summary and picture.
+import { whole } from "../config/i18n";
+import { day, postPath, type Post } from "../utils/post";
+interface Props {
+  post: Post;
+  full?: boolean;
+}
+const { post, full = false } = Astro.props;
+const { title, date, summary, description, cover } = post.data;
+const href = postPath(post);
+---
+
+<article class:list={["it", full && cover && "im"]}>
+  <span class="y">{full ? day(date) : day(date).slice(0, 7)}</span>
+  <div>
+    <h3><a href={href}>{whole(title)}</a></h3>
+    {full && <p>{summary ?? description}</p>}
+  </div>
+  {full && cover && <a class="fig" href={href} tabindex="-1" aria-hidden="true"><img src={cover} alt="" loading="lazy" /></a>}
+</article>

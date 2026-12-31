@@ -1,0 +1,30 @@
+---
+// PhotoRow.astro - photographs side by side, each whole, all one height.
+import type { Photo } from "../data/photos";
+import type { Lang } from "../config/i18n";
+interface Props {
+  row: Photo[];
+  lang: Lang;
+}
+const { row, lang } = Astro.props;
+const wide = (p: Photo) => p.width > p.height;
+const total = row.reduce((sum, p) => sum + p.width / p.height, 0);
+---
+
+<div class:list={["row", row.every((p) => !wide(p)) && "up"]}>
+  {
+    row.map((p) => (
+      <button type="button" class:list={["ph", wide(p) ? "l" : "p"]} style={`--r:${(p.width / p.height).toFixed(4)}`} data-full={p.full} data-place={p.place[lang]}>
+        <img
+          src={p.thumb}
+          srcset={`${p.thumb} ${Math.round((1200 * p.width) / Math.max(p.width, p.height))}w, ${p.full} ${p.width}w`}
+          sizes={`(max-width:860px) ${wide(p) ? 100 : 50}vw, ${Math.round((100 * p.width) / p.height / total)}vw`}
+          width={p.width}
+          height={p.height}
+          alt={p.place[lang]}
+          loading="lazy"
+        />
+      </button>
+    ))
+  }
+</div>

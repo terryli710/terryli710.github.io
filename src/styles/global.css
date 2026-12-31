@@ -1,728 +1,246 @@
-/*
- * global.css — Yiheng Li's personal website.
- *
- * Ported from the design canvas `Ink Darkroom.dc.html` (Claude Design project
- * "Ink Darkroom redesign"). The canvas authors everything as inline styles on
- * a single-page view switcher; here each view is a real route and every inline
- * style has been lifted into a class, values unchanged.
- *
- * Root wrapper markup is:
- *   <div class="scene" data-mode="night|day" data-lang="zh|en">
- *
- * Naming: `ch-` chrome, `hm-` home, `wr-` writing, `po-` post,
- * `dk-` photographs, `pf-` profile, `nf-` 404.
- *
- * `dk-` is left over from when that page was called the darkroom. The section
- * is /photographs now; the prefix is just a token and renaming ~40 selectors
- * would be churn, so it stays.
- */
+/* global.css - the rules of this design
+   Sizes: 28 (name, page title), 21 (section), 17 (item title, long text), 16 (text), 14.5 (small). Nothing else.
+   Colours: black, two greys, white, and one blue that marks what can be clicked. Any other colour comes from a picture.
+   Night: the same roles on a near-black ground; pictures that are light by nature are toned down a little.
+   (.night on <html>; day is the default. .d and .n: a picture for day and one for night.)
+   The photos page is the one place with a look of its own: serif, vertical names, the red seal. */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+:root{color-scheme:light;--bg:#fff;--bar:rgb(255 255 255/.9);--ink:#1a1b1e;--soft:#5a5e66;--line:#e4e5e8;--tick:#c9ccd1;--link:#0a5cc7;
+  /* the drawn figures in posts (figures/build.py) use these */
+  --faint:#6b7079;--line2:#c9ccd1;--paper:#fff;--fa:#1f6b9e;--fb:#9a6418;--fc:#3d7a50;--fd:#a6454d;--fe:#6a58a6;
+  --edge:0 0 0 1px rgb(20 24 32/.12);--near:0 2px 8px rgb(20 24 32/.05);--far:0 12px 32px rgb(20 24 32/.12);--seal:#b3321f;
+  --t1:28px;--t2:21px;--t3:17px;--t5:14.5px;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --serif:Newsreader,"Noto Serif SC","Songti SC",Georgia,serif;
+  --move:.32s cubic-bezier(.22,1,.36,1)}
+.night{color-scheme:dark;--bg:#141517;--bar:rgb(20 21 23/.88);--ink:#e9eaec;--soft:#a3a7af;--line:#2c2e33;--tick:#474a51;--link:#82b5ff;--seal:#b3321f;
+  --faint:#858a93;--line2:#474a51;--paper:#1c1e21;--fa:#5fa9e0;--fb:#d9a45f;--fc:#7fbf91;--fd:#e08a90;--fe:#ae9de0;
+  --edge:0 0 0 1px rgb(255 255 255/.14);--near:0 2px 8px rgb(0 0 0/.3);--far:0 14px 36px rgb(0 0 0/.55)}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip;font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+body.zh{line-height:1.75}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:var(--t1);line-height:1.3;font-weight:600;letter-spacing:-.012em}
+h2{font-size:var(--t2);line-height:1.35;font-weight:600;letter-spacing:-.008em}
+h3{font-size:var(--t3);line-height:1.45;font-weight:600}
+.zh h1,.zh h2{letter-spacing:0}
+html:not(.night) .n,.night .d{display:none}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:3px}
+.in{width:min(1080px,100% - 48px);margin-inline:auto}
+.lk{color:var(--link)}
+.lk:hover,h3 a:hover,.ft a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.kd,.y{font-size:var(--t5);color:var(--soft)}
+.y{font-variant-numeric:tabular-nums}
 
-*{box-sizing:border-box;}
-html,body{margin:0;padding:0;background:#08131d;}
-img{display:block;max-width:100%;}
-a{color:inherit;text-decoration:none;}
-a:hover{color:var(--seal);}
+/* top and bottom */
+.nav{position:sticky;top:0;z-index:20;background:var(--bar);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px)}
+.nav .in{display:flex;align-items:center;gap:26px;height:54px;font-size:15px}
+.nav .me{font-weight:600;font-size:16px;margin-right:auto;white-space:nowrap}
+.nav nav{display:flex;gap:26px}
+.nav nav a,.lg{color:var(--soft);padding:8px 0;white-space:nowrap}
+.nav nav a:hover,.nav nav a[aria-current],.lg:hover{color:var(--ink)}
+.nav nav a[aria-current]{font-weight:600}
+.lg{padding-left:26px;position:relative}
+.lg::before{content:"";position:absolute;left:0;top:50%;height:14px;margin-top:-7px;border-left:1px solid var(--tick)}
+.nt{display:grid;place-items:center;width:36px;height:36px;margin:0 -9px 0 -14px;color:var(--soft)}
+.nt:hover{color:var(--ink)}
+.nt svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ft{margin-top:104px;border-top:1px solid var(--line);font-size:var(--t5);color:var(--soft)}
+.ft .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;padding:30px 0 40px}
+.ls{display:flex;flex-wrap:wrap;gap:6px 22px}
 
-/* ─────────────────────────── tokens ───────────────────────────
-   AZUR — the harbour-blue room. The canvas carries six palettes behind a
-   `[data-pal]` switch (sépia, nymphéas, azur, marine, brume, étang) and a
-   dev-only dock to try them; the site ships one, so the chosen palette is
-   inlined onto `[data-mode]` and the `data-pal` layer is dropped.
+/* a project window: the picture is the window, nothing behind it, and all of it moves */
+.win{display:block;border-radius:10px;overflow:hidden;box-shadow:var(--edge),var(--near);transition:transform var(--move),box-shadow var(--move)}
+.win img{width:100%}
+.win:hover{transform:scale(1.015);box-shadow:var(--edge),var(--far)}
+/* a figure from a paper or a post: whole, bare */
+.fig{display:block}
+.fig img{width:auto;max-height:148px;margin-left:auto}
+.night .fig img{border-radius:4px}
+.night .fig img,.night .art img,.night .win .pale{filter:brightness(.88)}
 
-   `--seal` is the accent as it sits on the page, so it darkens in DAY to hold
-   contrast against paper. `--hi` is the same accent at its NIGHT brightness and
-   does not change with mode — it is for the few surfaces that are dark in both
-   modes (the lightbox), where the day seal would go muddy. */
-[data-mode="night"]{
-  --bg:#08131d;--paper:#0f1e2b;--ink:#dce8f2;--soft:#8ba2b6;--faint:#54687d;
-  --line:rgba(220,232,242,.12);--line2:rgba(220,232,242,.22);
-  --seal:#5fa9e0;--hi:#5fa9e0;--onseal:#08131d;
-  --imgf:brightness(.9) saturate(.9) hue-rotate(-16deg) contrast(1.03);
-  /* figure accents (figures/build.py): seal blue, ochre, sage, rose, lavender */
-  --fa:#5fa9e0;--fb:#d9a45f;--fc:#7fbf91;--fd:#e08a90;--fe:#ae9de0;
+/* home */
+.hid{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.op{padding-top:60px;font-size:var(--t3);line-height:1.7;display:grid;grid-template-columns:minmax(0,620px) 200px;justify-content:space-between;gap:48px;align-items:start}
+.zh .op{line-height:1.85}
+.op p+p{margin-top:12px}
+.ways{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:22px!important;font-size:15px;color:var(--soft)}
+.ways a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.op img{border-radius:10px;width:200px}
+main>.in:not(.op):not(.pg){margin-top:88px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:22px}
+.sh .lk{font-size:15px;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:44px 28px}
+.pj .tx{padding-top:16px}
+.pj p:not(.kd){color:var(--soft);margin-top:4px}
+.kd{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:6px}
+.kd .lk{font-size:15px}
+.two{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px}
+.two .sh{display:block}
+.two .sh .lk{display:inline-block;margin-top:4px}
+.it{display:grid;grid-template-columns:84px minmax(0,1fr);gap:20px;padding:15px 0;border-top:1px solid var(--line)}
+.it .y{line-height:1.7}
+.it h3{font-weight:500}
+.it .kd{margin-top:2px}
+.two .it:first-child{border-top:0;padding-top:2px}
+
+/* other pages */
+.pg{padding-top:52px}
+.pg>h1{margin-bottom:24px}
+.pg h2{margin:56px 0 12px}
+.pg .it{padding:26px 0}.cv .it{padding:15px 0}
+.it.im{grid-template-columns:84px minmax(0,1fr) 208px}
+.it.im p:not(.kd){margin-top:6px;color:var(--soft);max-width:40em}
+.it.im .kd{margin-top:8px}
+.pg .it:not(.im) p:not(.kd){margin-top:6px;color:var(--soft);max-width:40em}
+.plist{display:grid;gap:56px}
+.plist .pj{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:44px;align-items:center}
+.plist .tx{padding:0}
+.early{margin-top:8px;padding:22px 0;border-top:1px solid var(--line)}
+.early summary{cursor:pointer;font-weight:500}
+.early p{display:flex;gap:20px;padding:6px 0}
+.early .y{flex:none;width:64px;line-height:1.75}
+.early summary+p{margin-top:10px}
+.tight .it{padding:13px 0}
+.tight .it:first-child{border-top:0}
+
+/* a post: one column of text, the contents beside it when there is room */
+.read{display:grid;grid-template-columns:minmax(0,1fr) min(680px,100% - 48px) minmax(0,1fr);gap:0}
+.art{grid-column:2;min-width:0;font-size:var(--t3);line-height:1.7;overflow-wrap:anywhere}
+.zh .art{line-height:1.9}.zh .art h1{text-wrap:wrap}
+.art h1{margin:6px 0 14px}
+.art h2{margin:44px 0 10px}
+.art h3{margin:30px 0 8px}
+.art h2,.art h3{scroll-margin-top:76px}
+.art p,.art ul,.art ol{margin:0 0 20px}
+.art .kd{margin:0}
+.art .ld{color:var(--soft);margin-bottom:28px}
+.art ul,.art ol{padding-left:1.35em}
+.art li{margin:5px 0}
+.art li p{margin:0 0 8px}
+.art p a,.art li a,.art td a,.art h2 a,.art h3 a{color:var(--link)}
+.art p a:hover,.art li a:hover,.art td a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.art blockquote{margin:0 0 24px;padding-left:18px;border-left:2px solid var(--line2);color:var(--soft)}
+.art blockquote>:last-child{margin-bottom:0}
+.art hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+.art figure{margin:32px 0}
+.art img{margin:0 auto;border-radius:6px;background:#fff}
+/* a caption: the line in *italics* right under a picture */
+.art img~em{display:block;margin-top:10px;font-style:normal;font-size:var(--t5);line-height:1.6;color:var(--soft)}
+.art figure img{width:100%;border:1px solid var(--line);border-radius:8px}
+.art figcaption{font-size:var(--t5);color:var(--soft);line-height:1.6;margin-top:10px}
+.art svg.tfig{display:block;width:100%;max-width:var(--w);height:auto;margin:32px auto}
+.art table{display:block;width:max-content;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:0 0 24px;font-size:15.5px;line-height:1.5;font-variant-numeric:tabular-nums}
+.art th,.art td{text-align:left;padding:9px 22px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.art th{font-weight:600}
+.art :not(pre)>code{font:.88em var(--mono);padding:.12em .36em;border-radius:4px;background:color-mix(in srgb,var(--ink) 6%,transparent);overflow-wrap:anywhere}
+.art h4,.art h5,.art h6{margin:26px 0 8px;font-size:16px}
+.pdf-link{display:none}
+.art .pdf{display:block;width:100%;height:min(900px,80vh);margin:0 0 24px;border:1px solid var(--line);border-radius:8px}
+.code{margin:0 0 24px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.code>div{display:flex;justify-content:space-between;padding:8px 14px 0;font-size:13px;color:var(--soft)}
+.code button:hover{color:var(--ink)}
+.code button{margin-left:auto}
+.art pre{margin:0;padding:12px 14px 14px;overflow-x:auto;font:13.5px/1.7 var(--mono);background:none!important}
+.art pre code{font:inherit}
+:root{--astro-code-foreground:var(--ink);--astro-code-background:transparent;--astro-code-token-keyword:var(--link);--astro-code-token-constant:var(--link);
+  --astro-code-token-string:var(--soft);--astro-code-token-string-expression:var(--soft);--astro-code-token-comment:var(--faint);--astro-code-token-punctuation:var(--soft);
+  --astro-code-token-function:var(--ink);--astro-code-token-parameter:var(--ink);--astro-code-token-link:var(--link)}
+/* math: a numbered line of its own, or inside the text */
+.po-eq{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin:0 0 20px}
+.po-eq .mr{overflow-x:auto;overflow-y:hidden;padding:4px 0;text-align:center}
+.po-eq .n{font-size:var(--t5);color:var(--soft)}
+mjx-container{color:inherit}
+mjx-container[display]{margin:0!important}
+/* footnotes: the note also shows on hover */
+.fn{position:relative}
+.fn .pop{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:max-content;max-width:min(300px,70vw);padding:10px 13px;border-radius:8px;background:var(--paper);box-shadow:var(--edge),var(--far);
+  font-size:var(--t5);line-height:1.55;text-align:left;opacity:0;visibility:hidden;transition:opacity .2s;pointer-events:none;z-index:10}
+.fn:hover .pop{opacity:1;visibility:visible}
+.art section[data-footnotes]{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+.art section[data-footnotes] h2{font-size:15px;margin:0 0 8px}
+.near{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:64px;padding-top:22px;border-top:1px solid var(--line);font-size:16px;line-height:1.5}
+.near a:last-child:not(:first-child){text-align:right}
+.near a:hover{color:var(--link)}
+.near .kd{display:block;margin-bottom:4px}
+.toc{grid-column:3;position:sticky;top:92px;align-self:start;justify-self:start;width:min(210px,100%);margin-left:56px;font-size:var(--t5);line-height:1.45;color:var(--soft)}
+.toc p{font-weight:600;color:var(--ink);margin-bottom:6px}
+.toc a{display:block;padding:5px 0}
+.toc a:hover,.toc a[data-on]{color:var(--ink)}
+@media(max-width:1240px){.toc{display:none}}
+.cv{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;align-items:start}
+.cv>img{border-radius:12px}
+.cv h1{margin-bottom:4px}
+.cv .it{grid-template-columns:150px minmax(0,1fr)}
+
+/* photographs: always whole, a row shares one height */
+.row{display:flex;gap:10px}
+.ph{display:block;flex:var(--r) 1 0;transition:opacity var(--move)}
+.ph img{width:100%}
+.ph:hover{opacity:.9}
+
+/* the photos page */
+.open{position:relative;height:min(78vh,56.3vw);overflow:hidden;background:#24507f}
+.open img{width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+.open .name{position:absolute;top:clamp(24px,6vh,60px);right:max(24px,(100% - 1080px)/2);display:grid;justify-items:center;gap:18px;color:#fff}
+.open h1{font:500 30px/1.2 var(--serif)}
+.zh .open h1{writing-mode:vertical-rl;letter-spacing:.32em;margin-bottom:-.32em}
+.seal{display:grid;grid-template-columns:1fr 1fr;direction:rtl;width:38px;height:38px;padding:3px;border-radius:2px;background:var(--seal);color:#fff;font:700 13.5px/16px "Noto Serif SC","Songti SC",serif;text-align:center}
+.seal i{font-style:normal}
+.book{width:min(1280px,100% - 48px);margin:0 auto}
+.book section{display:grid;grid-template-columns:100px minmax(0,1fr);margin-top:88px}
+.book h2{font:500 21px/1.35 var(--serif);max-width:4.5em}
+.zh .book h2{writing-mode:vertical-rl;letter-spacing:.24em;max-width:none;justify-self:start}
+.rows{display:grid;gap:10px}
+.rows .up{width:74%;margin-left:auto}
+
+/* one photograph, whole */
+#big{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0c0d0f;color:#fff;font:var(--t5)/1.4 var(--sans)}
+#big[open]{display:grid;grid-template:minmax(0,1fr) auto/64px minmax(0,1fr) 64px;align-items:center;justify-items:center}
+#big::backdrop{background:#0c0d0f}
+#big img{max-width:100%;max-height:calc(100dvh - 92px);object-fit:contain}
+#big p{grid-column:1/-1;padding:0 0 22px;color:#c9ccd2}
+#big .go{width:64px;height:100%;display:grid;place-items:center;opacity:.65}
+#big .go:hover{opacity:1}
+#big .go::before{content:"";width:13px;height:13px;border:solid #fff;border-width:1.5px 0 0 1.5px;transform:rotate(-45deg)}
+#big .go+img+.go::before{transform:rotate(135deg)}
+#big .x{position:absolute;top:12px;right:16px;padding:8px 10px;color:#fff}
+#big :focus-visible{outline-color:#fff;outline-offset:-6px}
+
+@media(max-width:860px){
+  .op{padding-top:30px;font-size:16.5px;grid-template-columns:minmax(0,1fr);gap:22px}.op img{order:-1;width:112px}
+  .in,.book{width:calc(100% - 40px)}.read{grid-template-columns:minmax(0,1fr) calc(100% - 40px) minmax(0,1fr)}
+  .nav .in{flex-wrap:wrap;height:auto;padding:9px 0 5px;gap:0 14px}
+  .nav nav{order:3;width:100%;justify-content:space-between;gap:10px}
+  .lg{padding-left:0}.lg::before{display:none}
+  main>.in:not(.op):not(.pg){margin-top:64px}
+  .tiles{grid-template-columns:minmax(0,1fr);gap:36px}
+  .two{display:block}.two .sh{display:flex}.two .sh .lk{margin:0}
+  .it,.cv .it{grid-template-columns:minmax(0,1fr);gap:0}
+  .it.im{grid-template-columns:minmax(0,1fr);gap:4px}.fig{margin-top:12px}.fig img{max-height:260px;margin-left:0}
+  .plist{gap:44px}.plist .pj{display:block}.plist .tx{padding-top:16px}
+  .fn .pop{display:none}
+  .art .pdf{display:none}.pdf-link{display:block}
+  .near{grid-template-columns:minmax(0,1fr);gap:18px}.near a:last-child:not(:first-child){text-align:left}
+  .pg{padding-top:32px}.pg .it{padding:20px 0}
+  .cv{display:block}.cv>img{width:128px;margin-bottom:20px}
+  .early p{gap:12px}
+  .row{flex-wrap:wrap}
+  .ph.l{flex-basis:100%}.ph.p{flex:1 1 calc(50% - 5px)}
+  .up .ph.p,.strip .ph.p{flex:1 1 28%}
+  .rows{display:flex;flex-wrap:wrap}.rows .row:not(.up){display:contents}.rows .ph.l{order:-1}.rows .up{width:100%}
+  .strip .ph.l{order:-1}
+  .open{height:62vh}.open img{object-position:44% 40%}
+  .open .name{right:20px}
+  .book section{display:block;margin-top:52px}
+  .book h2,.zh .book h2{writing-mode:horizontal-tb;letter-spacing:.06em;max-width:none;margin-bottom:14px}
+  .ft{margin-top:72px}.ft .in{display:block}.ls{margin-top:8px}
+  #big[open]{grid-template-columns:44px minmax(0,1fr) 44px}#big .go{width:44px}
 }
-[data-mode="day"]{
-  --bg:#dfe8f1;--paper:#eff4f9;--ink:#101c26;--soft:#475666;--faint:#788999;
-  --line:rgba(16,28,38,.13);--line2:rgba(16,28,38,.24);
-  --seal:#1f6b9e;--hi:#5fa9e0;--onseal:#eff4f9;
-  --imgf:saturate(.95) hue-rotate(-8deg);
-  --fa:#1f6b9e;--fb:#9a6418;--fc:#3d7a50;--fd:#a6454d;--fe:#6a58a6;
-}
-
-@keyframes cue{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(3px)}}
-@keyframes develop{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:none}}
-::selection{background:var(--seal);color:var(--onseal);}
-
-/* the design hides the reel's scrollbar and stops horizontal overscroll */
-[data-reel]{scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain;}
-[data-reel]::-webkit-scrollbar{width:0;height:0;}
-
-/* ── math: MathJax 4 / TeX Gyre Pagella. .mv/.mr are the pre-typeset fallback ── */
-.mv{font-family:'STIX Two Text',serif;font-style:italic;}
-.mr{font-family:'STIX Two Text',serif;font-style:normal;}
-mjx-container{color:inherit;}
-mjx-container[display]{margin:0 !important;}
-mjx-container svg a{color:inherit;}
-
-/* ─────────────────────────── scene ─────────────────────────── */
-.scene{
-  background:var(--bg);color:var(--ink);
-  font-family:Spectral,ui-serif,Georgia,serif;
-  min-height:100vh;position:relative;
-  transition:background .5s,color .5s;
-  -webkit-font-smoothing:antialiased;
-}
-
-/* reading-progress rule, every page */
-.prog{position:fixed;top:0;left:0;height:1px;width:0;background:var(--seal);z-index:140;transform-origin:left;}
-
-/* ── language ──────────────────────────────────────────────────────────────
-   Every translated label ships twice — `.le` English, `.lz` Chinese (T.astro)
-   — and exactly one of the pair is displayed. This is the whole switch: no
-   second build, no second URL, no flash. In EN nothing Chinese remains except
-   the 印章, which are marks rather than words; in ZH nothing English remains
-   except proper nouns that have no Chinese form. */
-.scene[data-lang="zh"] .le,
-.scene[data-lang="en"] .lz{display:none;}
-
-/* Chinese is set in the seal face rather than left to whatever the body serif
-   falls back to. Scoped to `.lz` on purpose: post bodies are English prose and
-   keep Spectral even while the chrome around them is in Chinese. */
-.lz{font-family:'Noto Serif SC','Songti SC',serif;}
-/* Mono UI labels are tracked out for Latin small-caps; that spacing reads as
-   gaps between 汉字, so Chinese takes it back down. */
-.ch-nav .lz,.ch-sub .lz,.hm-rule .lz,.dk-bar .lz,.dk-count .lz,
-.pf-sec .lz,.pf-kicker .lz,.po-kicker .lz,.po-meta .lz,.po-toc .lz,
-.wr-item .meta .read .lz,.hm-row .read .lz,.hm-research .venue .lz,.foot .lz{letter-spacing:.06em;}
-
-/* ─────────────── shared chrome (every page except home) ───────────────
-   One bar, two variants. Default: sticky at the top edge in page colours.
-   `[data-home]`: in flow at the top of the hero, so it scrolls away with the
-   photograph — the home page has no bar pinned over the index bands. */
-.ch{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;
-  padding:1.1rem clamp(1.4rem,5vw,4.5rem);border-bottom:1px solid var(--line);
-  position:sticky;top:0;z-index:100;background:var(--bg);
-  transition:background-color .45s ease,border-color .45s ease,color .45s ease;}
-.ch-brand{display:flex;flex-direction:column;gap:.32rem;color:inherit;}
-.ch-brand:hover{color:var(--seal);}
-.ch-name{display:flex;align-items:baseline;gap:1rem;}
-/* The name is one language at a time now: Latin is set as a tracked mono mark,
-   Chinese as the seal serif, so both carry the same weight in the corner. */
-.ch-n.le{font-family:'IBM Plex Mono',monospace;font-size:.9rem;letter-spacing:.1em;
-  text-transform:uppercase;}
-.ch-n.lz{font-family:'Noto Serif SC',serif;font-size:1.2rem;letter-spacing:.26em;}
-.ch-sub{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--faint);}
-.ch-right{display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap;
-  font-family:'IBM Plex Mono',monospace;font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;}
-.ch-nav{display:flex;gap:1.8rem;}
-.ch-nav a{border-bottom:1px solid transparent;padding-bottom:2px;color:var(--soft);}
-.ch-nav a:hover{color:var(--seal);}
-.ch-nav a[aria-current]{color:var(--seal);border-bottom-color:var(--seal);}
-.ch-tog{display:flex;align-items:center;gap:.85rem;color:var(--faint);}
-.ch-tog button{border:0;background:transparent;color:inherit;cursor:pointer;font:inherit;letter-spacing:.18em;padding:0;}
-.ch-tog button:hover{color:var(--seal);}
-/* The mode button names where it will take you: in night it offers DAY. Both
-   labels are in the DOM in both languages, so nothing has to be written by
-   script and no wrong word is ever painted. */
-.scene[data-mode="night"] .to-night,
-.scene[data-mode="day"] .to-day{display:none;}
-
-/* home variant — in flow at the top of the hero, light on dark over the
-   photograph, and it leaves with the photograph. The hero section supplies the
-   padding, so the bar itself carries none. */
-.ch[data-home]{position:static;padding:0;align-items:flex-start;
-  background:transparent;border-bottom-color:transparent;}
-.ch[data-home] .ch-brand{color:#eef6f9;}
-.ch[data-home] .ch-sub{color:rgba(238,246,249,.45);}
-.ch[data-home] .ch-nav a{color:rgba(238,246,249,.76);}
-.ch[data-home] .ch-nav a[aria-current]{color:#eef6f9;border-bottom-color:var(--seal);}
-.ch[data-home] .ch-tog{color:rgba(238,246,249,.45);}
-.ch[data-home] .ch-nav a:hover,.ch[data-home] .ch-tog button:hover,
-.ch[data-home] .ch-brand:hover{color:var(--seal);}
-
-/* ─────────────────────────── home ─────────────────────────── */
-.hm-bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#000;}
-.hm-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  object-position:50% 42%;filter:var(--imgf);will-change:filter;}
-.hm-vig{position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(4,9,12,.5),transparent 26%,transparent 62%,rgba(4,9,12,.66));}
-.hm-scrim{position:absolute;inset:0;background:var(--bg);opacity:0;will-change:opacity;}
-.hm-main{position:relative;z-index:1;}
-/* The bands sit in the post shell's centred 1280px column, so on a wide screen
-   the rows read like a post rather than running edge to edge. The hero stays
-   full-bleed. */
-.hm-elsewhere,.hm-research,.hm-notes,.hm-photos{max-width:1280px;margin-inline:auto;}
-
-/* The bar is fixed and out of flow, so the hero owns the whole first screen
-   and the scroll cue sits on its floor. */
-.hm-top{height:100vh;min-height:520px;display:flex;flex-direction:column;
-  padding:clamp(1.2rem,2.6vw,2.2rem) clamp(1.4rem,5vw,4.5rem);}
-.hm-cue{margin-top:auto;align-self:flex-start;display:flex;gap:.7rem;align-items:center;
-  font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.18em;
-  color:rgba(238,246,249,.5);will-change:opacity;}
-.hm-cue .dot{width:5px;height:5px;border-radius:50%;background:var(--seal);display:block;
-  animation:cue 2.2s ease-in-out infinite;}
-
-/* section label shared by every home band */
-.hm-rule{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
-  color:var(--faint);margin:0 0 1.4rem;display:flex;align-items:center;gap:1.1rem;}
-.hm-rule .k{color:var(--seal);}
-.hm-rule a{color:var(--soft);margin-left:auto;}
-
-/* Elsewhere — ruled rows, not columns, so it reads the same way Notes and
-   Research & projects do: one destination per line, glyph · label · name · ↗. The
-   column widths are fixed rather than fluid so the names all start on the same
-   vertical, and the list is capped so it never runs the full width of a wide
-   screen. */
-.hm-elsewhere{padding:clamp(3rem,10vh,6.5rem) clamp(1.4rem,5vw,4.5rem) clamp(2.2rem,6vh,4rem);}
-.hm-elsewhere .hm-rule{margin-bottom:1.6rem;}
-.hm-links{display:grid;max-width:56rem;}
-.hm-links a{display:grid;grid-template-columns:1.3rem 7rem minmax(0,1fr) 1rem;
-  gap:clamp(.9rem,2vw,1.5rem);align-items:center;padding:.95rem 0;
-  border-top:1px solid var(--line);color:inherit;}
-.hm-links a:last-child{border-bottom:1px solid var(--line);}
-.hm-links a:hover{color:var(--seal);}
-.hm-links svg{color:var(--seal);}
-.hm-links .k{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.18em;color:var(--faint);}
-.hm-links .v{font-size:1.2rem;font-weight:300;}
-.hm-links .go{font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--faint);text-align:right;transition:transform .25s ease;}
-.hm-links a:hover .go,.hm-links a:focus-visible .go{transform:translate(2px,-2px);}
-
-.hm-notes{padding:clamp(2rem,5vh,3.5rem) clamp(1.4rem,5vw,4.5rem);}
-.hm-row{display:grid;grid-template-columns:6.5rem minmax(0,1fr) 7rem;gap:clamp(1rem,3vw,2rem);
-  align-items:baseline;padding:1.05rem 0;border-top:1px solid var(--line);color:inherit;}
-.hm-row:hover{color:var(--seal);}
-.hm-row .date{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.08em;color:var(--faint);}
-.hm-row .title{font-size:1.22rem;font-weight:300;line-height:1.5;text-wrap:pretty;}
-.hm-row .read{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.14em;color:var(--faint);text-align:right;}
-
-/* Photographs — four frames in equal columns, each keeping its own aspect
-   ratio, so the row is ragged along the bottom rather than cropped square.
-   A frame is a way into the darkroom, not a lightbox of its own. */
-/* Last band on a footerless page, so it carries the closing space itself. */
-.hm-photos{padding:clamp(2.4rem,6vh,4rem) clamp(1.4rem,5vw,4.5rem) clamp(3rem,8vh,5rem);}
-.hm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:clamp(.6rem,1.6vw,1.3rem);align-items:start;}
-.hm-shot{display:block;overflow:hidden;background:#000;}
-.hm-shot img{width:100%;height:auto;display:block;
-  filter:var(--imgf);transition:filter .8s ease;}
-.hm-shot:hover img{filter:none;}
-.hm-shot:focus-visible{outline:1px solid var(--seal);outline-offset:4px;}
-@media (max-width:640px){.hm-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
-
-.hm-research{padding:clamp(2.4rem,6vh,4rem) clamp(1.4rem,5vw,4.5rem);}
-.hm-research .hm-row{grid-template-columns:6.5rem minmax(0,1fr) 11rem;}
-.hm-research .venue{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.12em;
-  color:var(--seal);text-align:right;}
-
-/* ─────────────────────────── writing ─────────────────────────── */
-/* One centred column, as wide as the profile's, so a wide screen gets margin
-   rather than ever-longer rows. Years sit in their own rail on the left — the
-   profile's date column — and every note gets air above and below it. */
-.wr{max-width:var(--pf-w);margin-inline:auto;
-  padding:clamp(2.2rem,6vh,4rem) clamp(1.4rem,5vw,4.5rem) 5rem;}
-.wr-top{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap;padding-bottom:1.1rem;}
-.wr-top p{margin:0;max-width:42ch;font-size:1.02rem;line-height:1.8;color:var(--soft);font-weight:300;}
-.wr-search{display:flex;align-items:baseline;gap:.7rem;border-bottom:1px solid var(--line2);
-  padding-bottom:.5rem;min-width:18rem;}
-.wr-search .slash{font-family:'IBM Plex Mono',monospace;font-size:.76rem;color:var(--seal);letter-spacing:.14em;}
-.wr-search input{border:0;background:transparent;color:var(--ink);font-family:'IBM Plex Mono',monospace;
-  font-size:.84rem;letter-spacing:.04em;outline:none;flex:1;min-width:0;}
-.wr-tags{display:flex;gap:.55rem 1.3rem;flex-wrap:wrap;align-items:baseline;padding:1.1rem 0 0;}
-.wr-tags button{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;padding:0 0 3px;
-  border:0;border-bottom:1px solid transparent;background:transparent;color:var(--faint);cursor:pointer;
-  transition:color .2s,border-color .2s;}
-.wr-tags button:hover{color:var(--seal);border-bottom-color:var(--seal);}
-.wr-tags button[aria-pressed="true"]{color:var(--seal);border-bottom-color:var(--seal);}
-.wr-count{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.14em;color:var(--faint);}
-
-.wr-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,clamp(16rem,24vw,21rem));
-  gap:clamp(2rem,5vw,4.5rem);align-items:start;margin-top:clamp(2rem,5vh,3.2rem);}
-.wr-group{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:clamp(1rem,2.5vw,2rem);
-  border-top:1px solid var(--line2);}
-.wr-group + .wr-group{margin-top:clamp(1.6rem,4vh,2.6rem);}
-.wr-year{position:sticky;top:7.5rem;align-self:start;display:flex;flex-direction:column;gap:.35rem;
-  padding-top:1.5rem;font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.16em;color:var(--faint);}
-.wr-year .y{color:var(--seal);font-size:.84rem;}
-.wr-item{display:block;padding:1.45rem 0 1.5rem;color:var(--ink);transition:color .25s;}
-.wr-item + .wr-item{border-top:1px solid var(--line);}
-.wr-list[data-hovering] .wr-item{color:var(--soft);}
-.wr-list[data-hovering] .wr-item:hover{color:var(--ink);}
-.wr-item .title{display:block;font-weight:400;font-size:clamp(1.18rem,1rem + .55vw,1.5rem);line-height:1.32;
-  letter-spacing:-.01em;text-wrap:pretty;}
-.wr-item .desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-  margin-top:.5rem;max-width:68ch;font-size:1rem;line-height:1.65;color:var(--soft);font-weight:300;}
-.wr-item .meta{display:flex;gap:.4rem 1rem;flex-wrap:wrap;margin-top:.75rem;
-  font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.1em;color:var(--faint);}
-.wr-item .meta .read{white-space:nowrap;}
-.wr-item .meta .tag{color:var(--soft);}
-.wr-item .meta .frame{color:var(--seal);}
-
-.wr-plate{position:sticky;top:7.5rem;align-self:start;}
-.wr-plate .well{position:relative;aspect-ratio:3/2;background:var(--paper);overflow:hidden;
-  transition:background .55s ease;}
-/* Two stacked layers cross-fade; the figures are the notes' own, so they are
-   `contain` — a diagram must not be cropped the way a photograph can be. */
-.wr-plate .well img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
-  background:var(--paper);filter:var(--imgf);opacity:0;transition:opacity .55s ease;}
-.wr-plate .well img[data-on]{opacity:1;}
-.wr-plate .well img:not([src]){display:none;}
-.wr-plate .tl{position:absolute;top:-1px;left:-1px;width:13px;height:13px;
-  border-top:1px solid var(--seal);border-left:1px solid var(--seal);}
-.wr-plate .br{position:absolute;bottom:-1px;right:-1px;width:13px;height:13px;
-  border-bottom:1px solid var(--seal);border-right:1px solid var(--seal);}
-.wr-plate .tl,.wr-plate .br{transition:border-color .55s ease;}
-/* A note with no figure: the paper drops out, leaving the holder it sat in —
-   an empty frame, not a blank plate, and not the previous note's figure
-   captioned with this note's title. `inset` so nothing reflows. */
-.wr-plate[data-empty] .well{background:transparent;box-shadow:inset 0 0 0 1px var(--line);}
-.wr-plate[data-empty] .well img{opacity:0;}
-.wr-plate[data-empty] .tl,.wr-plate[data-empty] .br{border-color:var(--faint);}
-.wr-plate .cap{display:flex;justify-content:space-between;gap:1rem;margin-top:.55rem;
-  font-family:'IBM Plex Mono',monospace;font-size:.54rem;letter-spacing:.12em;color:var(--faint);}
-
-/* ─────────────────────────── post ─────────────────────────── */
-/* The two numbers below are a pair: the shell is sized so that, once the side
-   padding (2×3.5rem), the gap (4.5rem) and the TOC rail (14rem) are taken out,
-   the article column lands just past the 108ch cap. Change one and the other
-   has to follow, or the measure stops filling the column. */
-.po{display:grid;grid-template-columns:minmax(0,1fr) 14rem;gap:clamp(2rem,5vw,4.5rem);
-  max-width:1280px;margin:0 auto;padding:clamp(2.6rem,7vh,5rem) clamp(1.4rem,5vw,3.5rem) 0;}
-.po-art{max-width:108ch;min-width:0;}
-.po-kicker{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.24em;
-  text-transform:uppercase;color:var(--seal);margin:0 0 1.3rem;}
-.po-art h1{margin:0 0 1.3rem;font-weight:400;font-size:clamp(1.85rem,1.2rem + 2vw,2.85rem);
-  line-height:1.14;letter-spacing:-.018em;text-wrap:pretty;}
-.po-lead{margin:0 0 1.7rem;font-size:1.3rem;line-height:1.62;color:var(--soft);font-weight:300;
-  max-width:62ch;letter-spacing:-.005em;text-wrap:pretty;}
-.po-meta{display:flex;gap:1.3rem;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:.6rem;
-  letter-spacing:.12em;color:var(--faint);margin-bottom:2.8rem;}
-.po-meta .spacer{flex:1;}
-
-.po-art p{font-size:1.12rem;line-height:1.9;margin:0 0 1.35rem;font-weight:400;}
-.po-art blockquote{margin:2.2rem 0;padding:0 0 0 1.6rem;border-left:1px solid var(--seal);
-  font-size:1.24rem;line-height:1.7;color:var(--ink);font-weight:300;letter-spacing:-.004em;}
-.po-art blockquote p{font-size:inherit;line-height:inherit;font-weight:inherit;margin:0;}
-.po-art h2{font-weight:500;font-size:1.42rem;margin:3rem 0 1rem;letter-spacing:-.01em;}
-.po-art h3{font-weight:500;font-size:1.18rem;margin:2.2rem 0 .8rem;letter-spacing:-.008em;}
-.po-art ul,.po-art ol{font-size:1.12rem;line-height:1.9;margin:0 0 1.35rem;padding-left:1.4rem;}
-.po-art li{margin:.3rem 0;}
-.po-art a{color:var(--seal);border-bottom:1px solid var(--line2);}
-.po-art a:hover{border-bottom-color:var(--seal);}
-/* Links that leave the site end in an ↗ (appended by BaseLayout). Hovering the
-   link nudges the arrow and names the site: on the row's own line on the home
-   page, where there is room, and just above the arrow everywhere else, where a
-   label on the line would run over the next words or past the column. */
-.ext{position:relative;display:inline-block;margin-left:.2em;font-size:.7em;
-  vertical-align:.25em;line-height:1;}
-.ext .ar{display:inline-block;transition:transform .25s ease;}
-a:hover .ext .ar,a:focus-visible .ext .ar{transform:translate(.18em,-.18em);}
-.ext .host{position:absolute;right:0;bottom:calc(100% + .25rem);padding:.15rem .35rem;
-  background:var(--bg);color:var(--soft);font-family:'IBM Plex Mono',monospace;
-  font-size:.68rem;letter-spacing:.04em;line-height:1.3;white-space:nowrap;
-  pointer-events:none;opacity:0;transform:translateY(3px);
-  transition:opacity .2s ease,transform .25s ease;}
-a:hover .ext .host,a:focus-visible .ext .host{opacity:1;transform:none;}
-.hm-row .ext .host{right:auto;bottom:auto;left:calc(100% + .7rem);top:50%;
-  padding:0;background:none;transform:translate(-4px,-50%);}
-.hm-row:hover .ext .host,.hm-row:focus-visible .ext .host{transform:translate(0,-50%);}
-/* the profile's links set the arrow at their own size, as they always have */
-.pf-cv .venue .ext,.pf-work .venue .ext,.pf-pub .ext{font-size:1em;vertical-align:baseline;margin-left:0;}
-.po-art table{width:100%;border-collapse:collapse;margin:2rem 0;font-size:1rem;}
-.po-art th,.po-art td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid var(--line);}
-.po-art th{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--faint);font-weight:400;}
-.po-art :not(pre) > code{font-family:'IBM Plex Mono',monospace;font-size:.9em;color:var(--seal);}
-
-/* display equation, numbered in the right margin */
-.po-eq{margin:2.6rem 0;padding:0 1.2rem;
-  position:relative;display:flex;justify-content:center;align-items:center;overflow-x:auto;}
-.po-eq .n{position:absolute;right:0;top:50%;transform:translateY(-50%);
-  font-family:'IBM Plex Mono',monospace;font-size:.54rem;letter-spacing:.14em;color:var(--faint);}
-
-/* code block with copy button */
-.po-code{border:1px solid var(--line);margin:2rem 0;}
-.po-code .head{display:flex;justify-content:space-between;align-items:center;padding:.55rem .85rem 0;
-  font-family:'IBM Plex Mono',monospace;font-size:.58rem;
-  letter-spacing:.16em;color:var(--faint);text-transform:uppercase;}
-.po-code button{font-family:'IBM Plex Mono',monospace;font-size:.58rem;border:1px solid var(--line2);
-  background:transparent;color:var(--soft);padding:.24rem .65rem;cursor:pointer;letter-spacing:.14em;}
-.po-code button:hover{border-color:var(--seal);color:var(--seal);}
-.po-code pre{margin:0;padding:1.1rem;overflow-x:auto;font-family:'IBM Plex Mono',monospace;
-  font-size:.79rem;line-height:1.85;color:var(--ink);background:transparent !important;}
-.po-code pre code{font-family:inherit;font-size:inherit;}
-/* Shiki's `css-variables` theme. The design colours only what carries meaning:
-   keywords and literals in the seal red, comments faint, everything else the
-   body ink — so code sits on the page rather than in a lit box.
-   Astro renames Shiki's variables to `--astro-code-*`; both spellings are set
-   so the rule survives a change of highlighter. */
-.scene{
-  --shiki-foreground:var(--ink);--shiki-background:transparent;
-  --shiki-token-keyword:var(--seal);--shiki-token-constant:var(--seal);
-  --shiki-token-string:var(--soft);--shiki-token-string-expression:var(--soft);
-  --shiki-token-comment:var(--faint);--shiki-token-punctuation:var(--soft);
-  --shiki-token-function:var(--ink);--shiki-token-parameter:var(--ink);
-  --shiki-token-link:var(--seal);
-
-  --astro-code-foreground:var(--ink);--astro-code-background:transparent;
-  --astro-code-token-keyword:var(--seal);--astro-code-token-constant:var(--seal);
-  --astro-code-token-string:var(--soft);--astro-code-token-string-expression:var(--soft);
-  --astro-code-token-comment:var(--faint);--astro-code-token-punctuation:var(--soft);
-  --astro-code-token-function:var(--ink);--astro-code-token-parameter:var(--ink);
-  --astro-code-token-link:var(--seal);
-}
-
-.po-art figure{margin:2.2rem 0;}
-.po-art figure img{width:100%;filter:var(--imgf);}
-/* A drawn figure (figures/build.py), inlined: no ground of its own, so the page
-   shows through it. Never wider than it was drawn; shrinks with the column. */
-.po-art svg.tfig{display:block;width:100%;max-width:var(--w);height:auto;margin:2.4rem auto;}
-.po-art figcaption{font-family:'IBM Plex Mono',monospace;font-size:.6rem;color:var(--faint);
-  margin-top:.6rem;letter-spacing:.12em;}
-
-/* footnotes — the marker carries the note as a hover plate (rehype-footnote-popovers) */
-.po-art .fn{position:relative;}
-.po-art .fn a{color:var(--seal);border:0;}
-.po-art .fn .pop{position:absolute;left:50%;bottom:calc(100% + .5rem);transform:translateX(-50%);
-  width:max-content;max-width:min(30ch,70vw);padding:.6rem .75rem;background:var(--paper);
-  border:1px solid var(--line2);color:var(--soft);font-family:Spectral,ui-serif,Georgia,serif;
-  font-size:.86rem;line-height:1.6;font-weight:300;letter-spacing:0;text-align:left;
-  opacity:0;visibility:hidden;transition:opacity .2s;pointer-events:none;z-index:10;
-  box-shadow:0 18px 40px -20px rgba(0,0,0,.8);}
-.po-art .fn:hover .pop{opacity:1;visibility:visible;}
-.po-art section[data-footnotes]{margin-top:3.4rem;font-size:.94rem;color:var(--soft);}
-.po-art section[data-footnotes] h2{font-family:'IBM Plex Mono',monospace;font-size:.62rem;
-  letter-spacing:.22em;text-transform:uppercase;color:var(--faint);font-weight:400;margin:0 0 1rem;}
-.po-art section[data-footnotes] li{font-size:.94rem;line-height:1.8;}
-
-.po-foot{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:4rem;}
-.po-foot .tag{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.12em;
-  padding:.36em .85em;border:1px solid var(--line2);color:var(--soft);}
-.po-foot .tag:hover{border-color:var(--seal);color:var(--seal);}
-.po-foot .spacer{flex:1;}
-
-.po-pn{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,3vw,2.5rem);margin:3rem 0 4rem;}
-.po-pn a{color:inherit;border:0;}
-.po-pn a:hover{color:var(--seal);}
-.po-pn .k{display:block;font-family:'IBM Plex Mono',monospace;font-size:.56rem;letter-spacing:.18em;color:var(--faint);}
-.po-pn .t{display:block;margin-top:.5rem;font-size:1rem;font-weight:300;line-height:1.45;}
-.po-pn .next{text-align:right;}
-
-.po-toc{position:sticky;top:6rem;align-self:start;font-family:'IBM Plex Mono',monospace;}
-.po-toc .k{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin:0 0 1rem;}
-.po-toc a{display:flex;align-items:baseline;gap:.7rem;padding:.4rem 0;color:var(--soft);
-  font-size:.66rem;letter-spacing:.04em;line-height:1.5;}
-.po-toc a .bar{width:13px;height:1px;background:currentColor;flex:none;transition:width .3s;margin-top:.45rem;}
-.po-toc a[data-on]{color:var(--seal);}
-.po-toc a[data-on] .bar{width:28px;}
-
-/* ─────────────────────────── darkroom ─────────────────────────── */
-.dk-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.6rem;flex-wrap:wrap;
-  padding:clamp(1.1rem,3vh,2rem) clamp(1.4rem,5vw,4.5rem) clamp(.7rem,1.6vh,1.1rem);}
-.dk-kicker{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.24em;
-  text-transform:uppercase;color:var(--seal);margin:0 0 1rem;}
-.dk-head h1{margin:0;font-weight:300;font-size:clamp(1.5rem,1rem + 1.6vw,2.4rem);line-height:1.14;
-  letter-spacing:-.015em;max-width:28ch;text-wrap:pretty;}
-.dk-count{font-family:'IBM Plex Mono',monospace;font-size:.58rem;letter-spacing:.16em;
-  color:var(--faint);line-height:2;text-align:right;}
-/* No `scroll-snap-type` here, deliberately. photographs.astro drives this
-   element's scrollLeft, and mandatory snap swallows programmatic writes — the
-   two steering the same value is where every bug this view has had came from.
-   The script lands on a frame itself. Keep it that way. */
-.dk-reel{display:flex;align-items:center;gap:clamp(1.6rem,4.5vw,5rem);overflow-x:auto;overflow-y:hidden;
-  padding:clamp(1rem,3vh,2.2rem) max(1.4rem,44vw);
-  height:58vh;min-height:340px;scrollbar-width:none;}
-.dk-reel::-webkit-scrollbar{display:none;}
-/* Without snap the row starts at scrollLeft 0 — 44vw of empty padding — until
-   the script centres the first frame. `data-hold` is set by an inline script
-   immediately after the markup, i.e. during parse and before first paint, and
-   cleared once the row is centred: the reader never sees the jump. It is set
-   by script rather than written into the HTML so that with JavaScript off the
-   row is simply visible and uncentred, not invisible. Hidden outright, with no
-   transition — a fade would put the whole gallery behind an animation clock,
-   and that clock is frozen in a background tab. */
-.dk-reel[data-hold]{opacity:0;}
-.dk-reel figure{margin:0;flex:none;height:100%;display:flex;align-items:center;
-  cursor:zoom-in;will-change:transform,opacity;}
-.dk-reel img{height:100%;width:auto;max-width:none;display:block;background:#000;filter:var(--imgf);}
-.dk-bar{display:flex;align-items:center;gap:clamp(.8rem,2.4vw,2rem);flex-wrap:wrap;
-  padding:.95rem clamp(1.4rem,5vw,4.5rem);
-  font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.18em;
-  text-transform:uppercase;color:var(--faint);}
-.dk-bar .frame{color:var(--seal);}
-.dk-bar .exif{color:var(--soft);}
-.dk-bar .nav{display:flex;align-items:center;gap:1rem;margin-left:auto;}
-.dk-bar .nav button{border:0;background:transparent;color:var(--soft);font:inherit;cursor:pointer;padding:0 .2em;}
-.dk-bar .nav button:hover{color:var(--seal);}
-.dk-bar .nav .n{color:var(--soft);}
-
-/* lightbox — single frame, full screen */
-.dk-lb{position:fixed;inset:0;z-index:220;display:flex;flex-direction:column;align-items:center;
-  justify-content:center;gap:clamp(.9rem,2.4vh,1.6rem);
-  padding:clamp(1rem,4vh,2.6rem) clamp(1rem,4vw,3.2rem);cursor:zoom-out;}
-.dk-lb[hidden]{display:none;}
-.dk-lb .back{position:absolute;inset:0;background:rgba(4,9,12,.97);opacity:0;}
-.dk-lb img{position:relative;max-width:94vw;max-height:78vh;width:auto;height:auto;
-  object-fit:contain;display:block;will-change:transform;}
-.dk-lb .meta{position:relative;opacity:0;display:flex;align-items:center;gap:clamp(1rem,3vw,2.4rem);
-  flex-wrap:wrap;justify-content:center;width:min(94vw,1180px);
-  font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.18em;
-  text-transform:uppercase;color:rgba(228,238,242,.52);}
-.dk-lb .meta .frame{color:var(--hi);}
-.dk-lb .meta .exif{color:rgba(228,238,242,.86);}
-.dk-lb .meta .nav{display:flex;align-items:center;gap:1.1rem;}
-.dk-lb .meta .nav button{border:0;background:transparent;color:rgba(228,238,242,.72);font:inherit;
-  cursor:pointer;padding:0 .2em;}
-.dk-lb .meta .nav button:hover{color:var(--hi);}
-.dk-lb .meta .nav .n{color:rgba(228,238,242,.86);}
-.dk-lb .close{border:1px solid rgba(228,238,242,.24);background:transparent;color:rgba(228,238,242,.72);
-  font:inherit;letter-spacing:.18em;cursor:pointer;padding:.5em .9em;}
-.dk-lb .close:hover{color:var(--hi);}
-
-/* ─────────────────────────── profile ─────────────────────────── */
-/* The page is one centred column, like `.po` and `.nf`. Every band shares
-   `--pf-w` rather than carrying a width of its own: the bands used to run
-   1240 / 1060 / 1080 / 1240 and sit flush left, which was invisible only
-   because equal padding lined their left edges up anyway. Centred, unequal
-   widths would step the left edge in and out band by band. One width, one
-   column. The full-bleed `.pf-band` photograph is deliberately outside it. */
-.scene{--pf-w:1240px;}
-.pf-head,.pf-main,.pf-others,.pf-about{max-width:var(--pf-w);margin-inline:auto;}
-
-.pf-head{display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,1fr);gap:clamp(1.6rem,4.5vw,3.6rem);
-  align-items:start;padding:clamp(1.8rem,5vh,3.2rem) clamp(1.4rem,5vw,4.5rem) clamp(1.8rem,4.5vh,2.8rem);}
-.pf-portrait img{width:100%;height:clamp(250px,42vh,390px);object-fit:cover;filter:var(--imgf);
-  animation:develop 1.2s ease-out both;}
-.pf-portrait .cap{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;
-  font-size:.56rem;letter-spacing:.12em;color:var(--faint);margin-top:.55rem;}
-.pf-id{min-width:0;}
-.pf-kicker{font-family:'IBM Plex Mono',monospace;font-size:.76rem;letter-spacing:.24em;
-  text-transform:uppercase;color:var(--seal);margin:0 0 1.1rem;}
-.pf-id h1{margin:0;font-weight:300;font-size:clamp(1.9rem,1.2rem + 2.2vw,3rem);
-  letter-spacing:-.015em;line-height:1.1;}
-.pf-id h1 .lz{letter-spacing:.14em;}
-.pf-meta{font-family:'IBM Plex Mono',monospace;font-size:.84rem;letter-spacing:.08em;
-  color:var(--soft);margin:.85rem 0 0;line-height:1.9;}
-.pf-lead{margin:1.1rem 0 0;font-size:1.06rem;line-height:1.85;color:var(--soft);font-weight:300;
-  max-width:78ch;text-wrap:pretty;}
-.pf-btns{display:flex;flex-wrap:wrap;align-items:center;gap:.42rem;margin-top:1.5rem;
-  font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.12em;}
-.pf-btns a{display:inline-flex;align-items:center;gap:.55em;border:1px solid var(--line2);
-  color:var(--soft);padding:.6em .85em;}
-.pf-btns a:hover{border-color:var(--seal);color:var(--seal);}
-/* The résumé is the one button most visitors came for: filled, and a size up. */
-.pf-btns a.is-seal{border-color:var(--seal);background:var(--seal);color:var(--onseal);
-  font-size:1.12em;font-weight:500;padding:.62em 1.05em;}
-.pf-btns a.is-seal:hover{background:transparent;color:var(--seal);}
-.pf-focus{display:flex;gap:1.4rem;flex-wrap:wrap;margin-top:1.9rem;}
-.pf-focus .k{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--faint);padding-top:.15rem;}
-.pf-focus .chips{display:flex;gap:.4rem;flex-wrap:wrap;flex:1;}
-/* Direct child only — the chip wraps a <T>, whose .le/.lz spans would
-   otherwise pick up a second border and draw a box inside the box. */
-.pf-focus .chips > span{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;
-  padding:.32em .8em;border:1px solid var(--line2);color:var(--soft);}
-
-.pf-main{padding:clamp(1rem,3vh,2rem) clamp(1.4rem,5vw,4.5rem) 3rem;}
-.pf-sec{font-family:'IBM Plex Mono',monospace;font-size:.76rem;letter-spacing:.22em;
-  text-transform:uppercase;color:var(--seal);margin:0 0 1.4rem;}
-.pf-sec.gap{margin:3.2rem 0 1.4rem;}
-/* Experience and Selected work share one grid: date and logo, text, link rail. */
-.pf-cv{display:grid;grid-template-columns:9.5rem minmax(0,1fr) 13rem;gap:clamp(1rem,3vw,2.5rem);
-  padding:1.6rem 0;border-top:1px solid var(--line);align-items:baseline;}
-.pf-when{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;
-  color:var(--faint);line-height:1.9;}
-.pf-side{display:flex;flex-direction:column;align-items:flex-start;gap:.9rem;}
-.pf-logo{display:block;color:var(--soft);}
-.pf-logo svg{display:block;height:2.4rem;width:auto;max-width:9rem;}
-.pf-logo .k{fill:var(--bg);}
-/* a round seal next to wordmarks needs more height to carry the same weight */
-.pf-logo[data-logo="shanghai-jiao-tong-university"] svg{height:3.6rem;}
-.pf-cv h3,.pf-work h3{margin:0;font-weight:400;font-size:1.14rem;line-height:1.4;text-wrap:pretty;}
-.pf-cv .org{margin:.3rem 0 .7rem;font-family:'IBM Plex Mono',monospace;font-size:.72rem;
-  letter-spacing:.14em;color:var(--seal);}
-.pf-cv .body{margin:0;font-size:1rem;line-height:1.85;color:var(--soft);font-weight:300;}
-/* The venue rail is 13rem so a label like ISMRM 2023 ↗ stays on one line; each
-   venue is its own row, since one entry can cover several papers. */
-.pf-work{display:grid;grid-template-columns:9.5rem minmax(0,1fr) 13rem;gap:clamp(1rem,3vw,2.5rem);
-  padding:1.6rem 0;border-top:1px solid var(--line);align-items:baseline;}
-.pf-work .note{margin:.5rem 0 0;font-size:1rem;line-height:1.85;color:var(--soft);font-weight:300;}
-.pf-work .stack{margin:.7rem 0 0;font-family:'IBM Plex Mono',monospace;font-size:.68rem;
-  letter-spacing:.14em;color:var(--faint);}
-/* A figure from the paper, cropped to a strip — a contact print rather than a
-   full plate. `object-position` is set per figure in site.ts. */
-.pf-plate{margin:1.1rem 0 0;max-width:62ch;}
-.pf-plate img{display:block;width:100%;height:clamp(96px,13vh,148px);object-fit:cover;
-  object-position:50% 50%;filter:var(--imgf);border:1px solid var(--line);}
-.pf-plate figcaption{margin-top:.4rem;font-family:'IBM Plex Mono',monospace;font-size:.64rem;
-  letter-spacing:.13em;color:var(--faint);}
-.pf-cv .venue,.pf-work .venue{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.12em;
-  color:var(--seal);text-align:center;line-height:1.7;align-self:start;}
-.pf-cv .venue > *,.pf-work .venue > *{display:block;white-space:nowrap;}
-.pf-cv .venue > * + *,.pf-work .venue > * + *{margin-top:.4rem;}
-.pf-cv .venue a:hover,.pf-work .venue a:hover{text-decoration:underline;text-underline-offset:.25em;}
-.pf-pub{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:clamp(1rem,3vw,2.5rem);
-  padding:1.1rem 0;border-top:1px solid var(--line);align-items:baseline;}
-.pf-pub .venue{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.12em;color:var(--seal);}
-.pf-pub .title{font-size:1.02rem;font-weight:300;line-height:1.55;color:var(--soft);text-wrap:pretty;}
-.pf-pub a.title{display:block;}
-.pf-pub a.title:hover{color:var(--seal);}
-.pf-edu{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:clamp(1rem,3vw,2.5rem);
-  padding:1.1rem 0;border-top:1px solid var(--line);align-items:baseline;}
-.pf-edu .school{display:block;font-size:1.06rem;font-weight:400;}
-.pf-edu .degree{display:block;margin-top:.25rem;font-size:.98rem;color:var(--soft);font-weight:300;}
-.pf-skill{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:clamp(1rem,3vw,2.5rem);
-  padding:1rem 0;border-top:1px solid var(--line);align-items:baseline;}
-.pf-skill .k{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.14em;
-  color:var(--faint);text-transform:uppercase;}
-.pf-skill .v{font-size:1rem;line-height:1.8;color:var(--soft);font-weight:300;}
-
-.pf-others{padding:clamp(1.6rem,4vh,2.6rem) clamp(1.4rem,5vw,4.5rem) clamp(1rem,3vh,2rem);}
-.pf-row{display:grid;grid-template-columns:3rem minmax(0,1fr) 8rem 1.2rem;gap:clamp(1rem,3vw,2rem);
-  align-items:baseline;padding:1.05rem 0;border-top:1px solid var(--line);color:inherit;}
-.pf-row:hover{color:var(--seal);}
-.pf-row .n{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;color:var(--faint);}
-.pf-row .t{display:block;font-size:1.08rem;font-weight:300;line-height:1.5;text-wrap:pretty;}
-.pf-row .course{display:block;margin-top:.3rem;font-family:'IBM Plex Mono',monospace;font-size:.68rem;
-  letter-spacing:.14em;color:var(--faint);}
-.pf-row .when{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.12em;
-  color:var(--soft);text-align:right;}
-.pf-row .go{font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--seal);}
-
-.pf-band{position:relative;margin-top:clamp(2rem,5vh,3.4rem);}
-.pf-band img{width:100%;height:clamp(210px,32vh,330px);object-fit:cover;filter:var(--imgf);}
-.pf-band .cap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
-  padding:0 clamp(1.4rem,5vw,4.5rem);background:linear-gradient(90deg,rgba(4,9,12,.9),rgba(4,9,12,.15));}
-
-.pf-about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:clamp(2rem,6vw,5rem);
-  align-items:start;padding:clamp(2.4rem,6vh,4rem) clamp(1.4rem,5vw,4.5rem) 0;}
-.pf-about .prose{max-width:58ch;}
-.pf-about .prose p:first-child{font-size:1.1rem;line-height:1.9;color:var(--soft);margin:0 0 1.3rem;font-weight:300;}
-.pf-about .prose p{font-size:1.04rem;line-height:1.9;margin:0;font-weight:300;}
-.pf-about .prose .made{font-family:'IBM Plex Mono',monospace;font-size:.76rem;letter-spacing:.22em;
-  text-transform:uppercase;color:var(--seal);margin:3.6rem 0 1.2rem;}
-.pf-about .prose .made ~ p{font-size:1rem;line-height:1.9;color:var(--soft);margin:0 0 1.2rem;font-weight:300;}
-.pf-about .prose .made ~ p:last-child{font-size:.98rem;margin:0;}
-/* Photographs of the person, under the line that introduces him. One crop for
-   all four and no captions — frame numbers and places belong to the camera set
-   on the right, not here. */
-.pf-me{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:1.6rem 0 0;}
-.pf-me img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:var(--imgf);}
-.pf-frames .head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-bottom:1rem;}
-.pf-frames .head p{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--faint);margin:0;}
-.pf-frames .head a{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.14em;color:var(--seal);}
-.pf-frames .stack{display:grid;gap:1.1rem;}
-.pf-frames figure{margin:0;}
-.pf-frames .wide img{width:100%;aspect-ratio:3/2;object-fit:cover;filter:var(--imgf);}
-.pf-frames .pair{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;}
-.pf-frames .pair img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:var(--imgf);}
-.pf-frames figcaption{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;
-  font-size:.54rem;letter-spacing:.12em;color:var(--faint);margin-top:.45rem;}
-
-/* ─────────────────────────── 404 ─────────────────────────── */
-.nf{padding:clamp(1.6rem,4vh,3rem) clamp(1.4rem,5vw,4.5rem) clamp(2.6rem,7vh,4.5rem);
-  max-width:1180px;margin:0 auto;}
-.nf-plate{position:relative;background:#000;overflow:hidden;aspect-ratio:16/9;min-height:340px;}
-.nf-plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  filter:brightness(1.7) contrast(.55) saturate(.35) blur(2px);opacity:.5;}
-.nf-glow{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,rgba(236,245,248,.34),transparent 62%);}
-.nf-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
-  justify-content:center;gap:.9rem;}
-.nf-num{font-family:'IBM Plex Mono',monospace;font-weight:300;font-size:clamp(4.5rem,14vw,11rem);
-  line-height:.9;letter-spacing:.04em;color:rgba(236,245,248,.9);mix-blend-mode:screen;}
-.nf-sub{font-family:'IBM Plex Mono',monospace;font-size:.58rem;letter-spacing:.34em;color:rgba(236,245,248,.7);}
-.nf-edge{position:absolute;left:.9rem;right:.9rem;display:flex;justify-content:space-between;
-  font-family:'IBM Plex Mono',monospace;font-size:.52rem;letter-spacing:.24em;color:rgba(236,245,248,.5);}
-.nf-edge.top{top:.7rem;}
-.nf-edge.bot{bottom:.7rem;}
-.nf-body{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(1.4rem,4vw,3.4rem);
-  align-items:end;margin-top:clamp(1.6rem,4vh,2.6rem);}
-.nf-body h1{margin:0;font-weight:300;font-size:clamp(1.6rem,1.1rem + 1.6vw,2.4rem);
-  letter-spacing:-.014em;line-height:1.25;text-wrap:pretty;}
-.nf-body p{margin:1rem 0 0;font-size:1rem;line-height:1.85;color:var(--soft);font-weight:300;
-  max-width:44ch;text-wrap:pretty;}
-.nf-acts{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:flex-end;
-  font-family:'IBM Plex Mono',monospace;font-size:.58rem;letter-spacing:.18em;}
-.nf-acts a{border:1px solid var(--line2);color:var(--soft);padding:.7em 1.1em;}
-.nf-acts a:hover{border-color:var(--seal);color:var(--seal);}
-.nf-acts a.is-seal{border-color:var(--seal);color:var(--seal);}
-.nf-acts a.is-seal:hover{background:var(--seal);color:var(--onseal);}
-
-/* ───────── fill-in panel — DEVELOPMENT ONLY ─────────
-   FillIn.astro renders only in dev, so none of this reaches the built site. It
-   lists whatever is still blank in src/config/me.ts and src/data/frames.json;
-   see src/config/blanks.ts.
-
-   (Do not write Astro's env-flag expression in this file, even in a comment:
-   the env plugin looks for that string in the raw source and, on a hit, runs
-   the file through esbuild as JavaScript — which fails on the first selector.) */
-.fill{position:fixed;right:1rem;bottom:1rem;z-index:300;max-width:min(28rem,calc(100vw - 2rem));
-  font-family:'IBM Plex Mono',monospace;}
-.fill .tab{display:flex;align-items:center;gap:.55rem;margin-left:auto;cursor:pointer;
-  border:1px solid var(--seal);background:var(--bg);color:var(--seal);
-  font:inherit;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;padding:.55em .9em;}
-.fill .tab .dot{width:5px;height:5px;border-radius:50%;background:var(--seal);
-  animation:cue 2.2s ease-in-out infinite;}
-.fill .body{margin-top:.5rem;max-height:min(60vh,32rem);overflow:auto;
-  border:1px solid var(--line2);background:var(--paper);padding:1rem;}
-.fill .head{margin:0 0 .9rem;font-size:.56rem;line-height:1.8;letter-spacing:.06em;color:var(--faint);}
-.fill ol{margin:0;padding-left:1.4rem;display:grid;gap:.85rem;}
-.fill li{font-size:.62rem;line-height:1.7;color:var(--soft);}
-.fill li[data-optional]{opacity:.62;}
-.fill .what{display:block;color:var(--ink);}
-.fill .what em{font-style:normal;color:var(--faint);}
-.fill .where{display:block;color:var(--faint);font-size:.56rem;letter-spacing:.06em;}
-.fill code{display:block;margin-top:.3rem;font-size:.58rem;line-height:1.6;color:var(--seal);
-  word-break:break-word;}
-
-/* ─────────────────────────── footer + seal ─────────────────────────── */
-.foot{position:relative;z-index:1;display:flex;align-items:center;gap:1rem;
-  padding:3.4rem clamp(1.4rem,5vw,4.5rem) 5.5rem;
-  font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.14em;color:var(--faint);}
-
-/* 印章 — 2x2 chop, read right-to-left. Traditional glyphs only. */
-.chop4{display:inline-flex;flex-direction:row-reverse;gap:.05em;background:var(--seal);
-  color:var(--onseal);font-family:'Noto Serif SC',serif;padding:.3em;line-height:1;letter-spacing:0;}
-.chop4 .col{display:flex;flex-direction:column;}
-.chop4 .col span{line-height:1.08;}
-.foot .chop4{font-size:.68rem;}
-.po-foot .chop4{font-size:1.05rem;}
-
-/* ─────────────────────────── responsive ─────────────────────────── */
-@media (max-width:1000px){
-  .po{grid-template-columns:minmax(0,1fr);}
-  .po-toc{display:none;}
-  .wr-body{grid-template-columns:minmax(0,1fr);}
-  .wr-plate{display:none;}
-  .wr-group{grid-template-columns:minmax(0,1fr);gap:0;}
-  .wr-year{position:static;flex-direction:row;gap:1rem;}
-}
-@media (max-width:820px){
-  .pf-head,.pf-about,.nf-body{grid-template-columns:1fr;}
-  .nf-acts{justify-content:flex-start;}
-  .pf-cv,.pf-work,.pf-edu,.pf-skill,.pf-pub{grid-template-columns:1fr;gap:.5rem;}
-  .pf-cv .venue,.pf-work .venue{text-align:left;}
-  .pf-row{grid-template-columns:2.4rem minmax(0,1fr);}
-  .pf-row .when,.pf-row .go{display:none;}
-  .hm-row{grid-template-columns:5.5rem minmax(0,1fr);}
-  /* a year needs less room than a note's full date; give it to the title */
-  .hm-research .hm-row{grid-template-columns:3.2rem minmax(0,1fr);}
-  .hm-row .read,.hm-research .venue{display:none;}
-  /* no room beside a wrapped title, and no hover to show it on a phone */
-  .hm-row .ext .host{display:none;}
-  /* four nav words fit one line on most phones and wrap on the smallest */
-  .ch-nav{gap:.7rem 1.1rem;flex-wrap:wrap;}
-  /* Elsewhere: the label stacks over the name and the glyph spans both, rather
-     than squeezing four columns into a phone. */
-  .hm-links a{grid-template-columns:1.3rem minmax(0,1fr);gap:.15rem .9rem;}
-  .hm-links svg{grid-row:1 / span 2;align-self:center;}
-  .hm-links .k,.hm-links .v{grid-column:2;}
-  .hm-links .go{display:none;}
-  .dk-reel{padding-left:max(1.4rem,18vw);padding-right:max(1.4rem,18vw);}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;
-    transition-duration:.001ms !important;scroll-behavior:auto !important;}
-}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

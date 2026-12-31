@@ -83,7 +83,7 @@ File mode list:
 >>> dset = grp.create_dataset("ints", (100,), dtype='i8')
 ```
 
-[`create_dataset`](https://docs.h5py.org/en/stable/high/group.html#h5py.Group.create_dataset) **(** *name***,** *shape=None***,** *dtype=None***,** *data=None***,** *\*\*kwds* **)**
+[`create_dataset`](https://docs.h5py.org/en/stable/high/group.html#h5py.Group.create_dataset) `(name, shape=None, dtype=None, data=None, **kwds)`
 
 Once the shape is specified, we can write data using slices, indices ...
 

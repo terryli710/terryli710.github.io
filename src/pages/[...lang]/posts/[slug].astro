@@ -1,0 +1,117 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { ui } from "../../../config/site";
+import { day, isEarly, langOfPost, postPath, postsIn, slugOf } from "../../../utils/post";
+import { at, other, whole } from "../../../config/i18n";
+
+export async function getStaticPaths() {
+  const [en, zh] = await Promise.all([postsIn("en"), postsIn("zh")]);
+  const pages = (posts: typeof en, twins: typeof en) =>
+    posts.map((post) => {
+      // Neighbours stay within the same list: posts, or early notes.
+      const list = posts.filter((p) => isEarly(p) === isEarly(post));
+      const i = list.indexOf(post);
+      return {
+        params: { lang: langOfPost(post) === "zh" ? "zh" : undefined, slug: slugOf(post) },
+        props: { post, newer: list[i - 1], older: list[i + 1], twin: twins.some((p) => slugOf(p) === slugOf(post)) },
+      };
+    });
+  return [...pages(en, zh), ...pages(zh, en)];
+}
+
+const { post, newer, older, twin } = Astro.props;
+const lang = langOfPost(post);
+const { title, date, description } = post.data;
+const { Content, headings } = await post.render();
+const toc = headings.filter((h) => h.depth === 2 && h.slug !== "footnote-label");
+---
+
+<Base
+  lang={lang}
+  path={`/posts/${slugOf(post)}/`}
+  title={title}
+  description={description}
+  under="/blog/"
+  elsewhere={twin ? undefined : at(other(lang), "/blog/")}
+>
+  <div class="pg read">
+    <article class="art">
+      <p class="kd">{day(date)}</p>
+      <h1>{whole(title)}</h1>
+      {description && <p class="ld">{description}</p>}
+      <Content />
+      <nav class="near">
+        {older ? <a href={postPath(older)}><span class="kd">{ui.older[lang]}</span>{older.data.title}</a> : <span></span>}
+        {newer && <a href={postPath(newer)}><span class="kd">{ui.newer[lang]}</span>{newer.data.title}</a>}
+      </nav>
+    </article>
+    {
+      toc.length > 2 && (
+        <aside class="toc">
+          <p>{ui.contents[lang]}</p>
+          {toc.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
+        </aside>
+      )
+    }
+  </div>
+  <div id="words" data-copy={ui.copy[lang]} data-copied={ui.copied[lang]} hidden></div>
+</Base>
+
+<script>
+  // Code: the language on the left, a copy button on the right.
+  const words = document.querySelector<HTMLElement>("#words")!.dataset;
+  document.querySelectorAll<HTMLPreElement>("pre.astro-code").forEach((pre) => {
+    const frame = Object.assign(document.createElement("div"), { className: "code" });
+    const head = document.createElement("div");
+    const copy = Object.assign(document.createElement("button"), { type: "button", textContent: words.copy! });
+    copy.setAttribute("aria-live", "polite");
+    copy.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(pre.textContent ?? "");
+      copy.textContent = words.copied!;
+      setTimeout(() => (copy.textContent = words.copy!), 1600);
+    });
+    head.append(pre.dataset.language && pre.dataset.language !== "plaintext" ? pre.dataset.language : "", copy);
+    pre.before(frame);
+    frame.append(head, pre);
+  });
+
+  // Contents: mark the section being read.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".toc a")];
+  if (links.length) {
+    const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))!);
+    const mark = () => {
+      const past = heads.filter((h) => h.getBoundingClientRect().top < innerHeight * 0.3).length;
+      links.forEach((a, i) => a.toggleAttribute("data-on", i === Math.max(0, past - 1)));
+    };
+    addEventListener("scroll", mark, { passive: true });
+    mark();
+  }
+
+  // Math: MathJax fills in the nodes left by rehype-mathjax-tex. Without the
+  // network the TeX source stays readable.
+  async function math() {
+    const nodes = document.querySelectorAll<HTMLElement>("[data-tex]");
+    if (!nodes.length) return;
+    const w = window as any;
+    w.MathJax = {
+      loader: { load: ["input/tex", "output/chtml"] },
+      output: { font: "mathjax-pagella" },
+      startup: { typeset: false },
+    };
+    await new Promise((done, fail) => {
+      const s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml-nofont.js";
+      s.onload = done;
+      s.onerror = fail;
+      document.head.append(s);
+    });
+    await w.MathJax.startup.promise;
+    // All of it first, then onto the page at once with its styles.
+    const set: Element[] = [];
+    for (const el of nodes) set.push(await w.MathJax.tex2chtmlPromise(el.dataset.tex, { display: "texDisplay" in el.dataset }));
+    document.getElementById("MJX-CHTML-styles")?.remove();
+    document.head.append(w.MathJax.chtmlStylesheet());
+    nodes.forEach((el, i) => el.replaceChildren(set[i]));
+  }
+  math().catch(() => {});
+</script>

@@ -1,0 +1,22 @@
+---
+// Say.astro - a text with [links](address) in it. An address that starts with
+// "/" is a page of this site; the Chinese texts get the Chinese page.
+import { at, type Lang } from "../config/i18n";
+interface Props {
+  text: string;
+  lang: Lang;
+}
+const { text, lang } = Astro.props;
+const parts = text.split(/\[([^\]]+)\]\(([^)]+)\)/);
+const to = (href: string) => (href.startsWith("/") && !href.startsWith("/zh/") ? at(lang, href) : href);
+---
+
+{
+  parts.map((part, i) =>
+    i % 3 === 0 ? (
+      part
+    ) : i % 3 === 1 ? (
+      <a class="lk" href={to(parts[i + 1])} {...(parts[i + 1].startsWith("/") ? {} : { target: "_blank", rel: "noopener" })}>{part}</a>
+    ) : null,
+  )
+}

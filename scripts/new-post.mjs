@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * new-post — scaffold a note.
+ * new-post - start a post.
  *
  *   npm run post -- "Survival Analysis, Revisited"
  *   npm run post -- "A Note on Kernels" --math --tags "cs229, kernels"
@@ -61,7 +61,6 @@ const front = [
   `title: ${/[:#\-]/.test(title) ? JSON.stringify(title) : title}`,
   `date: ${date}`,
   `tags: [${tags.join(", ")}]`,
-  "categories: NOTE",
   // Quoted, not bare: a bare `description:` is YAML null, which the collection
   // schema rejects. An empty string is valid and simply renders no lead line.
   'description: ""',
@@ -78,9 +77,9 @@ fs.writeFileSync(file, front);
 console.log(`
   ✓ ${path.relative(root, file)}
 
-  `+`description: fills the large grey line under the title — write one sentence.
-  categories:  NOTE · CASE · ARCHIVE · MATERIAL (shown as the kicker)
-  math: true   only if the post uses $…$ or $$…$$
+  description: the line under the title. summary: a shorter one for the blog page.
+  cover: a picture for the blog page, /img/cover/${slug}.jpg
+  Chinese version: ${slug}-zh.md beside it, published at /zh/posts/${slug}/
 
   npm run dev  →  http://localhost:4321/posts/${slug}/
 `);

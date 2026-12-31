@@ -1,0 +1,39 @@
+---
+// Viewer.astro - one photograph, whole, on black. Arrow keys, Esc.
+import { ui } from "../config/site";
+import type { Lang } from "../config/i18n";
+const { lang } = Astro.props as { lang: Lang };
+---
+
+<dialog id="big">
+  <button type="button" class="go" data-step="-1" aria-label={ui.prevPhoto[lang]}></button>
+  <img alt="" />
+  <button type="button" class="go" data-step="1" aria-label={ui.nextPhoto[lang]}></button>
+  <p></p>
+  <button type="button" class="x">{ui.close[lang]}</button>
+</dialog>
+
+<script>
+  const big = document.querySelector<HTMLDialogElement>("#big")!;
+  const img = big.querySelector("img")!;
+  const text = big.querySelector("p")!;
+  const photos = [...document.querySelectorAll<HTMLButtonElement>(".ph")];
+  let at = 0;
+  const show = (i: number) => {
+    at = (i + photos.length) % photos.length;
+    const { full, place } = photos[at].dataset;
+    img.src = full!;
+    img.alt = text.textContent = place!;
+  };
+  photos.forEach((p, i) => p.addEventListener("click", () => (show(i), big.showModal())));
+  big.addEventListener("click", (e) => {
+    const step = (e.target as Element).closest<HTMLElement>("[data-step]")?.dataset.step;
+    if (step) show(at + Number(step));
+    else big.close();
+  });
+  big.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") show(at - 1);
+    if (e.key === "ArrowRight") show(at + 1);
+  });
+  big.addEventListener("close", () => photos[at].focus({ preventScroll: true }));
+</script>

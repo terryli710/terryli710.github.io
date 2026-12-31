@@ -1,0 +1,31 @@
+---
+// PaperRow.astro - one paper, abstract or talk. `full` adds the line about it
+// and its picture.
+import { ui, type Paper } from "../config/site";
+import { at, whole, type Lang } from "../config/i18n";
+interface Props {
+  paper: Paper;
+  lang: Lang;
+  full?: boolean;
+}
+const { paper: p, lang, full = false } = Astro.props;
+---
+
+<article class:list={["it", full && p.img && "im"]}>
+  <span class="y">{p.year}</span>
+  <div>
+    <h3>{p.href ? <a href={p.href} target="_blank" rel="noopener">{whole(p.title[lang])}</a> : whole(p.title[lang])}</h3>
+    {full && p.line && <p>{p.line[lang]}</p>}
+    <p class="kd">
+      <span>{p.venue[lang]}</span>
+      {full && p.post && <a class="lk" href={at(lang, `/posts/${p.post}/`)}>{ui.post[lang]}</a>}
+    </p>
+  </div>
+  {
+    full && p.img && (
+      <a class="fig" href={p.href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <img src={`/img/cover/${p.img}`} alt="" loading="lazy" />
+      </a>
+    )
+  }
+</article>

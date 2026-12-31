@@ -1,0 +1,20 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { projects } from "../../config/site";
+import { langOf, langPaths, t } from "../../config/i18n";
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const lang = langOf(Astro.params.lang);
+const title = t("Projects", "项目")[lang];
+---
+
+<Base lang={lang} path="/projects/" title={title}>
+  <section class="in pg">
+    <h1>{title}</h1>
+    <div class="plist">{projects.map((project) => <ProjectCard project={project} lang={lang} />)}</div>
+  </section>
+</Base>

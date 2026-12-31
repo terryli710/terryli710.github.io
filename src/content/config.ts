@@ -1,22 +1,20 @@
 import { defineCollection, z } from "astro:content";
 
-// Permissive schema — mirrors the existing Hugo front matter conventions in
-// content/posts/*.md (see CLAUDE.md) so migrated posts validate as-is:
-//   title, date, tags: [...], categories (NOTE/ARCHIVE/CASE/MATERIAL/...),
-//   description, optional draft, optional math (KaTeX toggle), optional cover.
 const posts = defineCollection({
   type: "content",
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
-    tags: z.array(z.string()).optional().default([]),
-    categories: z.union([z.string(), z.array(z.string())]).optional(),
-    // `.nullable()` so a bare `description:` (YAML null, easy to leave behind
-    // when drafting) degrades to "no lead line" instead of failing the build.
+    /** The line under the title. `.nullable()`: an empty `description:` is allowed. */
     description: z.string().nullable().optional(),
+    /** A shorter line for the list of posts; the description is used without it. */
+    summary: z.string().optional(),
+    /** Picture in the list of posts, a site path such as /img/cover/<slug>.jpg. */
+    cover: z.string().optional(),
     draft: z.boolean().optional().default(false),
     math: z.boolean().optional().default(false),
-    cover: z.string().optional(),
+    tags: z.array(z.string()).optional().default([]),
+    categories: z.union([z.string(), z.array(z.string())]).optional(),
   }),
 });
 

@@ -5,9 +5,12 @@ description: "We ran eight published chest X-ray AI models on six public and thr
 tags: [medical imaging, evaluation, chest x-ray, foundation models, benchmark]
 categories: CASE
 draft: false
+summary: "Which model looks best depends on the findings you count, the metric you use and the patients you test on."
+cover: /img/cover/cxr-benchmark.jpg
 ---
 
-[中文版](/posts/cxr-benchmark-zh/)
+> This post describes the first version of the [preprint](https://arxiv.org/abs/2505.16027), which tested eight models on nine datasets. The second version, released in October 2026, tests ten models on 12 datasets from six countries.
+
 
 A chest X-ray is one of the most widely used diagnostic imaging tests in the world. There are now many published models that look at one and say whether it shows pneumonia, fluid around the lung, a collapsed lung, a fracture, or dozens of other findings. Previous evaluations have largely used US-based or single-institution datasets. A score on a held-out test set, meaning images the model never saw during training, says the model learned something. It says much less about what happens when the model meets a different hospital, a different kind of patient, or a question it was not built for.
 

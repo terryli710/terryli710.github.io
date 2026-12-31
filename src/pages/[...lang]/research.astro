@@ -1,0 +1,24 @@
+---
+import Base from "../../layouts/Base.astro";
+import PaperRow from "../../components/PaperRow.astro";
+import { papers, morePapers, talks, ui } from "../../config/site";
+import { langOf, langPaths, t } from "../../config/i18n";
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const lang = langOf(Astro.params.lang);
+const title = t("Research", "研究")[lang];
+---
+
+<Base lang={lang} path="/research/" title={title}>
+  <section class="in pg">
+    <h1>{title}</h1>
+    {papers.map((paper) => <PaperRow paper={paper} lang={lang} full />)}
+    <h2>{ui.talks[lang]}</h2>
+    {talks.map((paper) => <PaperRow paper={paper} lang={lang} full />)}
+    <h2>{ui.more[lang]}</h2>
+    <div class="tight">{morePapers.map((paper) => <PaperRow paper={paper} lang={lang} />)}</div>
+  </section>
+</Base>

@@ -5,9 +5,10 @@ description: "这些模型结合胸部 CT、入院记录和化验结果，使用
 tags: [medical imaging, covid-19, multimodal, radiomics, machine learning]
 categories: CASE
 draft: false
+summary: "这些模型结合胸部 CT、入院记录和化验结果。"
+cover: /img/cover/covid-ct-triage.jpg
 ---
 
-[English version](/posts/covid-ct-triage/)
 
 2020 年初，新冠疫情给医院资源带来了很大压力，包括重症监护床位和机械通气用的呼吸机。在这项研究中，大多数因新冠入院的患者最后出院回家，没有发生这些事件，但有 6.5% 的患者进入了重症监护室（intensive care unit, ICU），其中一部分人后来还接受了机械通气。如果在入院前后就能知道谁可能需要这类治疗，医院就可以密切观察这些患者，并提前安排床位。
 
@@ -98,7 +99,7 @@ CT 数值在 ICU 入住上帮助最大。用影像组学建的模型，在 ICU �
 
 有用的信息可能分散在不同类型的数据里。在这项研究中，影像、病历和血液检查各自看到了同一个患者的不同侧面，把它们放在一起得到了最好的排序。这是把多个来源结合起来的理由，也是要分别衡量每个来源贡献了多少的理由，因为收益取决于你关心的是哪个结局、哪个指标。
 
-这是我在研究中反复回到的三个问题里的第一个：我们用什么信息（数据），从中学到什么（训练），以及怎么知道它会有帮助（评估）。这里的工作需要每个患者都有结局标签。下一篇[《让模型学会重画肺部病灶，再把学到的东西拿去用》](/posts/lung-lesion-vae-zh/)讨论的是，在还没有每个结局的标签时，怎样先学到有用的图像特征。第三篇[《八个胸片模型、九个数据集，以及一个分数看不到的东西》](/posts/cxr-benchmark-zh/)讨论的是，一个在留出数据（held-out data）上得分很好的模型，怎么判断它到了一家新医院还能不能站得住。
+这是我在研究中反复回到的三个问题里的第一个：我们用什么信息（数据），从中学到什么（训练），以及怎么知道它会有帮助（评估）。这里的工作需要每个患者都有结局标签。下一篇[《让模型学会重画肺部病灶，再把学到的东西拿去用》](/zh/posts/lung-lesion-vae/)讨论的是，在还没有每个结局的标签时，怎样先学到有用的图像特征。第三篇[《八个胸片模型、九个数据集，以及一个分数看不到的东西》](/zh/posts/cxr-benchmark/)讨论的是，一个在留出数据（held-out data）上得分很好的模型，怎么判断它到了一家新医院还能不能站得住。
 
 论文是开放获取的：Xu, Zhan et al., "AI-based analysis of CT images for rapid triage of COVID-19 patients", npj Digital Medicine 4, 75 (2021), https://doi.org/10.1038/s41746-021-00446-z 。代码在这里：https://github.com/terryli710/COVID_19_Rapid_Triage_Risk_Predictor
 

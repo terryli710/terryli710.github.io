@@ -5,9 +5,10 @@ description: "A 3D variational autoencoder learned lung lesion features from CT 
 tags: [medical imaging, self-supervised learning, lung cancer, representation learning, research]
 categories: CASE
 draft: false
+summary: "A 3D variational autoencoder learned lung lesion features from CT scans without outcome labels."
+cover: /img/cover/lung-lesion-vae.jpg
 ---
 
-[中文版](/posts/lung-lesion-vae-zh/)
 
 Large language models got good partly because there was an enormous amount of text to learn from, and the text itself was the training signal: predict the next word, and no human has to label anything. Medical imaging does not work like that yet. Hospitals have plenty of scans. What is scarce is labels: which patients had a mutation, whose cancer had reached the lymph nodes, who responded to treatment. Each of those answers costs a pathologist, a genetic test, or years of follow-up.
 

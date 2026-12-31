@@ -1,0 +1,29 @@
+---
+// ProjectCard.astro - a project and its window. The picture is the window:
+// nothing behind it, and on hover all of it moves.
+import type { Project } from "../config/site";
+import type { Lang } from "../config/i18n";
+interface Props {
+  project: Project;
+  lang: Lang;
+}
+const { project: p, lang } = Astro.props;
+const img = `/img/projects/${p.img[lang]}`;
+const first = p.go[0].href[lang];
+const out = (href: string) => (href.startsWith("/") ? {} : { target: "_blank", rel: "noopener" });
+---
+
+<article class="pj">
+  <a class="win" href={first} {...out(first)} tabindex="-1" aria-hidden="true">
+    <img class:list={[p.night && "d", !p.night && "pale"]} src={`${img}.webp`} width="1400" height="1063" alt="" loading="lazy" />
+    {p.night && <img class="n" src={`${img}-night.webp`} width="1400" height="1063" alt="" loading="lazy" />}
+  </a>
+  <div class="tx">
+    <h3><a href={first} {...out(first)}>{p.name[lang]}</a></h3>
+    <p>{p.line[lang]}</p>
+    <p class="kd">
+      {p.go.map((g) => <a class="lk" href={g.href[lang]} {...out(g.href[lang])}>{g.label[lang]}</a>)}
+      {p.note && <span>{p.note[lang]}</span>}
+    </p>
+  </div>
+</article>

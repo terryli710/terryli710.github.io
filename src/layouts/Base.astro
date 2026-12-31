@@ -1,0 +1,107 @@
+---
+// Base.astro - the frame of every page: head, top bar, bottom line.
+import "../styles/global.css";
+import { site, person, nav, links, ui } from "../config/site";
+import { me } from "../config/me";
+import { at, other, tag, type Lang } from "../config/i18n";
+
+interface Props {
+  lang: Lang;
+  /** Left out on the home page, whose title is the name alone. */
+  title?: string;
+  description?: string | null;
+  /** This page's address without /zh, e.g. "/blog/". */
+  path: string;
+  /** Where the language button goes when the page has no twin in the other language. */
+  elsewhere?: string;
+  /** The entry of the top bar this page belongs to, when it is not `path`. */
+  under?: string;
+}
+
+const { lang, title, description, path, elsewhere, under = path } = Astro.props;
+const them = other(lang);
+const name = site.name[lang];
+const full = title ? `${title} · ${name}` : name;
+const about = description || site.description[lang];
+const url = (l: Lang) => new URL(at(l, path), site.url).href;
+---
+
+<!doctype html>
+<html lang={tag(lang)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={about} />
+    <meta property="og:title" content={title ?? name} />
+    <meta property="og:description" content={about} />
+    <meta property="og:url" content={url(lang)} />
+    {!path.startsWith("/404") && <link rel="canonical" href={url(lang)} />}
+    {
+      !elsewhere && (
+        <>
+          <link rel="alternate" hreflang="en" href={url("en")} />
+          <link rel="alternate" hreflang="zh-CN" href={url("zh")} />
+        </>
+      )
+    }
+    <slot name="head" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
+    <script is:inline>
+      // Before anything is drawn. Day is the default, whatever the system says.
+      // /seeds/ and /bay-72/ read the same two keys, so they open the same way.
+      try {
+        if (localStorage.getItem("ink-mode") === "night") document.documentElement.classList.add("night");
+        localStorage.setItem("ink-lang", document.documentElement.lang === "en" ? "en" : "zh");
+      } catch {}
+    </script>
+  </head>
+  <body class={lang}>
+    <header class="nav">
+      <div class="in">
+        <a class="me" href={at(lang, "/")} aria-current={path === "/" ? "page" : undefined}>{name}</a>
+        <nav>
+          {
+            nav.map((n) => (
+              <a href={at(lang, n.href)} aria-current={n.href === path ? "page" : n.href === under ? "true" : undefined}>
+                {n.label[lang]}
+              </a>
+            ))
+          }
+        </nav>
+        <a class="lg" href={elsewhere ?? at(them, path)} hreflang={tag(them)} lang={tag(them)}>{ui.switch[lang]}</a>
+        <button type="button" class="nt" data-night={ui.toNight[lang]} data-day={ui.toDay[lang]} aria-label={ui.toNight[lang]} title={ui.toNight[lang]}>
+          <svg class="d" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.1A7 7 0 0 1 7.9 3.4a7 7 0 1 0 8.7 8.7Z"></path></svg>
+          <svg class="n" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"></circle><path d="M10 1.8v1.9M10 16.3v1.9M1.8 10h1.9M16.3 10h1.9M4.2 4.2l1.35 1.35M14.45 14.45l1.35 1.35M4.2 15.8l1.35-1.35M14.45 5.55l1.35-1.35"></path></svg>
+        </button>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="ft">
+      <div class="in">
+        <a href={`mailto:${me.email}`}>{me.email}</a>
+        <span class="ls">{links.map((l) => <a href={l.href} target="_blank" rel="me noopener">{l.label[lang]}</a>)}</span>
+      </div>
+    </footer>
+
+    <script>
+      const root = document.documentElement;
+      const button = document.querySelector<HTMLButtonElement>(".nt")!;
+      const label = () => {
+        const text = root.classList.contains("night") ? button.dataset.day! : button.dataset.night!;
+        button.title = text;
+        button.setAttribute("aria-label", text);
+      };
+      button.addEventListener("click", () => {
+        const night = root.classList.toggle("night");
+        try {
+          localStorage.setItem("ink-mode", night ? "night" : "day");
+        } catch {
+          /* private window: the button still works on this page */
+        }
+        label();
+      });
+      label();
+    </script>
+  </body>
+</html>

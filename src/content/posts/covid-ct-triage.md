@@ -5,9 +5,10 @@ description: "Models that combine chest CT, admission records and lab results, u
 tags: [medical imaging, covid-19, multimodal, radiomics, machine learning]
 categories: CASE
 draft: false
+summary: "Models that combine chest CT, admission records and lab results."
+cover: /img/cover/covid-ct-triage.jpg
 ---
 
-[中文版](/posts/covid-ct-triage-zh/)
 
 In early 2020, the COVID-19 pandemic was putting heavy pressure on hospital resources, including intensive care beds and mechanical ventilators. In this study, most of the patients admitted with COVID-19 went home without any of these events, but 6.5% were admitted to an intensive care unit (ICU), and some of those went on to receive a mechanical ventilator. Knowing around admission who was likely to need such care would let a hospital watch those patients closely and plan beds ahead.
 

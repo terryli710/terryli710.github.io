@@ -1,0 +1,43 @@
+---
+import Base from "../../layouts/Base.astro";
+import PhotoRow from "../../components/PhotoRow.astro";
+import Viewer from "../../components/Viewer.astro";
+import { opening, places } from "../../data/photos";
+import { langOf, langPaths, t } from "../../config/i18n";
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const lang = langOf(Astro.params.lang);
+const title = t("Photos", "摄影")[lang];
+const alt = t("Mount Fuji with a bird in flight", "富士山，一只鸟飞过");
+---
+
+<Base lang={lang} path="/photos/" title={title}>
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Newsreader:opsz,wght@6..72,500&display=swap" />
+  </Fragment>
+  <section class="open">
+    <img src={opening.full} srcset={`${opening.thumb} 1200w, ${opening.full} ${opening.width}w`} sizes="(max-width:860px) 160vw, 100vw" width={opening.width} height={opening.height} alt={alt[lang]} />
+    <div class="name">
+      <h1>{title}</h1>
+      <!-- 虛室生白, Zhuangzi. A seal is a mark, so it stays in both languages; traditional glyphs only. -->
+      <span class="seal" lang="zh-Hant" role="img" aria-label="虛室生白"><i>虛</i><i>室</i><i>生</i><i>白</i></span>
+    </div>
+  </section>
+  <div class="book">
+    {
+      places.map((place) => (
+        <section>
+          <h2>{place.name[lang]}</h2>
+          <div class="rows">
+            {place.rows.map((row) => <PhotoRow row={row} lang={lang} />)}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+  <Viewer lang={lang} />
+</Base>
