@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#A6A8A5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#262827" media="(prefers-color-scheme: dark)">
+<title>One print</title>
+<style>
+:root{--g:#A6A8A5;--t:#242625;--sh:20,22,21;--sa:.34}
+@media (prefers-color-scheme:dark){:root{--g:#262827;--t:#A6A8A5;--sh:0,0,0;--sa:.6}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--g);color:var(--t);font:400 13px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",system-ui,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+#table{position:fixed;inset:0;overflow:hidden}
+.leaf{position:absolute;left:0;top:0;touch-action:manipulation;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;will-change:transform;border:0;background:none;padding:0;display:block;color:inherit}
+.leaf canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.leaf i{position:absolute;inset:0;background:rgb(var(--sh));-webkit-mask-size:100% 100%;mask-size:100% 100%;will-change:opacity}
+.leaf span{position:absolute;inset:0;will-change:transform,opacity}
+.leaf .far{transform:translateY(11px) scale(.985);filter:blur(13px);opacity:var(--sa)}
+.leaf .near{transform:translateY(1.5px);filter:blur(1.8px);opacity:calc(var(--sa)*1.1)}
+.leaf:focus-visible{outline:none}
+.leaf:focus-visible::after{content:"";position:absolute;inset:-7px;border:1.5px solid var(--t);border-radius:3px;opacity:.55}
+.leaf.aside{cursor:pointer}
+#foot{position:fixed;pointer-events:none}
+#words{max-width:80ch;text-wrap:pretty}
+#words p{transition:opacity .24s}
+#words a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);pointer-events:auto}
+#words .q{opacity:.82;text-wrap:pretty}
+#words .h{margin-top:.5em}#words.wide .h{position:fixed;right:var(--hx);top:var(--hy);margin:0}
+#foot.side{display:flex;align-items:flex-end}#foot.side p{text-wrap:balance}
+#dabs.side{flex-direction:column;gap:0}#dabs.side button{height:42px}
+#dabs{position:fixed;display:flex;gap:2px;pointer-events:none}
+#dabs button{width:44px;height:44px;border:0;background:none;padding:6px;pointer-events:auto;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border-radius:50%}
+#dabs img{width:32px;height:32px;display:block;pointer-events:none;transition:transform .22s cubic-bezier(.2,.9,.3,1),opacity .22s;-webkit-user-drag:none}
+#dabs button.off img{transform:scale(.82);opacity:.42}
+#dabs button:focus-visible{outline:1.5px solid var(--t);outline-offset:-4px}
+#sound{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));font:inherit;color:inherit;background:none;border:0;padding:8px;opacity:.78;cursor:pointer}
+#sound:hover{opacity:1}
+[hidden]{display:none!important}
+@media (prefers-color-scheme:dark){#dabs img{filter:drop-shadow(0 0 .7px rgba(193,177,159,.75))}}
+@media (prefers-reduced-motion:reduce){#words p,#dabs img{transition:none}}
+</style>
+<body>
+<main id="table"></main>
+<div id="dabs"></div>
+<div id="foot"><div id="words" aria-live="polite"></div></div>
+<button id="sound" type="button" aria-pressed="false"></button>
+<script src="press.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1420">
+<title>Tromsø, now</title>
+<meta name="description" content="The light in Tromsø, Norway, at this moment, drawn from the real terrain, the position of the sun and the weather forecast.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tromsø">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script src="astro.js"></script>
+<script src="first.js"></script>
+</head>
+<body>
+<canvas id="sky" tabindex="0" role="img" aria-label="A drawn view from the top of Fløya over Tromsø, in the light of this moment. Left and right arrows change the hour, up and down the day, Escape returns to now." aria-describedby="line"></canvas>
+<div id="words"><p id="line" role="status" aria-live="off"></p><p id="note"></p></div>
+<div id="tools">
+<button id="info" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v4.9"/><path class="dot" d="M12 7.9v.01"/></svg></button>
+<button id="whole" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="in" d="M14 4.5h5.5V10M19.5 4.5l-6 6M10 19.5H4.5V14M4.5 19.5l6-6"/><path class="out" d="M19.5 10H14V4.5M14 10l6-6M4.5 14H10v5.5M10 14l-6 6"/></svg></button>
+</div>
+<dialog id="about" aria-labelledby="about-t">
+<header><p><a class="tongue" lang="zh" href="?lang=zh">中文</a><a class="tongue" lang="en" href="?lang=en">English</a></p><button id="shut" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></header>
+<div class="text" tabindex="-1" autofocus>
+<section data-l="en">
+<h1 id="about-t">The view from Fløya</h1>
+<p>You stand on the top of Fløya, a mountain east of Tromsø in northern Norway, 669&nbsp;m above the sea, with your eyes 10&nbsp;m above the ground. The picture shows the light there at this moment. The view always faces the side where the sun is, so it turns once a day. In the winter of 2026 to 2027 the last sun is on 21&nbsp;November; after that the mountains hide it until 21&nbsp;January. In summer it does not set from 20&nbsp;May to 24&nbsp;July.</p>
+<p class="how">Drag sideways to change the hour, and up or down to change the day. <span class="keys">The arrow keys do the same. </span>Double-click<span class="keys"> or press Esc</span> to come back to now. Left alone for a minute and a half, it comes back by itself. <span class="can-whole">Press F for full screen. </span>If you open it again after some hours, it first runs quickly through the light you missed.</p>
+<p class="ios">In Safari's share menu, choose "Add to Home Screen". Opened from there, it fills the screen, and the screen stays on.</p>
+<h2>What is real</h2>
+<p>The shapes of the mountains come from terrain survey data. The positions of the sun, moon and stars are calculated. The colours of the sky are calculated from how air scatters light, and the brightness was adjusted by eye. Clouds, snow, wind and the strength of the northern lights come from forecasts, which are sometimes wrong. The shapes of the clouds and the northern lights are drawn by the program. The street lamps stand along the real roads, and their spacing is assumed. Houses and the bridge are left out.</p>
+<h2>The day the sun comes back</h2>
+<p>Here the sun counts as seen when a quarter of it is clear of the mountains. Over the sea horizon it comes back around 15&nbsp;January, but the mountains are in the way until 21&nbsp;January, when it shows for about 4&nbsp;minutes around midday.</p>
+<h2>Data sources and licences</h2>
+</section>
+<section data-l="zh">
+<h1>从 Fløya 山顶看出去</h1>
+<p>站在挪威北部特罗姆瑟城东的 Fløya 山顶，海拔 669&nbsp;米，眼睛离地 10&nbsp;米，看到的是那里此刻的光。窗一直朝着太阳那边，一天转一圈。2026 到 2027&nbsp;年的冬天，11&nbsp;月 21&nbsp;日以后太阳被山挡住，1&nbsp;月 21&nbsp;日才又露出来；夏天 5&nbsp;月 20&nbsp;日到 7&nbsp;月 24&nbsp;日太阳整天不落。</p>
+<p class="how">左右拖动换时间，上下拖动换日期<span class="keys">，键盘的方向键也行</span>。双击<span class="keys">或按 Esc </span>回到现在，放着不动一分半钟也会自己回到现在。<span class="can-whole">按 F 全屏。</span>隔几个小时再打开，会先把这段时间错过的光很快放一遍。</p>
+<p class="ios">在 Safari 的分享菜单里选“添加到主屏幕”，从主屏幕打开就是全屏，开着的时候屏幕不会自己变黑。</p>
+<h2>哪些是真的</h2>
+<p>山的形状来自地形测量数据，太阳、月亮和星星的位置是算出来的。天空的颜色按光在空气里的散射来算，明暗是看着图手调的。云、雪、风和极光的强弱来自预报，预报有时会不准。云和极光的样子是程序画的。路灯排在真实的路边，间距是假设的。房子和大桥没有画。</p>
+<h2>太阳哪天回来</h2>
+<p>露出四分之一才算看见太阳。海平线上，太阳 1&nbsp;月 15&nbsp;日左右就回来了；这里有山挡着，要等到 1&nbsp;月 21&nbsp;日，中午露面大约 4&nbsp;分钟。</p>
+<h2>数据来源和许可</h2>
+</section>
+<ul class="credits">
+<li><b data-l="en">Terrain within 16 km</b><b data-l="zh">16 公里以内的地形</b> © <a href="https://www.kartverket.no/en" target="_blank" rel="noopener">Kartverket</a>, national height model (hoydedata.no), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, turned into a view from one place.</li>
+<li><b data-l="en">Terrain beyond 16 km</b><b data-l="zh">16 公里以外的地形</b> Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.</li>
+<li><b data-l="en">Woods, water, bare ground</b><b data-l="zh">树林、水面和裸地</b> © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, turned into a view from one place.</li>
+<li><b data-l="en">Roads, for the lamps</b><b data-l="zh">路灯沿着的道路</b> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, available under the Open Database License. The places of the lamps, worked out from these roads, are in the blue channel of the "d" pictures in data/view-0.js to view-3.js and may be used under the same licence.</li>
+<li><b data-l="en">Weather</b><b data-l="zh">天气</b> <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, from the models of MET Norway, ECMWF, DWD and NOAA; the clouds are the mean of three of them.</li>
+<li><b data-l="en">Northern lights</b><b data-l="zh">极光</b> NOAA Space Weather Prediction Center, <a href="https://www.swpc.noaa.gov/products/aurora-30-minute-forecast" target="_blank" rel="noopener">OVATION forecast</a>, public domain. NOAA has no part in this picture.</li>
+<li><b data-l="en">Stars</b><b data-l="zh">星星</b> Yale Bright Star Catalogue, 5th edition, from <a href="https://github.com/brettonw/YaleBrightStarCatalog" target="_blank" rel="noopener">brettonw/YaleBrightStarCatalog</a>, under the MIT licence below.</li>
+<li><b data-l="en">Sun and moon</b><b data-l="zh">太阳和月亮</b> Formulas after J. Meeus, Astronomical Algorithms, checked against JPL Horizons and the US Naval Observatory.</li>
+</ul>
+<details><summary>MIT License, © 2016 Bretton Wade</summary>
+<p>Copyright (c) 2016 Bretton Wade</p>
+<p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
+<p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
+<p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+</details>
+</div>
+</dialog>
+<script>
+/* the big files are asked for after the first colours are on screen, so that these never wait behind them */
+requestAnimationFrame(() => setTimeout(() => { for (const f of ['data/sky', 'data/view', 'data/stars', 'engine', 'live', 'main']) { const s = document.createElement('script'); s.src = f + '.js'; s.async = false; document.body.append(s); } }));
+</script>
+</body>
+</html>
