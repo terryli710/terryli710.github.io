@@ -160,6 +160,15 @@ export const projects: Project[] = [
     go: open("/xuanji/?lang=en&tour=1", "/xuanji/?lang=zh"),
   },
   {
+    img: t("suzhou-en", "suzhou-zh"),
+    name: t("Suzhou numerals", "苏州码子"),
+    line: t(
+      "Chinese shops wrote prices and accounts in these figures for centuries. A guided tour of eight stops shows them on old papers: a 1925 letter, a Hong Kong menu, an 1894 tax receipt and a dinner bill. Type a price at the end to see it written.",
+      "从前中国的店铺用这种数字标价、记账，用了几百年。网页分八站，看旧纸上的实例：1925 年寄钱回家的信、香港的菜牌、1894 年的缴税收据和一张酒席账。最后可以输入一个价钱，看它怎么写。",
+    ),
+    go: open("/suzhou-numerals/?lang=en", "/suzhou-numerals/?lang=zh"),
+  },
+  {
     img: t("bamboo-en", "bamboo-zh"),
     name: t("A Ten Bamboo Studio print", "十竹斋的一张版画"),
     line: t(

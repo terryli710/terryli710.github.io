@@ -49,6 +49,7 @@ dist
 !/public/bay-72/
 !/public/seeds/
 !/public/xuanji/
+!/public/suzhou-numerals/
 !/public/ten-bamboo/
 
 # Camera originals staged for `npm run photos`. Full-size and EXIF-bearing —
