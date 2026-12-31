@@ -50,7 +50,7 @@ export const ui = {
   allProjects: t("All projects", "全部项目"),
   allPosts: t("All posts", "全部文章"),
   allPhotos: t("All photos", "全部照片"),
-  post: t("Post", "文章"),
+  post: t("Post", "博客文章"),
   more: t("Other papers", "其他论文"),
   abstracts: t("Conference abstracts", "会议摘要"),
   papers: t("Papers", "论文"),
